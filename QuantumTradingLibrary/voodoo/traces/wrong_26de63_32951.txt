@@ -1,0 +1,7 @@
+PROBLEM: 26de63
+CORRECT ANSWER: 32951
+OUR ANSWER: None
+CATEGORY: number_theory
+PRE-COLLAPSE: chaos=1.03 mode=VERIFY
+======================================================================
+

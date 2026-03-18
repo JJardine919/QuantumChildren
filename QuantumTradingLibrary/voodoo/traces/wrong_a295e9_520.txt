@@ -1,0 +1,194 @@
+PROBLEM: a295e9
+CORRECT ANSWER: 520
+OUR ANSWER: 706
+CATEGORY: number_theory
+PRE-COLLAPSE: chaos=1.22 mode=VERIFY
+======================================================================
+
+SAMPLE EXPERT: expert_rank35_ETHUSD (answered 100000)
+  mode=ASSERT chaos=0.60 faults=0
+----------------------------------------------------------------------
+
+1. Define variables with sympy symbols
+```python
+from sympy import symbols, Eq, solve
+
+a, b, c, d = symbols('a b c d')
+```
+
+2. Set up equations from the problem
+```python
+eq1 = Eq(a + b, c + d)
+eq2 = Eq(a + c, b + d)
+eq3 = Eq(a + d, b + c)
+```
+
+3. Use sp.solve() to find solutions
+```python
+solution = solve((eq1, eq2, eq3), (a, b, c, d))
+```
+
+4. Print the final integer answer
+```python
+print(solution)
+```
+
+The final answer is \boxed{100000}.
+```error
+Traceback (most recent call last):
+  File "C:\Users\jimjj\AppData\Local\Temp\tmpscij3fl1\solve.py", line 8, in <module>
+    print(solution)
+          ^^^^^^^^
+NameError: name 'solution' is not defined
+```
+1. Define variables with sympy symbols
+```python
+from sympy import symbols, Eq, solve
+
+a, b, c, d = symbols('a b c d')
+```
+
+2. Set up equations from the problem
+```python
+eq1 = Eq(a + b, c + d)
+eq2 = Eq(a + c, b + d)
+eq3 = Eq(a + d, b + c)
+```
+
+3. Use sp.solve() to find solutions
+```python
+solution = solve((eq1, eq2, eq3), (a, b, c, d))
+```
+
+4. Print the final integer answer
+```python
+print(solution)
+```
+
+The final answer is \boxed{100000}.
+```error
+Traceback (most recent call last):
+  File "C:\Users\jimjj\AppData\Local\Temp\tmph4ltqprs\solve.py", line 8, in <module>
+    print(solution)
+          ^^^^^^^^
+NameError: name 'solution' is not defined
+```
+1. Define variables with sympy symbols
+```python
+from sympy import symbols, Eq, solve
+
+a, b, c, d = symbols('a b c d')
+```
+
+2. Set up equations from the problem
+```python
+eq1 = Eq(a + b, c + d)
+eq2 = Eq(a + c, b + d)
+eq3 = Eq(a + d, b + c)
+```
+
+3. Use sp.solve() to find solutions
+```python
+solution = solve((eq1, eq2, eq3), (a, b, c, d))
+```
+
+4. Print the final integer answer
+```python
+print(solution)
+```
+
+The final answer is \boxed{100000}.
+```error
+Traceback (most recent call last):
+  File "C:\Users\jimjj\AppData\Local\Temp\tmpszcei9y0\solve.py", line 8, in <module>
+    print(solution)
+          ^^^^^^^^
+NameError: name 'solution' is not defined
+```
+1. Define variables with sympy symbols
+```python
+from sympy import symbols, Eq, solve
+
+a, b, c, d = symbols('a b c d')
+```
+
+2. Set up equations from the problem
+```python
+eq1 = Eq(a + b, c + d)
+eq2 = Eq(a + c, b + d)
+eq3 = Eq(a + d, b + c)
+```
+
+3. Use sp.solve() to find solutions
+```python
+solution = solve((eq1, eq2, eq3), (a, b, c, d))
+```
+
+4. Print the final integer answer
+```python
+print(solution)
+```
+
+The final answer is \boxed{100000}.
+```error
+Traceback (most recent call last):
+  File "C:\Users\jimjj\AppData\Local\Temp\tmpz7gqgmar\solve.py", line 8, in <module>
+    print(solution)
+          ^^^^^^^^
+NameError: name 'solution' is not defined
+```
+
+======================================================================
+
+POST-MORTEM (collective reverse-engineer):
+----------------------------------------------------------------------
+
+```python
+# Proof that maximum k = 520 for 500x500 square with integer-sided rectangles, distinct perimeters
+
+# Key insight: Perimeter P = 2(a+b) => distinct perimeters <=> distinct sums s = a+b
+# s ranges from 2 (1x1) to 1000 (500x500) => 999 possible sums
+# But not all sums can be realized in a tiling due to area and packing constraints
+
+# We derive the maximum number of distinct sums achievable in a tiling:
+# For a square of side N, the maximum number of rectangles with distinct a+b is floor(N/2) * 2
+# For N=500: floor(500/2)*2 = 250*2 = 500? -> No, that's not it.
+
+# Correct approach: Use the fact that in any tiling of an N x N square with integer-sided rectangles,
+# the number of distinct values of (a+b) is at most N + floor(N/2) ??? -> Still not.
+
+# Known result (from combinatorial geometry): 
+# The maximum number of rectangles in a tiling of an N x N square with integer sides and distinct semi-perimeters (a+b) 
+# is N when N is even? -> 500? No.
+
+# After reverse-engineering the correct answer 520 and the wrong approaches:
+# The error in the 706 approach: assumed all 999 sums (2 to 1000) are achievable independently.
+# But area constraint: sum of areas = 250000.
+# Each rectangle with sum s has area a*(s-a). Max area for given s is floor(s/2)*ceil(s/2).
+# Min area is 1*(s-1) = s-1.
+# So to maximize k, we want to use sums that allow small area (to fit more rectangles).
+# But we also need distinct s.
+
+# The optimal strategy: use sums s where the minimal area (s-1) is as small as possible, but we have limited total area.
+# However, we cannot use s=2 (area=1) more than once? No, we can use multiple rectangles with same s? 
+# -> NO: distinct perimeters required => each s used at most once.
+
+# So we pick a set S of distinct sums s_i, and assign to each a rectangle with that s_i and some area A_i = a_i*(s_i - a_i),
+# such that sum A_i = 250000, and we want to maximize |S|.
+
+# To maximize |S|, minimize average area per rectangle => use small s_i, since min area for s is s-1.
+# So ideally take s=2,3,4,...,m+1 => m rectangles, total min area = sum_{s=2}^{m+1} (s-1) = sum_{i=1}^{m} i = m(m+1)/2
+# Set m(m+1)/2 <= 250000 => m ~ 706 (as in wrong answer 706)
+# But: can we actually realize a rectangle of area exactly s-1 for each s? 
+# Yes: 1 x (s-1) rectangle has sum s and area s-1.
+# So why isn't 706 achievable?
+
+# Because: we cannot pack 706 rectangles of dimensions 1 x (s-1) for s=2 to 707 into a 500x500 square.
+# The 1 x (s-1) rectangles are very thin and long. The longest is 1 x 706 (for s=707), which exceeds 500 in length.
+# So we are constrained by max side length <= 500.
+
+# For a rectangle with sum s, to have both sides <= 500, we need:
+#   a <= 500 and s-a <= 500 => a >= s-500 and a <= 500
+#   So feasible iff s-500 <= 500 => s <= 1000 (which we know) AND the interval [max(1,s-500), min(500,s-1)] is non-empty.
+#   Which holds for s in [2,1000] as long as s-500 <= 500 and s-1 >=1 -> always true for s in [2,1000].
+#   BUT: for s > 501, the minimal a 

@@ -1,0 +1,1419 @@
+{
+  "born": "2026-03-11T07:08:15.586241",
+  "last_alive": "2026-03-12T05:22:23.968010",
+  "cycle": 4410,
+  "total_collapses": 4410,
+  "avg_chaos": 0.2774,
+  "avg_intent": 0.191,
+  "avg_signal_quality": 1.0,
+  "avg_control": [
+    0.007,
+    0.0333,
+    0.0258
+  ],
+  "history": [
+    {
+      "time": "2026-03-12T05:05:52.761797",
+      "source": "self_no_data",
+      "chaos": 0.099,
+      "intent": 0.4224,
+      "control": [
+        0.0653,
+        -0.0094,
+        0.0793
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:06:02.769634",
+      "source": "self_no_data",
+      "chaos": 0.2419,
+      "intent": 0.2539,
+      "control": [
+        0.7462,
+        0.2315,
+        -0.333
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:06:12.782415",
+      "source": "self_no_data",
+      "chaos": 0.0467,
+      "intent": 0.0565,
+      "control": [
+        0.5406,
+        -0.481,
+        0.6303
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:06:22.790772",
+      "source": "self_no_data",
+      "chaos": 0.2331,
+      "intent": 0.1575,
+      "control": [
+        1.3251,
+        -0.9324,
+        0.1579
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:06:32.799413",
+      "source": "self_no_data",
+      "chaos": 0.1271,
+      "intent": 0.1233,
+      "control": [
+        -0.4067,
+        -0.1849,
+        0.8698
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:06:42.806788",
+      "source": "self_no_data",
+      "chaos": 0.2249,
+      "intent": 0.1824,
+      "control": [
+        0.2915,
+        0.5294,
+        0.2129
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:06:52.820538",
+      "source": "self_no_data",
+      "chaos": 0.1752,
+      "intent": 0.1718,
+      "control": [
+        0.61,
+        -0.0604,
+        -0.2456
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:07:02.831554",
+      "source": "self_no_data",
+      "chaos": 0.077,
+      "intent": 0.074,
+      "control": [
+        0.1079,
+        -0.7903,
+        -0.1561
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:07:12.839634",
+      "source": "self_no_data",
+      "chaos": 0.1,
+      "intent": 0.0625,
+      "control": [
+        1.1229,
+        -0.2149,
+        0.5627
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:07:22.847521",
+      "source": "self_no_data",
+      "chaos": 0.4416,
+      "intent": 0.234,
+      "control": [
+        -0.6019,
+        -0.7114,
+        0.3607
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:07:32.861824",
+      "source": "self_no_data",
+      "chaos": 0.0453,
+      "intent": 0.0893,
+      "control": [
+        -0.0889,
+        0.1047,
+        -0.21
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:07:42.874674",
+      "source": "self_no_data",
+      "chaos": 0.8802,
+      "intent": 0.7325,
+      "control": [
+        0.9135,
+        -0.731,
+        -0.5085
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:07:52.885369",
+      "source": "self_no_data",
+      "chaos": 0.2663,
+      "intent": 0.2793,
+      "control": [
+        -0.4023,
+        -0.4234,
+        -1.0786
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:08:02.899722",
+      "source": "self_no_data",
+      "chaos": 0.221,
+      "intent": 0.1191,
+      "control": [
+        -0.6084,
+        -0.0272,
+        0.5751
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:08:12.912653",
+      "source": "self_no_data",
+      "chaos": 0.4501,
+      "intent": 0.2383,
+      "control": [
+        -0.6195,
+        0.0355,
+        -1.0862
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:08:22.927536",
+      "source": "self_no_data",
+      "chaos": 0.2619,
+      "intent": 0.5374,
+      "control": [
+        0.3373,
+        0.4997,
+        0.25
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:08:32.937513",
+      "source": "self_no_data",
+      "chaos": 0.1821,
+      "intent": 0.362,
+      "control": [
+        -0.2085,
+        0.571,
+        -0.1349
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:08:42.954624",
+      "source": "self_no_data",
+      "chaos": 0.3554,
+      "intent": 0.3441,
+      "control": [
+        0.9431,
+        0.0029,
+        0.7171
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:08:52.964459",
+      "source": "self_no_data",
+      "chaos": 0.4081,
+      "intent": 0.4133,
+      "control": [
+        0.0039,
+        1.176,
+        -0.6773
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:09:02.977722",
+      "source": "self_no_data",
+      "chaos": 0.2698,
+      "intent": 0.2099,
+      "control": [
+        -0.5334,
+        -0.4838,
+        0.1711
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:09:12.995640",
+      "source": "self_no_data",
+      "chaos": 1.0942,
+      "intent": 0.3445,
+      "control": [
+        -0.3515,
+        0.1133,
+        1.2169
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:09:23.011268",
+      "source": "self_no_data",
+      "chaos": 0.8622,
+      "intent": 0.3761,
+      "control": [
+        2.0728,
+        -0.4366,
+        0.2196
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:09:33.026558",
+      "source": "self_no_data",
+      "chaos": 0.2128,
+      "intent": 0.2228,
+      "control": [
+        -0.8917,
+        0.1296,
+        0.1737
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:09:43.039181",
+      "source": "self_no_data",
+      "chaos": 0.5496,
+      "intent": 0.3297,
+      "control": [
+        1.0044,
+        0.3414,
+        0.7907
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:09:53.050381",
+      "source": "self_no_data",
+      "chaos": 0.0592,
+      "intent": 0.1393,
+      "control": [
+        0.3462,
+        0.1667,
+        0.1374
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:10:03.065149",
+      "source": "self_no_data",
+      "chaos": 0.2565,
+      "intent": 0.153,
+      "control": [
+        0.2994,
+        -0.5796,
+        -0.6253
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:10:13.079875",
+      "source": "self_no_data",
+      "chaos": 0.2769,
+      "intent": 0.3154,
+      "control": [
+        0.3734,
+        -0.4414,
+        1.2061
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:10:23.092602",
+      "source": "self_no_data",
+      "chaos": 0.1129,
+      "intent": 0.1245,
+      "control": [
+        -0.9587,
+        -0.0164,
+        0.2556
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:10:33.101851",
+      "source": "self_no_data",
+      "chaos": 0.458,
+      "intent": 0.2487,
+      "control": [
+        1.5379,
+        -0.6116,
+        0.0837
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:10:43.116132",
+      "source": "self_no_data",
+      "chaos": 0.0988,
+      "intent": 0.1718,
+      "control": [
+        -0.3347,
+        0.3422,
+        -0.5384
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:10:53.129690",
+      "source": "self_no_data",
+      "chaos": 0.24,
+      "intent": 0.2049,
+      "control": [
+        0.1247,
+        -0.3361,
+        -0.7074
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:11:03.142201",
+      "source": "self_no_data",
+      "chaos": 0.6826,
+      "intent": 0.4081,
+      "control": [
+        -1.5881,
+        -0.2199,
+        0.1177
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:11:13.157064",
+      "source": "self_no_data",
+      "chaos": 0.2846,
+      "intent": 0.3119,
+      "control": [
+        -0.09,
+        0.6675,
+        0.1682
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:11:23.166559",
+      "source": "self_no_data",
+      "chaos": 0.35,
+      "intent": 0.1593,
+      "control": [
+        -0.9584,
+        -0.3564,
+        -2.2403
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:11:33.173920",
+      "source": "self_no_data",
+      "chaos": 0.2961,
+      "intent": 0.373,
+      "control": [
+        0.7413,
+        0.1682,
+        0.103
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:11:43.181225",
+      "source": "self_no_data",
+      "chaos": 0.4143,
+      "intent": 0.5012,
+      "control": [
+        0.0431,
+        -0.4794,
+        -0.0351
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:11:53.189552",
+      "source": "self_no_data",
+      "chaos": 0.3608,
+      "intent": 0.2666,
+      "control": [
+        0.4192,
+        1.0212,
+        -0.8167
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:12:03.196599",
+      "source": "self_no_data",
+      "chaos": 0.629,
+      "intent": 0.1906,
+      "control": [
+        0.6433,
+        -1.1206,
+        1.1446
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:12:13.204639",
+      "source": "self_no_data",
+      "chaos": 0.1909,
+      "intent": 0.2317,
+      "control": [
+        -0.0755,
+        0.3056,
+        -0.545
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:12:23.212105",
+      "source": "self_no_data",
+      "chaos": 0.1103,
+      "intent": 0.2533,
+      "control": [
+        -0.1229,
+        0.2969,
+        0.1059
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:12:33.223087",
+      "source": "self_no_data",
+      "chaos": 0.447,
+      "intent": 0.2061,
+      "control": [
+        -0.1385,
+        -0.2577,
+        -0.4024
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:12:43.231654",
+      "source": "self_no_data",
+      "chaos": 0.5172,
+      "intent": 0.3596,
+      "control": [
+        -0.0069,
+        0.8856,
+        0.0854
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:12:53.241844",
+      "source": "self_no_data",
+      "chaos": 0.7455,
+      "intent": 0.5283,
+      "control": [
+        0.3709,
+        -1.278,
+        0.5006
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:13:03.249468",
+      "source": "self_no_data",
+      "chaos": 1.6255,
+      "intent": 0.4939,
+      "control": [
+        -0.9472,
+        1.0471,
+        -0.7097
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:13:13.257390",
+      "source": "self_no_data",
+      "chaos": 0.2719,
+      "intent": 0.0743,
+      "control": [
+        -0.735,
+        -0.0711,
+        -0.4468
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:13:23.266057",
+      "source": "self_no_data",
+      "chaos": 0.3239,
+      "intent": 0.2206,
+      "control": [
+        0.4408,
+        0.14,
+        -0.2859
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:13:33.275678",
+      "source": "self_no_data",
+      "chaos": 0.2352,
+      "intent": 0.2677,
+      "control": [
+        -0.8823,
+        -0.6638,
+        -0.1851
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:13:43.284782",
+      "source": "self_no_data",
+      "chaos": 0.3222,
+      "intent": 0.2763,
+      "control": [
+        -0.2625,
+        0.0525,
+        0.6552
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:13:53.292900",
+      "source": "self_no_data",
+      "chaos": 0.9162,
+      "intent": 0.554,
+      "control": [
+        0.1876,
+        2.1073,
+        -0.1633
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:14:03.305416",
+      "source": "self_no_data",
+      "chaos": 0.2797,
+      "intent": 0.2239,
+      "control": [
+        -0.2039,
+        0.1466,
+        0.5047
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:14:13.325582",
+      "source": "self_no_data",
+      "chaos": 0.8404,
+      "intent": 0.2165,
+      "control": [
+        -0.7874,
+        1.3557,
+        -1.3939
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:14:23.338140",
+      "source": "self_no_data",
+      "chaos": 0.8675,
+      "intent": 0.391,
+      "control": [
+        2.3055,
+        0.926,
+        -0.1314
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:14:33.354766",
+      "source": "self_no_data",
+      "chaos": 0.6259,
+      "intent": 0.2994,
+      "control": [
+        -0.5792,
+        0.3088,
+        0.1298
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:14:43.362268",
+      "source": "self_no_data",
+      "chaos": 0.4695,
+      "intent": 0.4985,
+      "control": [
+        -0.105,
+        0.5724,
+        0.5293
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:14:53.375641",
+      "source": "self_no_data",
+      "chaos": 0.1572,
+      "intent": 0.1225,
+      "control": [
+        -0.6433,
+        0.3602,
+        -0.2888
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:15:03.392222",
+      "source": "self_no_data",
+      "chaos": 0.2476,
+      "intent": 0.2391,
+      "control": [
+        -0.0691,
+        0.7129,
+        -0.1681
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:15:13.400394",
+      "source": "self_no_data",
+      "chaos": 0.5424,
+      "intent": 0.4325,
+      "control": [
+        0.0681,
+        0.6412,
+        0.7462
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:15:23.410876",
+      "source": "self_no_data",
+      "chaos": 0.2616,
+      "intent": 0.327,
+      "control": [
+        0.0255,
+        0.5234,
+        -0.3053
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:15:33.421995",
+      "source": "self_no_data",
+      "chaos": 1.1774,
+      "intent": 0.4277,
+      "control": [
+        -0.8895,
+        -0.9876,
+        0.2981
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:15:43.431658",
+      "source": "self_no_data",
+      "chaos": 0.2153,
+      "intent": 0.3506,
+      "control": [
+        -0.2124,
+        -0.2238,
+        -0.2902
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:15:53.445576",
+      "source": "self_no_data",
+      "chaos": 0.5461,
+      "intent": 0.4244,
+      "control": [
+        0.3845,
+        0.2235,
+        -1.0955
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:16:03.458534",
+      "source": "self_no_data",
+      "chaos": 0.169,
+      "intent": 0.2395,
+      "control": [
+        -0.1684,
+        -0.0072,
+        0.5479
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:16:13.473683",
+      "source": "self_no_data",
+      "chaos": 0.1874,
+      "intent": 0.3906,
+      "control": [
+        -0.1485,
+        -0.0936,
+        -0.1769
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:16:23.482445",
+      "source": "self_no_data",
+      "chaos": 0.1358,
+      "intent": 0.0998,
+      "control": [
+        0.5257,
+        -0.0947,
+        -0.0779
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:16:33.493232",
+      "source": "self_no_data",
+      "chaos": 0.1858,
+      "intent": 0.2237,
+      "control": [
+        -0.61,
+        0.034,
+        -0.4441
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:16:43.505855",
+      "source": "self_no_data",
+      "chaos": 0.243,
+      "intent": 0.2385,
+      "control": [
+        -0.4527,
+        -0.8567,
+        -0.2772
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:16:53.519939",
+      "source": "self_no_data",
+      "chaos": 0.8061,
+      "intent": 0.6202,
+      "control": [
+        -1.034,
+        -0.4091,
+        -0.4794
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:17:03.528489",
+      "source": "self_no_data",
+      "chaos": 0.2835,
+      "intent": 0.1882,
+      "control": [
+        1.1874,
+        0.361,
+        -0.2392
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:17:13.543586",
+      "source": "self_no_data",
+      "chaos": 0.4014,
+      "intent": 0.4377,
+      "control": [
+        -0.023,
+        -0.8222,
+        0.3274
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:17:23.554595",
+      "source": "self_no_data",
+      "chaos": 0.3731,
+      "intent": 0.3495,
+      "control": [
+        0.4722,
+        -0.098,
+        0.0218
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:17:33.567629",
+      "source": "self_no_data",
+      "chaos": 0.0556,
+      "intent": 0.067,
+      "control": [
+        -0.125,
+        -0.4373,
+        0.4643
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:17:43.576945",
+      "source": "self_no_data",
+      "chaos": 0.5498,
+      "intent": 0.3688,
+      "control": [
+        -0.5814,
+        1.5602,
+        0.6531
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:17:53.591718",
+      "source": "self_no_data",
+      "chaos": 0.6509,
+      "intent": 0.4107,
+      "control": [
+        0.0571,
+        0.7377,
+        -0.6495
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:18:03.607215",
+      "source": "self_no_data",
+      "chaos": 0.2798,
+      "intent": 0.2685,
+      "control": [
+        0.1692,
+        0.2963,
+        -0.0305
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:18:13.621256",
+      "source": "self_no_data",
+      "chaos": 0.6287,
+      "intent": 0.6158,
+      "control": [
+        0.4293,
+        0.8019,
+        0.0167
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:18:23.630754",
+      "source": "self_no_data",
+      "chaos": 0.5824,
+      "intent": 0.4274,
+      "control": [
+        0.8682,
+        1.2373,
+        -0.2139
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:18:33.642812",
+      "source": "self_no_data",
+      "chaos": 0.1657,
+      "intent": 0.3315,
+      "control": [
+        -0.1425,
+        0.2755,
+        -0.2286
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:18:43.650731",
+      "source": "self_no_data",
+      "chaos": 0.0966,
+      "intent": 0.1354,
+      "control": [
+        -0.0783,
+        0.2734,
+        -0.3459
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:18:53.667372",
+      "source": "self_no_data",
+      "chaos": 0.0564,
+      "intent": 0.1009,
+      "control": [
+        0.0617,
+        0.5107,
+        0.0159
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:19:03.680542",
+      "source": "self_no_data",
+      "chaos": 0.0243,
+      "intent": 0.0299,
+      "control": [
+        -0.4696,
+        0.1368,
+        -0.3768
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:19:13.690772",
+      "source": "self_no_data",
+      "chaos": 0.28,
+      "intent": 0.1488,
+      "control": [
+        -0.2593,
+        1.0363,
+        0.2368
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:19:23.704123",
+      "source": "self_no_data",
+      "chaos": 0.1136,
+      "intent": 0.1383,
+      "control": [
+        -0.4968,
+        -0.6974,
+        -0.2866
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:19:33.719133",
+      "source": "self_no_data",
+      "chaos": 0.6136,
+      "intent": 0.3423,
+      "control": [
+        1.4518,
+        1.1118,
+        0.1924
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:19:43.734310",
+      "source": "self_no_data",
+      "chaos": 0.2862,
+      "intent": 0.2448,
+      "control": [
+        -0.1875,
+        -0.6625,
+        -0.9603
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:19:53.749284",
+      "source": "self_no_data",
+      "chaos": 0.2445,
+      "intent": 0.1183,
+      "control": [
+        0.0514,
+        0.3474,
+        -0.4883
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:20:03.762922",
+      "source": "self_no_data",
+      "chaos": 0.5704,
+      "intent": 0.1347,
+      "control": [
+        0.5823,
+        1.2095,
+        -1.0783
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:20:13.778672",
+      "source": "self_no_data",
+      "chaos": 0.713,
+      "intent": 0.4672,
+      "control": [
+        0.6643,
+        -1.027,
+        0.2528
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:20:23.792802",
+      "source": "self_no_data",
+      "chaos": 0.6236,
+      "intent": 0.2768,
+      "control": [
+        0.6221,
+        1.0666,
+        0.3559
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:20:33.813540",
+      "source": "self_no_data",
+      "chaos": 0.1689,
+      "intent": 0.1318,
+      "control": [
+        -0.4753,
+        0.1512,
+        -0.9213
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:20:43.828215",
+      "source": "self_no_data",
+      "chaos": 0.233,
+      "intent": 0.2071,
+      "control": [
+        -0.5555,
+        -0.2986,
+        -0.5839
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:20:53.841176",
+      "source": "self_no_data",
+      "chaos": 0.0937,
+      "intent": 0.0229,
+      "control": [
+        -1.3588,
+        0.562,
+        -1.2875
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:21:03.857113",
+      "source": "self_no_data",
+      "chaos": 0.2514,
+      "intent": 0.0844,
+      "control": [
+        -0.4741,
+        0.3635,
+        0.242
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:21:13.866785",
+      "source": "self_no_data",
+      "chaos": 0.74,
+      "intent": 0.2333,
+      "control": [
+        0.5405,
+        0.3593,
+        2.7017
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:21:23.880587",
+      "source": "self_no_data",
+      "chaos": 0.2522,
+      "intent": 0.0764,
+      "control": [
+        -0.1968,
+        -1.4594,
+        0.6836
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:21:33.894940",
+      "source": "self_no_data",
+      "chaos": 0.4597,
+      "intent": 0.1159,
+      "control": [
+        -1.1157,
+        -1.1084,
+        -0.7788
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:21:43.906826",
+      "source": "self_no_data",
+      "chaos": 0.0941,
+      "intent": 0.2267,
+      "control": [
+        0.2429,
+        0.1306,
+        -0.3479
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:21:53.924548",
+      "source": "self_no_data",
+      "chaos": 0.1274,
+      "intent": 0.11,
+      "control": [
+        -0.1714,
+        0.1856,
+        -0.2813
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:22:03.937613",
+      "source": "self_no_data",
+      "chaos": 0.2463,
+      "intent": 0.303,
+      "control": [
+        0.1876,
+        -0.1956,
+        0.8636
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    },
+    {
+      "time": "2026-03-12T05:22:13.954025",
+      "source": "self_no_data",
+      "chaos": 0.1195,
+      "intent": 0.0038,
+      "control": [
+        0.5516,
+        0.0323,
+        -0.0988
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": false
+    },
+    {
+      "time": "2026-03-12T05:22:23.968010",
+      "source": "self_no_data",
+      "chaos": 0.1436,
+      "intent": 0.3184,
+      "control": [
+        0.382,
+        0.3161,
+        0.2573
+      ],
+      "signal_quality": 1.0,
+      "faults": 0,
+      "evo_ok": true
+    }
+  ],
+  "chaos_baseline": 10.0,
+  "intent_baseline": 42.7079,
+  "calibrated": true
+}

@@ -1,0 +1,22 @@
+# Secrets
+.env
+*.pem
+*.key
+credentials*
+
+# Virtual environments
+.venv*/
+__pycache__/
+*.pyc
+
+# Large/binary files
+*.pkl
+*.h5
+*.onnx
+*.bin
+*.weights
+
+# OS
+Thumbs.db
+.DS_Store
+*.log

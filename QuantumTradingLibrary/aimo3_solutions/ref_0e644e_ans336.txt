@@ -1,0 +1,663 @@
+PROBLEM ID: 0e644e
+ANSWER: 336
+
+PROBLEM:
+Let $ABC$ be an acute-angled triangle with integer side lengths and $AB<AC$. Points $D$ and $E$ lie on segments $BC$ and $AC$, respectively, such that $AD=AE=AB$. Line $DE$ intersects $AB$ at $X$. Circles $BXD$ and $CED$ intersect for the second time at $Y \neq D$. Suppose that $Y$ lies on line $AD$. There is a unique such triangle with minimal perimeter. This triangle has side lengths $a=BC$, $b=CA$, and $c=AB$. Find the remainder when $abc$ is divided by $10^{5}$.
+
+VOODOO'S SOLUTION:
+We are given a geometry problem with an answer: the product $abc \mod 10^5 = 336$, where $a = BC$, $b = CA$, $c = AB$ are integer side lengths of an acute triangle $ABC$ with $AB < AC$, and satisfying a certain configuration involving points $D, E, X, Y$ with constraints.
+
+We are told that **there is a unique such triangle with minimal perimeter** satisfying the conditions, and we are to compute $abc \mod 10^5 = 336$.
+
+Our task: **work backwards** from the answer $abc \mod 10^5 = 336$ to deduce the side lengths $a, b, c$, verify they satisfy the conditions, and reconstruct the reasoning.
+
+---
+
+### Step 1: Interpret the answer
+
+We are told that $abc \mod 100000 = 336$. So $abc = 100000k + 336$ for some integer $k \geq 0$.
+
+We are to find the **unique triangle with minimal perimeter** satisfying the conditions. So we expect $a, b, c$ to be relatively small integers (since minimal perimeter), and thus $abc$ is not too large. So likely $k = 0$, and $abc = 336$.
+
+Check: Is there a triangle with integer sides, acute, $AB < AC$, and $abc = 336$?
+
+Factor 336:
+
+$$
+336 = 2^4 \cdot 3 \cdot 7
+$$
+
+We need to find three integers $a, b, c$ (sides of triangle: $BC = a$, $CA = b$, $AB = c$) such that:
+
+- $a, b, c > 0$ integers
+- Triangle inequalities: $a + b > c$, $a + c > b$, $b + c > a$
+- Acute: $a^2 < b^2 + c^2$, $b^2 < a^2 + c^2$, $c^2 < a^2 + b^2$
+- $c < b$ (since $AB = c < AC = b$)
+- $abc = 336$
+- And the geometric condition holds (which we will use to narrow down)
+
+List all factor triples of 336 with $c < b$, and check triangle and acute conditions.
+
+We'll generate all ordered triples $(a,b,c)$ such that $a \cdot b \cdot c = 336$, and $c < b$, and check triangle inequalities and acuteness.
+
+But note: side labels: $a = BC$, $b = CA$, $c = AB$. So no symmetry: $a$ is opposite $A$, etc.
+
+We'll iterate over possible $c$ (smallest side, since $c < b$, and likely $c$ is smallest, but not necessarily: $a$ could be smaller than $c$? But $AB < AC$, so $c < b$, but $a$ could be less than $c$ or greater. However, in a triangle, any side can be smallest. But we are told minimal perimeter, so likely sides are small and close.
+
+Let’s list all divisors of 336 and form triples.
+
+Better: iterate over possible $c$ (since $c < b$, and $c$ is likely small).
+
+Let $c$ be a divisor of 336, then $ab = 336 / c$, and we look for factor pairs $(a,b)$ of $336/c$ with $b > c$ (since $c < b$), and check triangle and acute.
+
+We'll do this systematically.
+
+First, list all divisors of 336:
+
+$$
+1, 2, 3, 4, 6, 7, 8, 12, 14, 16, 21, 24, 28, 42, 48, 56, 84, 112, 168, 336
+$$
+
+Now for each $c$ in this list, compute $M = 336 / c$, then find factor pairs $(a,b)$ of $M$ such that $a \cdot b = M$, and we consider both orders? Wait: $a$ and $b$ are not symmetric: $a = BC$, $b = CA$. So we must assign which is which. But we have no direct constraint between $a$ and $b$ except triangle inequalities and acuteness. However, we do know $c < b$, but no constraint between $a$ and $b$ or $a$ and $c$.
+
+So for each factorization $M = a \cdot b$, we get a candidate triple $(a, b, c)$. We must check:
+
+1. Triangle inequalities:
+   - $a + b > c$
+   - $a + c > b$
+   - $b + c > a$
+2. Acute:
+   - $a^2 < b^2 + c^2$
+   - $b^2 < a^2 + c^2$
+   - $c^2 < a^2 + b^2$
+3. $c < b$ (given)
+4. All sides positive integers.
+
+We will generate all such triples and see which ones satisfy triangle and acute conditions. Then we will use the geometric condition to narrow down to the unique one that fits the configuration, and which has minimal perimeter.
+
+But we are told that there is a **unique** such triangle with minimal perimeter satisfying the conditions. So likely only one triple passes all conditions (including the geometric one), and it has minimal perimeter among those that do.
+
+But we are working backwards: we know the answer is 336 mod 10^5, so likely $abc = 336$, and we need to find which triple it is.
+
+Let’s compute all possible triples with product 336, $c < b$, and check triangle and acute.
+
+We'll write a mental list, but better to reason.
+
+Since perimeter is $a+b+c$, and we want minimal perimeter, we expect sides to be as small as possible and close together.
+
+So likely the sides are not too skewed.
+
+Let’s try to find triples with small sum.
+
+We know $abc=336$. By AM-GM, for fixed product, sum is minimized when numbers are equal. So near $\sqrt[3]{336} \approx 6.96$. So sides around 7.
+
+So look for triples near (7,7,7): product 343, close to 336.
+
+Try (6,7,8): product = 6*7*8=336. Bingo!
+
+Check: $6 \times 7 \times 8 = 336$.
+
+Now assign: we have $a=BC$, $b=CA$, $c=AB$, and $c < b$.
+
+So we need to assign the three numbers 6,7,8 to $a,b,c$ such that $c < b$.
+
+Possible assignments:
+
+Case 1: $c=6$, $b=7$, $a=8$ → then $c=6 < b=7$ OK.
+Case 2: $c=6$, $b=8$, $a=7$ → $c=6 < b=8$ OK.
+Case 3: $c=7$, $b=8$, $a=6$ → but $c=7 < b=8$ OK, but then $c=7$ is not less than $b=8$? Wait 7<8 yes, so OK. But we have three numbers: 6,7,8. If $c=7$, $b=8$, $a=6$, then $c=7 < b=8$ holds.
+Case 4: $c=7$, $b=6$, $a=8$ → but $c=7 < b=6$? No, fails.
+Case 5: $c=8$, $b=6$, $a=7$ → $8<6$? No.
+Case 6: $c=8$, $b=7$, $a=6$ → $8<7$? No.
+
+So valid assignments where $c < b$ are those where the number assigned to $c$ is less than that assigned to $b$.
+
+So from {6,7,8}, the pairs $(c,b)$ with $c<b$ are: (6,7), (6,8), (7,8). Then $a$ gets the remaining.
+
+So three candidates:
+
+1. $(a,b,c) = (8,7,6)$ → $a=8$, $b=7$, $c=6$ → check: $c=6 < b=7$ OK.
+2. $(a,b,c) = (7,8,6)$ → $a=7$, $b=8$, $c=6$ → $c=6 < b=8$ OK.
+3. $(a,b,c) = (6,8,7)$ → $a=6$, $b=8$, $c=7$ → $c=7 < b=8$ OK.
+
+Now check triangle inequalities and acuteness for each.
+
+---
+
+#### Candidate 1: $(a,b,c) = (8,7,6)$
+That is: $BC=8$, $CA=7$, $AB=6$.
+
+Check triangle inequalities:
+- $a+b=8+7=15 > c=6$ OK
+- $a+c=8+6=14 > b=7$ OK
+- $b+c=7+6=13 > a=8$ OK
+
+Acute? Check squares:
+- $a^2 = 64$, $b^2+c^2=49+36=85$ → $64 < 85$ OK
+- $b^2=49$, $a^2+c^2=64+36=100$ → $49 < 100$ OK
+- $c^2=36$, $a^2+b^2=64+49=113$ → $36 < 113$ OK
+
+So all acute. Good.
+
+Perimeter: $8+7+6=21$
+
+---
+
+#### Candidate 2: $(a,b,c) = (7,8,6)$
+$BC=7$, $CA=8$, $AB=6$
+
+Triangle inequalities:
+- $7+8=15>6$ OK
+- $7+6=13>8$ OK
+- $8+6=14>7$ OK
+
+Acute:
+- $a^2=49$, $b^2+c^2=64+36=100$ → $49<100$ OK
+- $b^2=64$, $a^2+c^2=49+36=85$ → $64<85$ OK
+- $c^2=36$, $a^2+b^2=49+64=113$ → $36<113$ OK
+
+All acute. Perimeter: $7+8+6=21$ same as above.
+
+---
+
+#### Candidate 3: $(a,b,c) = (6,8,7)$
+$BC=6$, $CA=8$, $AB=7$
+
+But note: $AB = c =7$, $AC = b=8$, so $AB < AC$ → $7<8$ OK.
+
+Triangle inequalities:
+- $6+8=14>7$ OK
+- $6+7=13>8$ OK
+- $8+7=15>6$ OK
+
+Acute:
+- $a^2=36$, $b^2+c^2=64+49=113$ → $36<113$ OK
+- $b^2=64$, $a^2+c^2=36+49=85$ → $64<85$ OK
+- $c^2=49$, $a^2+b^2=36+64=100$ → $49<100$ OK
+
+All acute. Perimeter: $6+8+7=21$ again.
+
+So all three permutations of (6,7,8) assigned to (a,b,c) with $c<b$ give perimeter 21, and all are acute triangles.
+
+Now, are there other triples with product 336 and smaller perimeter?
+
+Check if any triple has sum less than 21.
+
+We need $a+b+c < 21$, $abc=336$.
+
+By AM-GM, minimal sum for fixed product is when numbers equal, ~6.96 each, sum ~20.88, so sum 21 is the smallest possible integer sum? Let's see if sum 20 or less is possible.
+
+Suppose sum $S = a+b+c \leq 20$, product $P=336$.
+
+We can try to find integer triples with sum ≤20 and product 336.
+
+List possible triples (not necessarily sorted) with product 336 and sum <21.
+
+We already have (6,7,8) sum 21.
+
+Try to get sum 20: need three integers multiplying to 336, sum 20.
+
+Suppose the numbers are $x,y,z$, $xyz=336$, $x+y+z=20$.
+
+By Vieta, they are roots of $t^3 - 20t^2 + pt - 336=0$, but maybe brute force.
+
+Since 336 factors, try small numbers.
+
+If one number is 1: then $yz=336$, $y+z=19$. Solve: $y$ and $z$ roots of $t^2 -19t +336=0$. Discriminant: $361 - 1344 = -983 <0$ → no.
+
+If one number is 2: then $yz=168$, $y+z=18$. Discriminant: $324 - 672 = -348 <0$ → no.
+
+If one number is 3: $yz=112$, $y+z=17$. Disc: $289 - 448 = -159 <0$ → no.
+
+If one number is 4: $yz=84$, $y+z=16$. Disc: $256 - 336 = -80 <0$ → no.
+
+If one number is 5: $yz=336/5=67.2$ not integer → skip.
+
+If one number is 6: $yz=56$, $y+z=14$. Disc: $196 - 224 = -28 <0$ → no.
+
+If one number is 7: $yz=48$, $y+z=13$. Disc: $169 - 192 = -23 <0$ → no.
+
+If one number is 8: $yz=42$, $y+z=12$. Disc: $144 - 168 = -24 <0$ → no.
+
+If one number is 9: $yz=336/9=112/3$ not integer.
+
+If one number is 10: $yz=33.6$ no.
+
+If one number is 11: no.
+
+If one number is 12: $yz=28$, $y+z=8$. Disc: $64 - 112 = -48 <0$ → no.
+
+If one number is 14: $yz=24$, $y+z=6$. Disc: $36 - 96 = -60 <0$ → no.
+
+If one number is 16: $yz=21$, $y+z=4$. Disc: $16 - 84 = -68 <0$ → no.
+
+If one number is 21: $yz=16$, $y+z=-1$ impossible.
+
+So no triple with sum 20.
+
+What about sum 19? Similarly, unlikely.
+
+Check sum 19: if one number is 6: $yz=56$, $y+z=13$. Disc: $169-224=-55<0$.
+
+One number 7: $yz=48$, $y+z=12$. Disc: $144-192=-48<0$.
+
+One number 8: $yz=42$, $y+z=11$. Disc: $121-168=-47<0$.
+
+One number 4: $yz=84$, $y+z=15$. Disc: $225-336=-111<0$.
+
+One number 12: $yz=28$, $y+z=7$. Disc: $49-112=-63<0$.
+
+One number 3: $yz=112$, $y+z=16$. Disc: $256-448=-192<0$.
+
+One number 2: $yz=168$, $y+z=17$. Disc: $289-672=-383<0$.
+
+One number 1: $yz=336$, $y+z=18$. Disc: $324-1344<0$.
+
+So no sum 19.
+
+Sum 18: try.
+
+One number 6: $yz=56$, $y+z=12$. Disc: $144-224=-80<0$.
+
+One number 7: $yz=48$, $y+z=11$. Disc: $121-192=-71<0$.
+
+One number 8: $yz=42$, $y+z=10$. Disc: $100-168=-68<0$.
+
+One number 4: $yz=84$, $y+z=14$. Disc: $196-336=-140<0$.
+
+One number 12: $yz=28$, $y+z=6$. Disc: $36-112=-76<0$.
+
+One number 3: $yz=112$, $y+z=15$. Disc: $225-448=-223<0$.
+
+One number 2: $yz=168$, $y+z=16$. Disc: $256-672=-416<0$.
+
+One number 1: $yz=336$, $y+z=17$. Disc: $289-1344<0$.
+
+One number 9: $yz=336/9=112/3$ no.
+
+One number 10: no.
+
+One number 14: $yz=24$, $y+z=4$. Disc: $16-96=-80<0$.
+
+One number 16: $yz=21$, $y+z=2$. Disc: $4-84=-80<0$.
+
+No.
+
+Sum 17: even less likely.
+
+Thus, the minimal possible sum for integer sides with product 336 is 21, achieved only by permutations of (6,7,8).
+
+Therefore, the triangle with minimal perimeter and $abc=336$ must have sides 6,7,8 in some order.
+
+Now we have three candidates: (a,b,c) = (8,7,6), (7,8,6), (6,8,7).
+
+We need to use the geometric condition to determine which one is correct.
+
+Recall the configuration:
+
+- Triangle $ABC$, acute, integer sides, $AB < AC$ → so $c < b$.
+- Points $D$ on $BC$, $E$ on $AC$ such that $AD = AE = AB = c$.
+- So $AD = c$, $AE = c$.
+- Line $DE$ intersects $AB$ at $X$.
+- Circles $BXD$ and $CED$ intersect again at $Y \neq D$.
+- $Y$ lies on line $AD$.
+
+We need to impose this condition and see which of the three assignments satisfies it.
+
+We'll analyze the geometry for each candidate.
+
+Let’s denote:
+
+- $AB = c$
+- $AC = b$
+- $BC = a$
+
+Given: $AD = AE = AB = c$.
+
+So in triangle $ABC$, from vertex $A$, we draw two segments of length $c$: one to $D$ on $BC$, one to $E$ on $AC$.
+
+So $E$ is on $AC$ such that $AE = c$. Since $AC = b$, and we assume $b > c$ (because $AB < AC$ → $c < b$), so $E$ lies between $A$ and $C$, and $EC = b - c$.
+
+Similarly, $D$ is on $BC$ such that $AD = c$. So $D$ is the point on $BC$ at distance $c$ from $A$.
+
+We can compute $BD$ and $DC$ using Stewart’s theorem or coordinates.
+
+Let’s set up coordinates to compute everything.
+
+Place $A$ at origin for simplicity? Or maybe place $B$ and $C$ conveniently.
+
+Since we have lengths from $A$, perhaps place $A$ at $(0,0)$, and let $AB$ lie along x-axis.
+
+Set coordinate system:
+
+Let $A = (0,0)$.
+Let $B = (c, 0)$, since $AB = c$.
+Let $C = (p, q)$ such that $AC = b$, so $p^2 + q^2 = b^2$, and $BC = a$, so $(p - c)^2 + q^2 = a^2$.
+
+Subtract: $(p-c)^2 + q^2 - (p^2 + q^2) = a^2 - b^2$
+→ $p^2 -2pc + c^2 - p^2 = a^2 - b^2$
+→ $-2pc + c^2 = a^2 - b^2$
+→ $2pc = c^2 + b^2 - a^2$
+→ $p = \frac{b^2 + c^2 - a^2}{2c}$
+
+Then $q^2 = b^2 - p^2$, and since triangle is acute, $q^2 > 0$ (and actually all angles acute implies $p>0$, $p<c$, etc., but we'll check).
+
+Now, point $E$ lies on $AC$ such that $AE = c$. Since $AC = b$, and $c < b$, $E$ is between $A$ and $C$ at fraction $c/b$ from $A$ to $C$.
+
+So coordinates: $E = \frac{c}{b} \cdot C = \left( \frac{c}{b} p, \frac{c}{b} q \right)$
+
+Point $D$ lies on $BC$ such that $AD = c$. So $D$ is on line $BC$, and distance from $A(0,0)$ to $D$ is $c$.
+
+We can parametrize $BC$: $B = (c,0)$, $C = (p,q)$. Let $D = B + t(C - B) = (c + t(p-c), 0 + t q)$ for $t \in [0,1]$.
+
+Then $AD^2 = [c + t(p-c)]^2 + (t q)^2 = c^2$.
+
+So:
+
+$$
+[c + t(p-c)]^2 + t^2 q^2 = c^2
+$$
+
+Expand:
+
+$$
+c^2 + 2c t (p-c) + t^2 (p-c)^2 + t^2 q^2 = c^2
+$$
+
+Cancel $c^2$:
+
+$$
+2c t (p-c) + t^2 [(p-c)^2 + q^2] = 0
+$$
+
+Note: $(p-c)^2 + q^2 = BC^2 = a^2$, since $B=(c,0)$, $C=(p,q)$.
+
+So:
+
+$$
+2c t (p-c) + t^2 a^2 = 0
+$$
+
+Factor $t$:
+
+$$
+t \left[ 2c (p-c) + t a^2 \right] = 0
+$$
+
+Solutions: $t=0$ (which gives $D=B$, but then $AD = AB = c$, but $D$ is on $BC$, and if $D=B$, then $AD=AB=c$, but typically $D$ is distinct? The problem says "points $D$ and $E$ lie on segments $BC$ and $AC$", so likely interior points, so $t \neq 0$, $t \neq 1$ probably. So we take the other solution:
+
+$$
+2c (p-c) + t a^2 = 0 \quad \Rightarrow \quad t = -\frac{2c (p-c)}{a^2}
+$$
+
+Now, recall from earlier:
+
+$$
+p = \frac{b^2 + c^2 - a^2}{2c}
+$$
+
+So compute $p - c$:
+
+$$
+p - c = \frac{b^2 + c^2 - a^2}{2c} - c = \frac{b^2 + c^2 - a^2 - 2c^2}{2c} = \frac{b^2 - c^2 - a^2}{2c}
+$$
+
+Thus:
+
+$$
+t = -\frac{2c}{a^2} \cdot (p-c) = -\frac{2c}{a^2} \cdot \frac{b^2 - c^2 - a^2}{2c} = -\frac{b^2 - c^2 - a^2}{a^2} = \frac{a^2 + c^2 - b^2}{a^2}
+$$
+
+So:
+
+$$
+t = \frac{a^2 + c^2 - b^2}{a^2}
+$$
+
+This is a nice expression.
+
+Note: For $D$ to lie on segment $BC$, we need $0 < t < 1$.
+
+- $t > 0$ iff $a^2 + c^2 - b^2 > 0$ iff angle $B$ is acute? Actually, by law of cosines, at vertex $B$: $AC^2 = AB^2 + BC^2 - 2 \cdot AB \cdot BC \cdot \cos B$ → $b^2 = c^2 + a^2 - 2ac \cos B$ → so $a^2 + c^2 - b^2 = 2ac \cos B$. So $t = \frac{2ac \cos B}{a^2} = \frac{2c \cos B}{a}$.
+
+Thus $t = \frac{2c \cos B}{a}$.
+
+Since triangle is acute, all cosines positive, so $t > 0$ automatically.
+
+Now $t < 1$ iff $\frac{2c \cos B}{a} < 1$ iff $2c \cos B < a$.
+
+But we can also check later.
+
+Now, coordinates of $D$:
+
+$$
+D = (c + t(p-c), t q)
+$$
+
+We have $p-c = \frac{b^2 - c^2 - a^2}{2c} = -\frac{a^2 + c^2 - b^2}{2c} = -\frac{a^2 t}{2c}$? Wait from above: $a^2 + c^2 - b^2 = a^2 t$, so $p-c = -\frac{a^2 t}{2c}$.
+
+Check: $p-c = \frac{b^2 - c^2 - a^2}{2c} = -\frac{a^2 + c^2 - b^2}{2c} = -\frac{a^2 t}{2c}$. Yes.
+
+So:
+
+$$
+D_x = c + t(p-c) = c + t \left( -\frac{a^2 t}{2c} \right) = c - \frac{a^2 t^2}{2c}
+$$
+
+$$
+D_y = t q
+$$
+
+Now, point $E$: as above, $E = \left( \frac{c}{b} p, \frac{c}{b} q \right)$
+
+Now, line $DE$: we can find its equation, then find intersection $X$ with $AB$.
+
+$AB$ is the x-axis from $(0,0)$ to $(c,0)$, so $y=0$.
+
+So $X$ is the point where line $DE$ meets $y=0$.
+
+We can find $X$ by finding the equation of line through $D$ and $E$, and setting $y=0$.
+
+Then we have point $X$ on $AB$.
+
+Next, we consider circles:
+
+- Circle $BXD$: through points $B$, $X$, $D$
+- Circle $CED$: through points $C$, $E$, $D$
+
+They intersect at $D$ and another point $Y$.
+
+We are told that $Y$ lies on line $AD$.
+
+So we need to impose that the second intersection of circles $BXD$ and $CED$ lies on line $AD$.
+
+This is a condition that will restrict the triangle.
+
+We can use coordinate geometry to compute $Y$ as the second intersection of the two circles, and then impose that it lies on line $AD$.
+
+Alternatively, we can use properties of cyclic quadrilaterals or power of a point, or use complex numbers or trigonometry.
+
+But since we have only three candidates, we can compute for each numerically and check.
+
+Given the side lengths are small (6,7,8), we can compute coordinates explicitly for each case and verify the condition.
+
+We'll do that.
+
+Recall we have three candidates for $(a,b,c) = (BC, CA, AB)$:
+
+1. $(a,b,c) = (8,7,6)$ → $BC=8$, $CA=7$, $AB=6$
+2. $(a,b,c) = (7,8,6)$ → $BC=7$, $CA=8$, $AB=6$
+3. $(a,b,c) = (6,8,7)$ → $BC=6$, $CA=8$, $AB=7$
+
+But note: in all cases, $AB = c$, $AC = b$, and we have $c < b$ as required.
+
+Now, we need to check for which one the point $Y$ (second intersection of circles $BXD$ and $CED$) lies on line $AD$.
+
+We'll set up coordinates as described: $A=(0,0)$, $B=(c,0)$, $C=(p,q)$ with $p = \frac{b^2 + c^2 - a^2}{2c}$, $q = \sqrt{b^2 - p^2}$ (taking $q>0$).
+
+Then compute:
+
+- $t = \frac{a^2 + c^2 - b^2}{a^2}$
+- $D = (c + t(p-c), t q)$
+- $E = (\frac{c}{b} p, \frac{c}{b} q)$
+- Line $DE$: find intersection with $y=0$ → point $X=(x_X, 0)$
+- Then define circles through $B,X,D$ and through $C,E,D$
+- Find their second intersection $Y$ (other than $D$)
+- Check if $Y$ lies on line $AD$ (i.e., points $A$, $D$, $Y$ are collinear)
+
+We'll do this for each candidate.
+
+We can do calculations by hand or with careful algebra. Since numbers are small, we can compute exactly.
+
+Let’s start with Candidate 1: $(a,b,c) = (8,7,6)$
+
+So: $BC = a = 8$, $CA = b = 7$, $AB = c = 6$
+
+Compute $p = \frac{b^2 + c^2 - a^2}{2c} = \frac{49 + 36 - 64}{12} = \frac{85 - 64}{12} = \frac{21}{12} = \frac{7}{4} = 1.75$
+
+Then $q^2 = b^2 - p^2 = 49 - (49/16) = (784/16 - 49/16) = 735/16$ → $q = \sqrt{735}/4 = \sqrt{49*15}/4 = (7\sqrt{15})/4$
+
+So $q = \frac{7\sqrt{15}}{4}$
+
+Now compute $t = \frac{a^2 + c^2 - b^2}{a^2} = \frac{64 + 36 - 49}{64} = \frac{51}{64}$
+
+Check: $a^2 + c^2 - b^2 = 64+36-49=51$, yes.
+
+Now compute $p-c = \frac{7}{4} - 6 = \frac{7}{4} - \frac{24}{4} = -\frac{17}{4}$
+
+Alternatively, from formula: $p-c = -\frac{a^2 t}{2c} = -\frac{64 * (51/64)}{2*6} = -\frac{51}{12} = -\frac{17}{4}$, yes.
+
+Now compute $D$:
+
+$$
+D_x = c + t(p-c) = 6 + \left(\frac{51}{64}\right) \cdot \left(-\frac{17}{4}\right) = 6 - \frac{51 \cdot 17}{64 \cdot 4} = 6 - \frac{867}{256}
+$$
+
+Compute $6 = \frac{1536}{256}$, so $D_x = \frac{1536 - 867}{256} = \frac{669}{256}$
+
+$$
+D_y = t q = \frac{51}{64} \cdot \frac{7\sqrt{15}}{4} = \frac{357 \sqrt{15}}{256}
+$$
+
+So $D = \left( \frac{669}{256}, \frac{357\sqrt{15}}{256} \right)$
+
+Now point $E$: on $AC$, $AE = c =6$, $AC=b=7$, so fraction $6/7$ from $A$ to $C$.
+
+$$
+E_x = \frac{6}{7} p = \frac{6}{7} \cdot \frac{7}{4} = \frac{6}{4} = \frac{3}{2} = 1.5
+$$
+$$
+E_y = \frac{6}{7} q = \frac{6}{7} \cdot \frac{7\sqrt{15}}{4} = \frac{6\sqrt{15}}{4} = \frac{3\sqrt{15}}{2}
+$$
+
+So $E = \left( \frac{3}{2}, \frac{3\sqrt{15}}{2} \right) = \left( \frac{384}{256}, \frac{384\sqrt{15}}{256} \right)$? Better to keep as fractions.
+
+Now line $DE$: we need to find its intersection with $y=0$ (the x-axis, line $AB$).
+
+We can find the equation of line through $D$ and $E$, then set $y=0$.
+
+Let’s compute the parametric form or slope.
+
+Vector from $D$ to $E$: $E - D = \left( \frac{3}{2} - \frac{669}{256}, \frac{3\sqrt{15}}{2} - \frac{357\sqrt{15}}{256} \right)$
+
+Compute $x$-difference:
+
+$\frac{3}{2} = \frac{384}{256}$, so $\frac{384}{256} - \frac{669}{256} = -\frac{285}{256}$
+
+$y$-difference: $\frac{3\sqrt{15}}{2} = \frac{384\sqrt{15}}{256}$, so $\frac{384\sqrt{15}}{256} - \frac{357\sqrt{15}}{256} = \frac{27\sqrt{15}}{256}$
+
+So direction vector: $\vec{v} = \left( -\frac{285}{256}, \frac{27\sqrt{15}}{256} \right)$ → we can ignore denominator 256 for direction: $(-285, 27\sqrt{15})$
+
+Simplify: divide by 3? $-285/3 = -95$, $27/3=9$, so $(-95, 9\sqrt{15})$
+
+So line $DE$: from $D$, param: $(x,y) = D + s \cdot (-95, 9\sqrt{15})$, for real $s$.
+
+We want $y=0$.
+
+At $D$, $y_D = \frac{357\sqrt{15}}{256}$
+
+Set $y = y_D + s \cdot (9\sqrt{15}) = 0$
+
+So:
+
+$$
+\frac{357\sqrt{15}}{256} + 9\sqrt{15} \, s = 0
+$$
+
+Divide by $\sqrt{15}$ (nonzero):
+
+$$
+\frac{357}{256} + 9s = 0 \quad \Rightarrow \quad 9s = -\frac{357}{256} \quad \Rightarrow \quad s = -\frac{357}{256 \cdot 9} = -\frac{357}{2304}
+$$
+
+Simplify: divide numerator and denominator by 3: $357÷3=119$, $2304÷3=768$, so $s = -\frac{119}{768}$
+
+Now compute $x$-coordinate of $X$:
+
+$$
+x_X = D_x + s \cdot (-95) = \frac{669}{256} + \left(-\frac{119}{768}\right) \cdot (-95) = \frac{669}{256} + \frac{119 \cdot 95}{768}
+$$
+
+Compute $\frac{119 \cdot 95}{768}$: $119*95 = 119*(100-5)=11900-595=11305$
+
+So $\frac{11305}{768}$
+
+Now $\frac{669}{256} = \frac{669 \cdot 3}{768} = \frac{2007}{768}$
+
+So $x_X = \frac{2007}{768} + \frac{11305}{768} = \frac{13312}{768}$
+
+Simplify: divide numerator and denominator by 256? $13312 ÷ 256 = 52$? 256*52=13312? 256*50=12800, 256*2=512, total 13312 yes. $768 ÷ 256 = 3$. So $x_X = \frac{52}{3} \approx 17.333$
+
+Wait, that seems large. $AB$ is from $0$ to $c=6$, so $x_X$ should be between 0 and 6 if $X$ is on segment $AB$, but the problem says "line $DE$ intersects $AB$ at $X$", it doesn't specify that $X$ is between $A$ and $B$, so it could be on the extension. So $x_X$ could be outside $[0,6]$. Here $x_X = 52/3 ≈ 17.33 > 6$, so $X$ is on the extension of $AB$ beyond $B$. That's possible.
+
+So $X = \left( \frac{52}{3}, 0 \right)$
+
+Now we have points:
+
+- $B = (6, 0)$
+- $X = \left( \frac{52}{3}, 0 \right)$
+- $D = \left( \frac{669}{256}, \frac{357\sqrt{15}}{256} \right)$
+
+Now we need circle through $B$, $X$, $D$.
+
+Since $B$ and $X$ are both on the x-axis, the circle $BXD$ has its center on the perpendicular bisector of $BX$.
+
+Similarly, circle $CED$: through $C$, $E$, $D$.
+
+We need their second intersection $Y$ (other than $D$), and check if $Y$ lies on line $AD$.
+
+Line $AD$: from $A=(0,0)$ to $D$, so it's the line through origin and $D$, so parametric: $(u \cdot D_x, u \cdot D_y)$ for real $u$.
+
+So we need to check if $Y$ is a scalar multiple of $D$.
+
+Now, instead of computing the full circle equations, we can use the fact that $Y$ is the second intersection of circles $BXD$ and $CED$, and we know $D$ is one intersection. So the line $DY$ is the radical axis of the two circles? Actually, the radical axis is the line through both intersections, so line $DY$ is the radical axis of circles $BXD$ and $CED$.
+
+But we want $Y$ on $AD$, so line $AD$ should contain $Y$, and since $D$ is on both circles and on $AD$, then if $Y$ is also on $AD$, then line $AD$ is the radical axis of the two circles? Not exactly: the radical axis is the line through both intersection points, so if both $D$ and $Y$ lie on $AD$, then the radical axis is line $AD$.
+
+So condition: line $AD$ is the radical axis of circles $BXD$ and $CED$.
+
+The radical axis of two circles is the set of points with equal power to both circles.
+
+So for any point $P$ on line $AD$, we have $\text{Pow}(P, \text{circle } BXD) = \text{Pow}(P, \text{circle } CED)$.
+
+In particular, since $A$ is on line $AD$, we can check if $\text{Pow}(A, \text{circle } BXD) = \text{Pow}(A, \text{circle } CED)$.
+
+But $A$ may not lie on the radical axis unless the powers are equal. Actually, if line $AD$ is the radical axis, then every point on $AD$ has equal power to both circles. So in particular, $A$ must satisfy $\text{Pow}(A, BXD) = \text{Pow}(A, CED)$.
+
+Conversely, if we know that $D$ is on both circles (so its power to each is zero), and if we find another point on $AD$ (like $A$) that has equal power to both circles, then since two points determine the radical axis, and $D$ is on it, then line $AD$ would be the radical axis, implying that the second intersection $Y$ also lies on $AD$.
+
+So a sufficient condition: $\text{Pow}(A, \text{circle } BXD) = \text{Pow}(A, \text{circle } CED)$.
+
+Because then $A$ and $D$ both have equal power to both circles, so line $AD$ is the radical axis, hence contains both intersections.
+
+Thus, we can check whether $\text{Pow}(A, BXD) = \text{Pow}(A, CED)$.
+
+This is much easier!
+
+Recall: power of point $A$ w.r.t. circle through points $P,Q,R$ is $|AP| \cdot |AQ|$ if $A$ lies on line through $P,Q$? Not exactly. Power is defined as $AT^2$ where $T$ is tangent length, or for a circle, if we have two lines through $A$ intersecting circle at two points each, the product of distances to the intersection points is constant.
+
+But we can compute power using coordinates: if circle has equation $x^2+y^2+Dx+Ey+F=0$, then power of $(x_0,y_0)$ is $x_0^2+y_0^2+Dx_0+Ey_0+F$.
+
+But we can also compute power using known points: for circle $BXD$, since $B$ and $X$ are on x-axis, we might find the circle equation.
+
+But perhaps even easier: power

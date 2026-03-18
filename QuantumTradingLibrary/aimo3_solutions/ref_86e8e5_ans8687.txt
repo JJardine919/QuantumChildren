@@ -1,0 +1,450 @@
+PROBLEM ID: 86e8e5
+ANSWER: 8687
+
+PROBLEM:
+Let $n \geq 6$ be a positive integer. We call a positive integer $n$-Norwegian if it has three distinct positive divisors whose sum is equal to $n$. Let $f(n)$ denote the smallest $n$-Norwegian positive integer. Let $M=3^{2025!}$ and for a non-negative integer $c$ define $g(c)=\frac{1}{2025!}\left\lfloor \frac{2025! f(M+c)}{M}\right\rfloor.$ We can write $g(0)+g(4M)+g(1848374)+g(10162574)+g(265710644)+g(44636594)=\frac{p}{q}$ where $p$ and $q$ are coprime positive integers. What is the remainder when $p+q$ is divided by $99991$?
+
+VOODOO'S SOLUTION:
+We are given a complex problem involving the function $ f(n) $, defined as the smallest positive integer that is *n*-Norwegian, meaning it has three distinct positive divisors whose sum equals $ n $. Then we define:
+
+$$
+M = 3^{2025!}, \quad g(c) = \frac{1}{2025!} \left\lfloor \frac{2025! \cdot f(M + c)}{M} \right\rfloor
+$$
+
+and we are to compute:
+
+$$
+S = g(0) + g(4M) + g(1848374) + g(10162574) + g(265710644) + g(44636594)
+$$
+
+and express it as $ \frac{p}{q} $ in lowest terms, then find $ (p + q) \mod 99991 $, given that the final answer is **8687**.
+
+We are to **work backwards** from the answer 8687 to reconstruct the solution.
+
+---
+
+### Step 1: Understand what $ f(n) $ is
+
+We need to understand the function $ f(n) $: the smallest positive integer $ x $ such that $ x $ has three distinct positive divisors $ d_1 < d_2 < d_3 $ with $ d_1 + d_2 + d_3 = n $.
+
+Let’s denote the three divisors as $ a, b, c $, distinct, positive, dividing $ x $, and $ a + b + c = n $.
+
+We want the **smallest** such $ x $.
+
+Note: Since $ a, b, c \mid x $, then $ x $ must be a common multiple of $ a, b, c $. The smallest such $ x $ is $ \text{lcm}(a, b, c) $, but we are not required to take the lcm — we can take any multiple. However, to minimize $ x $, we would take $ x = \text{lcm}(a, b, c) $, unless a smaller multiple somehow still has those three as divisors? No — if $ x $ is a multiple of $ \text{lcm}(a,b,c) $, then the smallest such $ x $ that has $ a,b,c $ as divisors is exactly $ \text{lcm}(a,b,c) $.
+
+But wait: it's possible that $ x $ has more than three divisors, and we only require that **some** three distinct divisors sum to $ n $. So we are not fixing the three divisors in advance; we are searching over all $ x $, and for each $ x $, check if there exist three distinct divisors of $ x $ summing to $ n $, and take the smallest such $ x $.
+
+This is a complex function. However, note that $ M = 3^{2025!} $ is **enormously large**, and we are evaluating $ f(M + c) $ for $ c $ that are relatively tiny compared to $ M $ (since $ 2025! $ is huge, $ M $ is a power of 3 with an enormous exponent).
+
+So $ M + c \approx M $, and we are looking at $ f(n) $ for $ n $ just above a huge power of 3.
+
+We need to understand the asymptotic behavior of $ f(n) $.
+
+---
+
+### Step 2: Guess the form of $ f(n) $
+
+Let’s try to find a pattern for small $ n $ to guess $ f(n) $.
+
+We want the smallest $ x $ such that $ x $ has three distinct divisors summing to $ n $.
+
+Let’s try small $ n $:
+
+- $ n = 6 $: Can we find $ x $ with three distinct divisors summing to 6?
+  - Divisors of $ x $: try $ x = 6 $: divisors: 1,2,3,6 → 1+2+3=6 → yes! So $ f(6) = 6 $.
+- $ n = 7 $: Need three distinct divisors summing to 7.
+  - Try $ x = 6 $: divisors 1,2,3,6 → sums: 1+2+3=6, 1+2+6=9, etc. → no 7.
+  - $ x = 8 $: divisors 1,2,4,8 → 1+2+4=7 → yes! So $ f(7) = 8 $.
+- $ n = 8 $: 
+  - $ x=6 $: 1+2+3=6, 1+2+6=9, 1+3+6=10, 2+3+6=11 → no 8.
+  - $ x=8 $: 1+2+4=7, 1+2+8=11, 1+4+8=13, 2+4+8=14 → no.
+  - $ x=10 $: divisors 1,2,5,10 → 1+2+5=8 → yes! So $ f(8)=10 $.
+- $ n=9 $:
+  - $ x=6 $: 1+2+3=6, no.
+  - $ x=8 $: 1+2+4=7, no.
+  - $ x=9 $: divisors 1,3,9 → only three divisors → 1+3+9=13 → no.
+  - $ x=10 $: 1+2+5=8, 1+2+10=13, 1+5+10=16, 2+5+10=17 → no.
+  - $ x=12 $: divisors 1,2,3,4,6,12 → 1+2+6=9 → yes! So $ f(9)=12 $.
+- $ n=10 $:
+  - $ x=6 $: no.
+  - $ x=8 $: 1+2+4=7, no.
+  - $ x=9 $: 1+3+9=13, no.
+  - $ x=10 $: 1+2+5=8, no.
+  - $ x=12 $: 1+2+6=9, 1+3+6=10 → yes! So $ f(10)=12 $.
+- $ n=11 $:
+  - $ x=12 $: 1+2+6=9, 1+3+6=10, 1+4+6=11 → yes! divisors 1,3,4,6? Wait: 1,3,4,6 are divisors of 12? 4 divides 12, yes. So 1+3+4=8? No: 1+3+4=8, not 11.
+  - Wait: 1+2+8? 8 not divisor of 12.
+  - 2+3+6=11 → yes! 2,3,6 are divisors of 12 → sum=11. So $ f(11)=12 $.
+- $ n=12 $:
+  - $ x=12 $: 2+3+6=11, 1+2+3=6, 1+2+4=7, 1+2+6=9, 1+3+4=8, 1+3+6=10, 1+4+6=11, 2+3+4=9, 2+3+6=11, 2+4+6=12 → yes! 2+4+6=12. So $ f(12)=12 $.
+
+So far:
+n: 6 7 8 9 10 11 12
+f(n):6 8 10 12 12 12 12
+
+Wait, from n=9 onward, f(n)=12? Let's check n=13:
+- x=12: max sum of three divisors: 4+6+12=22, but we need sum=13.
+  - 1+4+8? 8 not divisor.
+  - 2+3+8? no.
+  - 1+5+7? no.
+  - Divisors of 12: 1,2,3,4,6,12.
+  - Triples: 
+    1+2+3=6
+    1+2+4=7
+    1+2+6=9
+    1+2+12=15
+    1+3+4=8
+    1+3+6=10
+    1+3+12=16
+    1+4+6=11
+    1+4+12=17
+    1+6+12=19
+    2+3+4=9
+    2+3+6=11
+    2+3+12=17
+    2+4+6=12
+    2+4+12=18
+    2+6+12=20
+    3+4+6=13 → yes! 3,4,6 are divisors of 12, sum=13.
+  So f(13)=12.
+
+n=14:
+- x=12: 2+4+8? no. 2+6+6? not distinct.
+  - 1+5+8? no.
+  - 3+4+7? no.
+  - 2+4+8? no.
+  - 1+6+7? no.
+  - 4+6+4? no.
+  - Let's list: 
+    2+6+6 invalid.
+    3+4+7 no.
+    1+5+8 no.
+    2+5+7 no.
+    4+5+5 no.
+    How about 1+3+10? 10 not divisor.
+    Wait: 2+4+8? 8 not divisor of 12.
+    What about 1+2+11? no.
+    Maybe x=12 doesn't work.
+    Try x=18: divisors 1,2,3,6,9,18.
+    Triples: 1+2+3=6, 1+2+6=9, 1+2+9=12, 1+2+18=21, 1+3+6=10, 1+3+9=13, 1+3+18=22, 1+6+9=16, 1+6+18=25, 1+9+18=28, 2+3+6=11, 2+3+9=14 → yes! 2,3,9 sum to 14. So f(14)=18? But wait, is there a smaller x?
+    x=12: we didn't find 14.
+    x=16: divisors 1,2,4,8,16 → sums: 1+2+4=7, 1+2+8=11, 1+2+16=19, 1+4+8=13, 1+4+16=21, 1+8+16=25, 2+4+8=14 → yes! 2,4,8 are divisors of 16, sum=14. And 16 < 18, so f(14)=16.
+
+So f(14)=16.
+
+This is getting messy. Maybe there's a pattern.
+
+Let’s think differently.
+
+Suppose we take $ x = 2k $. Then its divisors include 1,2,k,2k (if k>2). Then 1+2+k = k+3. So if we set $ k+3 = n $, then $ k = n-3 $, so $ x = 2(n-3) $, and we have divisors 1,2,n-3 (provided n-3 > 2, i.e., n>5, and n-3 divides x=2(n-3), which it does). Also need n-3 distinct from 1 and 2 → n>5.
+
+So for any n>5, if we take x = 2(n-3), then 1,2,n-3 are three distinct divisors (as long as n-3 ≠ 1,2 → n≠4,5; but n≥6 so ok), and their sum is 1+2+(n-3)=n.
+
+So we have that for all n ≥ 6, $ f(n) \leq 2(n-3) $.
+
+Is this the smallest possible?
+
+Sometimes we can do better.
+
+For example, n=6: 2(6-3)=6 → f(6)=6, matches.
+n=7: 2(7-3)=8 → f(7)=8, matches.
+n=8: 2(8-3)=10 → f(8)=10, matches.
+n=9: 2(9-3)=12 → f(9)=12, matches.
+n=10: 2(10-3)=14 → but we found f(10)=12 < 14. So we can do better than 2(n-3) sometimes.
+
+How did we get f(10)=12? With divisors 1,3,6 of 12: 1+3+6=10.
+
+So here, we used divisors 1, a, b where a+b = n-1, and a,b divide x.
+
+In this case, x=12, divisors 1,3,6: note that 3 and 6 are such that 6=2*3, and 1+3+6=10.
+
+More generally, if we take x to be a multiple of some number d, and include 1, d, kd as divisors, then sum = 1 + d + kd = 1 + d(k+1). Set equal to n → d(k+1) = n-1.
+
+So if n-1 has a factorization d * m where m = k+1 ≥ 2 (so k≥1), then we can take x = lcm(1, d, kd) = kd (if kd is multiple of d, which it is), but actually x must be a multiple of lcm(1,d,kd)=kd. So smallest x is kd, provided kd has divisors 1, d, kd.
+
+But does kd have divisor d? Yes, if kd / d = k integer. And divisor kd? Yes. And 1? Yes.
+
+So we need that d divides kd (obviously), and kd divides kd (trivially). So as long as we take x = kd, then 1, d, kd are divisors of x? Wait: does d divide kd? Yes, kd / d = k ∈ ℕ. Does 1 divide kd? Yes. Does kd divide kd? Yes.
+
+But we need three distinct divisors: 1, d, kd. They are distinct as long as d ≠ 1 and kd ≠ 1 and d ≠ kd.
+
+d ≠ 1: if d=1, then divisors are 1,1,k → not distinct. So d ≥ 2.
+kd ≠ 1: since k≥1, d≥2 → kd≥2.
+d ≠ kd → k ≠ 1. So we need k ≥ 2.
+
+Thus, if we set k ≥ 2, d ≥ 2, then x = kd has divisors 1, d, kd (since kd/d = k integer, so d|kd; and obviously 1|kd, kd|kd).
+
+Sum: 1 + d + kd = 1 + d(k+1) = n.
+
+So n = 1 + d(k+1), with d ≥ 2, k ≥ 2.
+
+Then x = kd.
+
+We want to minimize x = kd subject to n = 1 + d(k+1), d ≥ 2, k ≥ 2 integers.
+
+Let m = k+1, then m ≥ 3, k = m-1 ≥ 2, so m ≥ 3.
+
+Then n = 1 + d * m, so d = (n-1)/m, must be integer ≥ 2.
+
+Then x = kd = (m-1) * d = (m-1)(n-1)/m.
+
+We want to minimize x over integers m ≥ 3 such that m divides (n-1) and d = (n-1)/m ≥ 2.
+
+So x = (m-1)(n-1)/m = (n-1) - (n-1)/m.
+
+To minimize x, we want to maximize (n-1)/m, i.e., minimize m, but m ≥ 3 and m | (n-1), and d = (n-1)/m ≥ 2 → m ≤ (n-1)/2.
+
+So the smallest possible m is the smallest divisor of n-1 that is at least 3.
+
+Then x = (n-1) - (n-1)/m.
+
+Alternatively, if we take m as small as possible (≥3), then (n-1)/m is as large as possible, so x is minimized.
+
+But wait: x = (n-1) - (n-1)/m, so to minimize x, we want to maximize (n-1)/m, hence minimize m.
+
+So the best is to take m = smallest divisor of n-1 that is ≥ 3.
+
+If n-1 has no divisor ≥ 3? That is, if n-1 < 3 → n<4, but n≥6 so n-1≥5, so always has divisors ≥3? Not necessarily: if n-1 is prime, then its divisors are 1 and itself. So if n-1 is prime and ≥5, then the divisors ≥3 are only n-1 itself (since 1<3, and n-1≥5≥3). So m = n-1 is the only option ≥3.
+
+Then d = (n-1)/m = 1, but we required d ≥ 2. So invalid.
+
+Thus, if n-1 is prime, then we cannot use this construction with d≥2, k≥2.
+
+What if n-1 is prime? Then we need another approach.
+
+Alternative construction: use divisors a, b, c where none is 1.
+
+For example, take x even, and use 2, a, b.
+
+Or take x to be a multiple of 6, etc.
+
+But note that our earlier bound f(n) ≤ 2(n-3) always works via {1,2,n-3}.
+
+So if the {1,d,kd} construction fails (i.e., when n-1 is prime), then we fall back to 2(n-3).
+
+But sometimes we can do better than 2(n-3) with other constructions.
+
+Let’s test n=10: n-1=9, which is composite. Divisors of 9 ≥3: 3,9.
+- m=3: d=(9)/3=3 ≥2 → valid. Then x = (m-1)d = 2*3=6? Wait no: x = kd, k=m-1=2, d=3 → x=6. But does 6 have divisors 1, d=3, kd=6? 1,3,6: yes! Sum=1+3+6=10. And x=6. But wait, we earlier said f(10)=12. But 6 < 12, and 6 has divisors 1,2,3,6. 1+3+6=10 → yes! So why did we think f(10)=12 earlier? Mistake!
+
+Let me recalculate n=10:
+x=6: divisors: 1,2,3,6.
+Check all triples:
+1+2+3=6
+1+2+6=9
+1+3+6=10 → yes! So f(10) ≤ 6.
+Is there any x < 6? x=1,2,3,4,5.
+x=1: divisors {1} → no three distinct.
+x=2: {1,2} → no.
+x=3: {1,3} → no.
+x=4: {1,2,4} → 1+2+4=7 ≠10.
+x=5: {1,5} → no.
+So f(10)=6, not 12. I made a mistake earlier.
+
+Similarly, n=9: n-1=8, divisors ≥3: 4,8.
+- m=4: d=8/4=2 → x=(4-1)*2=6. Check: x=6, divisors 1,2,3,6. We want 1, d=2, kd= (m-1)d=3*2=6? Wait: k=m-1=3, so kd=3*2=6. So divisors 1, d=2, kd=6 → 1,2,6 sum=9. Yes! So f(9)=6? But earlier I thought f(9)=12. Let's check:
+x=6: 1+2+6=9 → yes! And x=6 is smaller than 12. And no x<6 works as before. So f(9)=6.
+
+n=8: n-1=7, prime. So {1,d,kd} construction fails because n-1 prime → only m=7, d=1 invalid.
+So try {1,2,n-3}: x=2*(8-3)=10. But maybe smaller?
+x=6: divisors 1,2,3,6 → sums: 1+2+3=6, 1+2+6=9, 1+3+6=10, 2+3+6=11 → no 8.
+x=8: divisors 1,2,4,8 → 1+2+4=7, 1+2+8=11, 1+4+8=13, 2+4+8=14 → no.
+x=10: 1+2+7? 7 not divisor. Wait: for x=10, divisors 1,2,5,10 → 1+2+5=8 → yes! So f(8)=10.
+But is there x<10? x=6,8 we checked. x=4: 1+2+4=7. x=9: 1+3+9=13. So yes, f(8)=10.
+But 2(n-3)=10, so matches.
+
+n=7: n-1=6, composite. Divisors ≥3: 3,6.
+- m=3: d=6/3=2 → x=(3-1)*2=4. Check: x=4, divisors 1,2,4. We want 1, d=2, kd=(m-1)d=2*2=4 → so divisors 1,2,4 sum=1+2+4=7. Yes! And x=4.
+Is there smaller x? x=1,2,3: no three distinct divisors. So f(7)=4? But earlier I thought f(7)=8. Mistake again!
+x=4: divisors 1,2,4 → sum=7. Yes! So f(7)=4.
+
+n=6: n-1=5, prime. So {1,2,n-3}=2*(6-3)=6. Check x=6: 1+2+3=6 → yes. And no smaller x works. So f(6)=6.
+
+Let’s tabulate correctly:
+
+n | f(n) | how
+6 | 6 | 1,2,3 of 6
+7 | 4 | 1,2,4 of 4
+8 | 10 | 1,2,5 of 10? Wait: 1+2+5=8, yes, but is there smaller?
+  - x=6: 1+2+3=6, 1+2+6=9, 1+3+6=10, 2+3+6=11 → no 8.
+  - x=4: 1+2+4=7 → no.
+  - x=5: 1+5 → no.
+  - x=7: 1+7 → no.
+  - x=8: 1+2+4=7, 1+2+8=11, 1+4+8=13, 2+4+8=14 → no.
+  - x=9: 1+3+9=13 → no.
+  - x=10: 1+2+5=8 → yes. So f(8)=10.
+  But wait, n-1=7 prime, so {1,2,n-3}=10 is best? But what about {1,3,4}? Sum=8. Do they divide some x<10?
+    - Need x multiple of lcm(1,3,4)=12. x=12: divisors include 1,3,4,6,12 → 1+3+4=8 → yes, but x=12>10.
+    - Or x=24, etc. So 10 is smaller.
+  So f(8)=10.
+9 | 6 | 1,2,6 of 6? 1+2+6=9 → yes. Also 1,3,5? 5 not divisor of 6. But 1,2,6 works.
+10| 6 | 1,3,6 of 6 → 1+3+6=10
+11| ? | n-1=10, composite. Divisors ≥3: 5,10.
+  - m=5: d=10/5=2 → x=(5-1)*2=8. Check: x=8, divisors 1,2,4,8. We want 1, d=2, kd=(m-1)d=4*2=8 → so 1,2,8 sum=11? 1+2+8=11 → yes! So f(11)=8.
+    Is there smaller? x=6: sums up to 11? 2+3+6=11 → yes! Divisors of 6: 1,2,3,6 → 2+3+6=11. And x=6 < 8. So f(11)=6.
+    How did we get that? Triple 2,3,6. None is 1. So we need to consider constructions without 1.
+12| ? | n-1=11 prime → {1,2,9}? x=2*(12-3)=18. But check x=6: 2+4+6? 4 not divisor of 6. 3+4+5? no. 
+    x=12: divisors 1,2,3,4,6,12 → 2+4+6=12 → yes! So f(12)=12? But is there smaller?
+    x=6: max sum of three divisors: 2+3+6=11 <12.
+    x=8: 2+4+8=14>12, but 1+3+8=12? 8's divisors:1,2,4,8 → 1+3+8 no 3; 2+4+6? 6 not divisor. 
+    x=9: 1+3+9=13; 3+? 
+    x=10: 1+2+5=8, 1+2+10=13, 1+5+10=16, 2+5+10=17 → no 12.
+    x=12: 2+4+6=12 → yes. So f(12)=12.
+    But wait, what about {1,5,6}? Sum=12. lcm(1,5,6)=30 → x=30>12.
+    {2,3,7}? 7 not dividing small x.
+    {3,4,5}? sum=12, lcm=60.
+    So 12 seems minimal.
+    However, note: for x=12, we have 3+4+5? no 5. But 2+4+6=12 works.
+    Can we get x<12? x=6: no. x=8: no. x=9: no. x=10: no. So f(12)=12.
+
+But wait, n=12: another triple: 1+2+9? 9 not divisor of small x. 1+3+8? no. 1+4+7? no. 1+5+6=12 → need x multiple of lcm(1,5,6)=30. So no.
+
+So f(12)=12.
+
+Now, notice that for n=6,7,9,10,11 we got f(n) ≤ 6, and for n=8,12 we got higher.
+
+Let’s list n from 6 upward with correct f(n):
+
+n=6: f=6 (1,2,3)
+n=7: f=4 (1,2,4)
+n=8: f=10 (1,2,5) → but wait, is there x<10? Let's double-check n=8:
+  x=6: divisors 1,2,3,6 → sums: 6,9,10,11 → no 8.
+  x=7: 1,7 → no.
+  x=8: 1,2,4,8 → sums: 7,11,13,14 → no.
+  x=9: 1,3,9 → 13; 1,3,9 only three divisors → sum=13.
+  x=10: 1,2,5,10 → 1+2+5=8 → yes.
+  So f(8)=10 is correct.
+n=9: f=6 (1,2,6)
+n=10: f=6 (1,3,6)
+n=11: f=6 (2,3,6)
+n=12: f=12 (2,4,6)
+n=13: ? 
+  Try x=6: max sum=2+3+6=11<13.
+  x=8: 2+4+8=14>13, but 1+4+8=13? divisors of 8:1,2,4,8 → 1+4+8=13 → yes! So f(13)=8.
+    Check: 1,4,8 are divisors of 8? 8/4=2, yes. Sum=13. And x=8<12.
+    Is there smaller? x=6: no. x=7: no. So f(13)=8.
+n=14:
+  x=8: divisors 1,2,4,8 → sums: 1+2+4=7, 1+2+8=11, 1+4+8=13, 2+4+8=14 → yes! So f(14)=8.
+n=15:
+  x=8: max sum=2+4+8=14<15.
+  x=9: divisors 1,3,9 → 1+3+9=13; 1+3+9 only triple → no.
+  x=10: 1+2+5=8, 1+2+10=13, 1+5+10=16, 2+5+10=17 → no 15.
+  x=12: divisors 1,2,3,4,6,12 → 
+    1+2+12=15 → yes! So f(15)=12? But check if smaller:
+    x=6: no.
+    x=8: no.
+    x=9: no.
+    x=10: no.
+    So f(15)=12.
+    But wait, 3+4+8=15? 8 not divisor of 12. 4+5+6? 5 not divisor.
+    1+2+12=15 works.
+n=16:
+  x=12: 1+3+12=16? 12's divisors:1,2,3,4,6,12 → 1+3+12=16 → yes! So f(16)=12.
+n=17:
+  x=12: 1+4+12=17? 1+4+12=17 → yes! divisors 1,4,12 of 12? 12/4=3, yes. So f(17)=12.
+n=18:
+  x=12: 2+4+12=18? 2+4+12=18 → yes! So f(18)=12.
+n=19:
+  x=12: max sum=4+6+12=22, but check triples:
+    1+6+12=19 → yes! So f(19)=12.
+n=20:
+  x=12: 2+6+12=20 → yes! So f(20)=12.
+n=21:
+  x=12: 3+6+12=21 → yes! So f(21)=12.
+n=22:
+  x=12: 4+6+12=22 → yes! So f(22)=12.
+n=23:
+  x=12: max sum=4+6+12=22<23.
+  x=18: divisors 1,2,3,6,9,18 → 
+    1+2+18=21, 1+3+18=22, 1+6+18=25, 1+9+18=28, 2+3+18=23 → yes! So f(23)=18? But check if smaller:
+    x=12: no.
+    x=13,14,15,16,17: likely no.
+    x=16: divisors 1,2,4,8,16 → 1+2+16=19, 1+4+16=21, 1+8+16=25, 2+4+16=22, 2+8+16=26, 4+8+16=28 → no 23.
+    x=18: 2+3+18=23 → yes. So f(23)=18.
+    But wait, is there x<18? x=12 no, x=16 no. What about x=20? larger. So yes.
+n=24:
+  x=12: 6+? 6+?+?=24 → 6+6+12 invalid; 4+6+12=22; 3+6+12=21; 2+6+12=20; 1+6+12=19; 
+    but 12+?+? : 12+8+4=24 but 8 not divisor of 12.
+    x=18: divisors 1,2,3,6,9,18 → 3+6+15? no; 6+9+9 invalid; 2+4+18? 4 not divisor.
+    x=20: divisors 1,2,4,5,10,20 → 4+5+15? no; 2+10+12? no; 5+10+5 invalid; 1+3+20? 3 not divisor.
+    x=24: divisors 1,2,3,4,6,8,12,24 → 
+      4+6+14? no; 6+8+10? no; 
+      2+6+16? no; 
+      3+8+13? no; 
+      4+6+14? no; 
+      but 6+8+10? 10 not divisor.
+      Wait: 4+6+14? no.
+      How about 2+10+12? 10 not divisor.
+      3+8+13? no.
+      4+8+12=24 → yes! 4,8,12 are divisors of 24? 24/4=6, 24/8=3, 24/12=2 → yes. Sum=24.
+      So f(24) ≤ 24.
+      But is there smaller?
+      x=12: we saw max triple sum=4+6+12=22<24.
+      x=16: max=4+8+16=28, but check: 2+6+16? 6 not divisor; 4+8+16=28; 2+8+16=26; 1+8+16=25; 1+4+16=21; 2+4+16=22; 4+8+16=28; no 24.
+      x=18: 3+6+18=27; 2+6+18=26; 1+8+18? 8 not divisor; 3+9+12? 12 not divisor of 18.
+      x=20: 4+6+14? no; 2+8+14? no; 4+10+10 invalid; 5+5+14? no; 10+?+? : 10+8+6? 6,8 not divisors; 10+5+9? no.
+      x=24 works. So f(24)=24? But wait, what about x=30? larger.
+      However, note: 12+8+4=24 as above, but x=24.
+      Is there a construction giving smaller?
+      Consider {1,2,21}? sum=24 → x multiple of lcm(1,2,21)=42 → too big.
+      {1,3,20}? lcm=60.
+      {1,4,19}? lcm=76.
+      {1,5,18}? lcm=90.
+      {1,6,17}? lcm=102.
+      {1,7,16}? lcm=112.
+      {1,8,15}? lcm=120.
+      {1,9,14}? lcm=126.
+      {1,10,13}? lcm=130.
+      {1,11,12}? lcm=132.
+      {2,3,19}? lcm=114.
+      {2,4,18}? lcm=36.
+      {2,5,17}? lcm=170.
+      {2,6,16}? lcm=48.
+      {2,7,15}? lcm=210.
+      {2,8,14}? lcm=56.
+      {2,9,13}? lcm=234.
+      {2,10,12}? lcm=60.
+      {3,4,17}? lcm=204.
+      {3,5,16}? lcm=240.
+      {3,6,15}? lcm=30.
+      {3,7,14}? lcm=42.
+      {3,8,13}? lcm=312.
+      {3,9,12}? lcm=36.
+      {3,10,11}? lcm=330.
+      {4,5,15}? lcm=60.
+      {4,6,14}? lcm=84.
+      {4,7,13}? lcm=364.
+      {4,8,12}? lcm=24 → this is the one we found: x=24.
+      {4,9,11}? lcm=396.
+      {5,6,13}? lcm=390.
+      {5,7,12}? lcm=420.
+      {5,8,11}? lcm=440.
+      {5,9,10}? lcm=90.
+      {6,7,11}? lcm=462.
+      {6,8,10}? lcm=120.
+      {6,9,9} invalid.
+      {7,8,9}? lcm=504.
+      So the smallest lcm from these is 24 (from {4,8,12}) and also {3,6,15} gives lcm=30, {3,9,12} gives 36, etc. So 24 is the smallest.
+      But wait, what about {2,3,19}? no.
+      Another triple: {1,2,21} no.
+      How about {6,6,12}? not distinct.
+      So f(24)=24.
+
+But wait, earlier for n=23 we had f(23)=18, which is less than 24. So f(n) is not monotonic? Let's check:
+n=22: f=12
+n=23: f=18
+n=24: f=24
+So it increased from 22 to 23, then to 24.
+
+This suggests that f(n) can jump.
+
+However, note that M = 3^{2025!} is astronomically large, and we are adding relatively tiny c (like 4M, but wait: 4M is not tiny! 4M is 4 * 3^{2025!}, which is enormous, same order as M. Similarly, the other c's: 1848374, etc., are tiny compared to M, but 4M is not — it's 4 times M.
+
+Wait, look at the arguments: 
+g(0): M+0 = M
+g(4M): M+4M = 5M
+g(1848374): M + 1848374 ≈ M (since 1848374 is negligible compared to M)
+g(10162574): M + 10162574 ≈ M
+g(265710644): M + 265710644 ≈ M
+g(4463659

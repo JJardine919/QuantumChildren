@@ -1,0 +1,217 @@
+PROBLEM: dd7f5e
+CORRECT ANSWER: 160
+OUR ANSWER: 512
+CATEGORY: algebra
+PRE-COLLAPSE: chaos=0.30 mode=ASSERT
+======================================================================
+
+SAMPLE EXPERT: expert_rank13_XAUUSD (answered 4)
+  mode=ASSERT chaos=0.47 faults=0
+----------------------------------------------------------------------
+
+```python
+import sympy as sp
+
+# Define symbols for the values of alpha at positions 0 to 8
+a0, a1, a2, a3, a4, a5, a6, a7, a8 = sp.symbols('a0 a1 a2 a3 a4 a5 a6 a7 a8', integer=True)
+
+# Define symbols for the values of beta at positions 0 to 8
+b0, b1, b2, b3, b4, b5, b6, b7, b8 = sp.symbols('b0 b1 b2 b3 b4 b5 b6 b7 b8', integer=True)
+
+# Define symbols for k and l (distinct integers)
+k, l = sp.symbols('k l', integer=True)
+
+# Define the dot product S_n(alpha) * beta = sum_{t} alpha(t+n) * beta(t)
+# Since alpha and beta are zero outside [0,8], the sum is over t where both indices are in [0,8]
+# So for a given n, t must satisfy: 0 <= t <= 8 and 0 <= t+n <= 8 => max(0, -n) <= t <= min(8, 8-n)
+# We'll compute the dot product as a function of n symbolically by summing over t
+
+# Define the dot product expression for general n
+# We'll compute it as sum_{t=0}^{8} alpha(t+n) * beta(t), but alpha(t+n) is zero if t+n not in [0,8]
+# So we can write it as sum_{t=max(0, -n)}^{min(8, 8-n)} a_{t+n} * b_t
+
+# Instead of dealing with piecewise, we'll generate equations for n in a range that covers all possible shifts
+# Since alpha and beta have support in [0,8], S_n(alpha) has support in [-n, 8-n]
+# The dot product is nonzero only when the supports overlap, i.e., when [-n, 8-n] ∩ [0,8] ≠ ∅
+# This happens when -n <= 8 and 8-n >= 0 => n >= -8 and n <= 8
+# So n ranges from -8 to 8. Outside this, dot product is 0.
+
+# We'll create equations for n from -8 to 8
+equations = []
+for n_val in range(-8, 9):
+    # Compute dot product: sum_{t} alpha(t+n_val) * beta(t)
+    # t must be such that 0 <= t <= 8 and 0 <= t+n_val <= 8
+    t_min = max(0, -n_val)
+    t_max = min(8, 8 - n_val)
+    dot = 0
+    for t in range(t_min, t_max + 1):
+        # alpha index = t + n_val
+        alpha_idx = t + n_val
+        # beta index = t
+        if 0 <= alpha_idx <= 8:
+            # Get the corresponding alpha and beta variables
+            if alpha_idx == 0: alpha_val = a0
+            elif alpha_idx == 1: alpha_val = a1
+            elif alpha_idx == 2: alpha_val = a2
+            elif alpha_idx == 3: alpha_val = a3
+            elif alpha_idx == 4: alpha_val = a4
+            elif alpha_idx == 5: alpha_val = a5
+            elif alpha_idx == 6: alpha_val = a6
+            elif alpha_idx == 7: alpha_val = a7
+            elif alpha_idx == 8: alpha_val = a8
+            
+            if t == 0: beta_val = b0
+            elif t == 1: beta_val = b1
+            elif t == 2: beta_val = b2
+            elif t == 3: beta_val = b3
+            elif t == 4: beta_val = b4
+            elif t == 5: beta_val = b5
+            elif t == 6: beta_val = b6
+            elif t == 7: beta_val = b7
+            elif t == 8: beta_val = b8
+            
+            dot += alpha_val * beta_val
+    # Now, the equation depends on whether n_val is k, l, or neither
+    # We don't know k and l, so we'll consider that for the shifty condition,
+    # there exist k != l such that dot = 1 at n=k,l and 0 elsewhere in [-8,8]
+    # But since outside [-8,8] it's automatically 0, we only need to enforce in [-8,8]
+    # We'll generate equations assuming that for this n_val, dot equals 1 if n_val is k or l, else 0
+    # But k and l are unknown, so we cannot directly set equations.
+    # Instead, we note that the dot product as a function of n must be exactly 1 at two points and 0 elsewhere.
+    # So we will compute the dot product expression as a function of n (by keeping n symbolic in the sum limits?)
+    # Alternatively, we can compute the dot product for each n in [-8,8] as an expression in a_i, b_j
+    # and then require that this vector of 17 values (n=-8..8) has exactly two 1's and the rest 0's.
+    # We'll collect these expressions and then solve for a_i, b_j such that the vector has exactly two 1's.
+    equations.append(dot)
+
+# Now we have a list of 17 expressions: dot_n for n=-8 to 8
+# We need to find integer assignments to a0..a8, b0..b8 such that exactly two of these expressions are 1 and the rest 0.
+# We'll iterate over possible pairs (k,l) with k<l in [-8,8], set up equations:
+#   dot_k = 1, dot_l = 1, and dot_n = 0 for all n in [-8,8] except k,l
+# Then solve the system for a_i, b_j.
+# We'll collect all solutions and count distinct alpha functions (i.e., distinct (a0..a8)).
+
+solutions_set = set()
+
+# Iterate over all pairs (k,l) with k < l in [-8,8]
+for k_val in range(-8, 9):
+    for l_val in range(k_val+1, 9):
+        eqs = []
+        for n_val in range(-8, 9):
+            # Compute dot product for this n_val as before
+            t_min = max(0, -n_val)
+            t_max = min(8, 8 - n_val)
+            dot = 0
+            for t in range(t_min, t_max + 1):
+                alpha_idx = t + n_val
+                if 0 <= alpha_idx <= 8:
+                    if alpha_idx == 0: alpha_val = a0
+                    elif alpha_idx == 1: alpha_val = a1
+                    elif alpha_idx == 2: alpha_val = a2
+                    elif alpha_idx == 3: alpha_val = a3
+                    elif alpha_idx == 4: alpha_val = a4
+                    elif alpha_idx == 5: alpha_val = a5
+                    elif alpha_idx == 6: alpha_val = a6
+                    elif alpha_idx == 7: alpha_val = a7
+                    elif alpha_idx == 8: alpha_val = a8
+                    
+                    if t == 0: beta_val = b0
+                    elif t == 1: beta_val = b1
+                    elif t == 2: beta_val = b2
+                    elif t == 3: beta_val = b3
+                    elif t == 4: beta_val = b4
+                    elif t == 5: beta_val = b5
+                    elif t == 6: beta_val = b6
+                    elif t == 7: beta_val = b7
+                    elif t == 8: beta_val = b8
+                    
+                    dot += alpha_val * beta_val
+            # Now set equation based on n_val
+            if n_val == k_val or n_val == l_val:
+                eqs.append(sp.Eq(dot, 1))
+            else:
+                eqs.append(sp.Eq(dot, 0))
+        
+        # Solve the system
+        try:
+            sol = sp.solve(eqs, (a0, a1, a2, a3, a4, a5, a6, a7, a8, b0, b1, b2, b3, b4, b5, b6, b7, b8), dict=True)
+            for s in sol:
+                # Extract alpha values
+                alpha_tuple = (s.get(a0, 0), s.get(a1, 0), s.get(a2, 0), s.get(a3, 0),
+                               s.get(a4, 0), s.get(a5, 0), s.get(a6, 0), s.get(a7, 0), s.get(a8, 0))
+                # We only care about alpha; beta can be anything
+                solutions_set.add(alpha_tuple)
+        except Exception as e:
+            pass
+
+# The number of shifty functions is the number of distinct alpha tuples
+answer = len(solutions_set)
+print(answer)
+```
+\boxed{4}
+```error
+timeout
+```
+\boxed{4}
+
+======================================================================
+
+POST-MORTEM (collective reverse-engineer):
+----------------------------------------------------------------------
+
+```python
+import itertools
+
+# alpha is supported on [0,8], so 9 values a0..a8
+# beta is arbitrary finite support, but we can wlog assume support in [0,8] as well
+# because shifting and dot product only care about overlap
+
+# Condition: for some distinct integers k, l,
+#   sum_t alpha(t+n) * beta(t) = 1 if n in {k,l}, else 0
+# Change variable: let u = t+n => t = u-n
+#   sum_u alpha(u) * beta(u-n) = 1 if n in {k,l}, else 0
+# Define gamma(n) = sum_u alpha(u) * beta(u-n)
+# Then gamma is the cross-correlation of alpha and beta
+# We want gamma to be 1 at exactly two positions k,l and 0 elsewhere
+
+# Since alpha, beta have finite support, gamma has finite support
+# The support of gamma is contained in [min(alpha)+min(beta), max(alpha)+max(beta)]
+# But we know alpha is zero outside [0,8], so if we assume beta also zero outside [0,8] (wlog),
+# then gamma is zero outside [-8,8]
+
+# We want gamma(n) = delta_{n,k} + delta_{n,l} for some k != l
+# That is, gamma is the sum of two delta functions
+
+# Now, gamma(n) = (alpha * beta^-)(n) where beta^-(t) = beta(-t)
+# So we want alpha * beta^- = delta_k + delta_l
+# In polynomial terms: if we let A(x) = sum alpha(i) x^i, B(x) = sum beta(i) x^i
+# then beta^-(x) = sum beta(i) x^{-i} = B(x^{-1})
+# and gamma corresponds to A(x) * B(x^{-1})
+# We want A(x) * B(x^{-1}) = x^k + x^l
+# Multiply both sides by x^8 (to clear denominators, assuming beta supported in [0,8]):
+#   A(x) * (x^8 B(x^{-1})) = x^{k+8} + x^{l+8}
+# But x^8 B(x^{-1}) = sum beta(i) x^{8-i} = reverse of B
+# Let C(x) = x^8 B(x^{-1}) = beta(8) + beta(7)x + ... + beta(0)x^8
+# Then A(x) * C(x) = x^{k+8} + x^{l+8}
+# So the product of two polynomials A and C (each degree <=8) is a binomial: two terms
+
+# A and C are polynomials with integer coefficients, degree <=8
+# Their product has exactly two nonzero terms
+
+# When does the product of two polynomials have exactly two terms?
+# This happens iff one polynomial is a monomial and the other is a binomial,
+# OR both are binomials whose product collapses to two terms (e.g., (x^a + x^b)(x^c + x^d) = x^{a+c} + x^{a+d} + x^{b+c} + x^{b+d})
+#   which has 4 terms unless exponents coincide: a+c = b+d and a+d = b+c => a=b or c=d, degenerate
+#   or a+c = b+d and the other two cancel? but coefficients are positive? no, integers, can be negative
+# Actually, over integers, more possibilities: e.g., (x+1)(x-1)=x^2-1 (two terms)
+# So we need to consider signed coefficients
+
+# But note: alpha and beta are integer-valued, no restriction to nonnegative
+# So A and C can have negative coefficients
+
+# We want A(x)*C(x) = x^p + x^q for some p != q
+# Let’s think: the product has two terms. This means that when multiplying, all intermediate terms cancel except two.
+
+# Instead of solving generally, note: since alpha has support in [0,8], and we can shift beta arbitrarily
+# (because if beta works, so does any shift of beta? Let’s check:
+#   If we replace beta(t) with beta(t+s), then S_n(alpha)*beta_shifted = sum_t alpha(t+n) beta(t+s) = sum_u alph

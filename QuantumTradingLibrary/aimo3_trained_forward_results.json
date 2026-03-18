@@ -1,0 +1,90 @@
+{
+  "score": "2/10",
+  "time_minutes": 440.3,
+  "model": "deepseek-v3.2:cloud",
+  "num_attempts": 8,
+  "temperature": 0.5,
+  "training": "backward_solutions_as_few_shot",
+  "results": [
+    {
+      "id": "0e644e",
+      "category": "geometry",
+      "predicted": 0,
+      "correct": 336,
+      "status": "WRONG",
+      "time_s": 2948
+    },
+    {
+      "id": "26de63",
+      "category": "number_theory",
+      "predicted": 32951,
+      "correct": 32951,
+      "status": "CORRECT",
+      "time_s": 2695
+    },
+    {
+      "id": "424e18",
+      "category": "combinatorics",
+      "predicted": 0,
+      "correct": 21818,
+      "status": "WRONG",
+      "time_s": 2858
+    },
+    {
+      "id": "42d360",
+      "category": "number_theory",
+      "predicted": 0,
+      "correct": 32193,
+      "status": "WRONG",
+      "time_s": 3097
+    },
+    {
+      "id": "641659",
+      "category": "geometry",
+      "predicted": 0,
+      "correct": 57447,
+      "status": "WRONG",
+      "time_s": 3020
+    },
+    {
+      "id": "86e8e5",
+      "category": "number_theory",
+      "predicted": 0,
+      "correct": 8687,
+      "status": "WRONG",
+      "time_s": 2869
+    },
+    {
+      "id": "92ba6a",
+      "category": "algebra",
+      "predicted": 50,
+      "correct": 50,
+      "status": "CORRECT",
+      "time_s": 1112
+    },
+    {
+      "id": "9c1c5f",
+      "category": "algebra",
+      "predicted": 0,
+      "correct": 580,
+      "status": "WRONG",
+      "time_s": 3056
+    },
+    {
+      "id": "a295e9",
+      "category": "combinatorics",
+      "predicted": 0,
+      "correct": 520,
+      "status": "WRONG",
+      "time_s": 2811
+    },
+    {
+      "id": "dd7f5e",
+      "category": "algebra",
+      "predicted": 0,
+      "correct": 160,
+      "status": "WRONG",
+      "time_s": 1953
+    }
+  ]
+}

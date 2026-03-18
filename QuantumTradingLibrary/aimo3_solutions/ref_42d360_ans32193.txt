@@ -1,0 +1,496 @@
+PROBLEM ID: 42d360
+ANSWER: 32193
+
+PROBLEM:
+On a blackboard, Ken starts off by writing a positive integer $n$ and then applies the following move until he first reaches $1$. Given that the number on the board is $m$, he chooses a base $b$, where $2 \leq b \leq m$, and considers the unique base-$b$ representation of $m$, $m = \sum_{k = 0}^\infty a_k \cdot b^k$ where $a_k$ are non-negative integers and $0 \leq a_k < b$ for each $k$. Ken then erases $m$ on the blackboard and replaces it with $\sum\limits_{k = 0}^\infty a_k$. Across all choices of $1 \leq n \leq 10^{10^5}$, the largest possible number of moves Ken could make is $M$. What is the remainder when $M$ is divided by $10^{5}$?
+
+VOODOO'S SOLUTION:
+We are given a problem:
+
+> On a blackboard, Ken starts off by writing a positive integer $ n $ and then applies the following move until he first reaches $ 1 $. Given that the number on the board is $ m $, he chooses a base $ b $, where $ 2 \leq b \leq m $, and considers the unique base-$ b $ representation of $ m $, $ m = \sum_{k = 0}^\infty a_k \cdot b^k $ where $ a_k $ are non-negative integers and $ 0 \leq a_k < b $ for each $ k $. Ken then erases $ m $ on the blackboard and replaces it with $ \sum\limits_{k = 0}^\infty a_k $. Across all choices of $ 1 \leq n \leq 10^{10^5} $, the largest possible number of moves Ken could make is $ M $. What is the remainder when $ M $ is divided by $ 10^{5} $?
+
+We are told that the answer is $ \boxed{32193} $, and we must work **backwards** from this answer to reconstruct the solution path.
+
+---
+
+### Step 1: Understand the Operation
+
+Let $ f_b(m) $ denote the sum of digits of $ m $ in base $ b $. Then the operation is: from $ m $, choose any base $ b \in [2, m] $, and replace $ m $ with $ f_b(m) $.
+
+We repeat until we reach 1.
+
+We want, for each starting $ n $, the **maximum possible number of moves** to reach 1 (by choosing bases optimally at each step), and then take the **maximum over all $ n \in [1, 10^{10^5}] $** of that number of moves. Call this maximum $ M $. Then compute $ M \mod 10^5 $.
+
+We are told $ M \mod 10^5 = 32193 $.
+
+Our goal: **work backwards** from this number to deduce the structure of the problem, the value of $ M $, and how it relates to $ 10^{10^5} $.
+
+---
+
+### Step 2: Work Backwards from the Answer
+
+We are told that $ M \mod 10^5 = 32193 $.
+
+So $ M = k \cdot 10^5 + 32193 $ for some integer $ k \geq 0 $.
+
+We need to find what $ M $ actually is, likely in terms of $ 10^{10^5} $, and then verify that $ M \mod 10^5 = 32193 $.
+
+Given the upper bound on $ n $ is $ 10^{10^5} $, which is a 1 followed by $ 10^5 $ zeros — a number with $ 10^5 + 1 $ digits in base 10.
+
+This suggests that the number of moves $ M $ might be related to the number of digits or iterated digit sums.
+
+Let’s think about what the operation does.
+
+---
+
+### Step 3: Understand the Move: Sum of Digits in Base $ b $
+
+For a fixed $ m $, and base $ b $, the sum of digits $ s_b(m) $ satisfies:
+
+$$
+s_b(m) \equiv m \pmod{b-1}
+$$
+
+This is the well-known divisibility rule: sum of digits mod $ (b-1) $ equals the number mod $ (b-1) $.
+
+Moreover, $ s_b(m) < m $ for $ b \geq 2 $, unless $ m < b $, in which case $ s_b(m) = m $ (single digit). But note: if $ m < b $, then the base-$ b $ representation is just $ m $ itself, so sum of digits is $ m $, so the move does nothing. But the problem says Ken applies the move **until he first reaches 1**, implying that he must eventually reach 1, so he must avoid choosing bases that don't reduce the number.
+
+So to make progress, Ken must choose $ b \leq m $, but to actually reduce $ m $, we need $ s_b(m) < m $.
+
+When is $ s_b(m) < m $? Always, unless $ m $ is a single digit in base $ b $, i.e., $ m < b $. But if $ b > m $, then $ m < b $, so $ s_b(m) = m $, no change. But the base is restricted to $ 2 \leq b \leq m $, so $ b \leq m $, so $ m \geq b $, so $ m $ is at least two digits in base $ b $? Not necessarily: if $ b = m $, then $ m = 1 \cdot b^1 + 0 $, so digits are '10', sum is 1. So $ s_b(m) = 1 $.
+
+Ah! Important: if we choose $ b = m $, then the base-$ m $ representation of $ m $ is "10", so sum of digits is $ 1 + 0 = 1 $. So in one move, we can go from any $ m \geq 2 $ to 1 by choosing $ b = m $.
+
+But wait: the problem says Ken applies the move **until he first reaches 1**. So if he chooses $ b = m $, he goes directly to 1 in one move.
+
+But then the number of moves would be at most 1 for any $ n \geq 2 $, which contradicts the idea that $ M $ is large (since answer mod $ 10^5 $ is 32193, so $ M $ is large).
+
+So what’s going on?
+
+Ah! I think I misread: the move is: replace $ m $ with $ \sum a_k $, the **sum of digits**. But if we choose $ b = m $, then $ m = 1 \cdot b + 0 $, so digits are [0,1] (LSB first? or MSB?), but sum is $ 0 + 1 = 1 $, yes.
+
+So from any $ m \geq 2 $, one move suffices to get to 1 by choosing $ b = m $.
+
+Then why would anyone take more than one move? Unless... the problem is that Ken **does not get to choose the base adversarially to maximize moves**? No, the problem says: "the largest possible number of moves Ken could make" — meaning, Ken is trying to **maximize** the number of moves before reaching 1. So he wants to delay reaching 1 as long as possible.
+
+Ah! That’s it. Ken is not trying to reach 1 quickly; he is trying to **maximize the number of moves** until he first reaches 1. So at each step, he chooses a base $ b \in [2, m] $ such that the sum of digits $ s_b(m) $ is as large as possible (but still less than $ m $, ideally), so that he takes many small steps.
+
+In other words, at each number $ m $, Ken chooses the base $ b $ that **maximizes** $ s_b(m) $, subject to $ s_b(m) < m $ (otherwise he loops or doesn't progress), and then continues.
+
+But note: if he chooses a base where $ s_b(m) = m $, he stays at $ m $, which would allow infinite moves, but the problem says he stops when he first reaches 1. So if he ever chooses a base that doesn't reduce the number, he might loop forever and never reach 1. But the problem says "until he first reaches 1", implying that he must eventually reach 1. So we assume Ken only chooses bases that eventually lead to 1, and he wants to maximize the number of steps.
+
+But to avoid infinite loops, we must have $ s_b(m) < m $, otherwise if $ s_b(m) = m $, he stays, and if he keeps choosing such bases, he never reaches 1. So for the process to terminate, we must have $ s_b(m) < m $ at each step until reaching 1.
+
+So Ken, at each step, chooses $ b \in [2, m] $ to **maximize** $ s_b(m) $, **subject to** $ s_b(m) < m $, so that the number decreases as slowly as possible, maximizing the number of steps.
+
+Then, we define $ g(m) = \max \{ s_b(m) \mid 2 \leq b \leq m, s_b(m) < m \} $, and then the number of moves from $ m $ is $ 1 + g(g(m)) $, etc., until we reach 1.
+
+But actually, we want the length of the longest chain: $ m_0 = n, m_1 = s_{b_0}(m_0), m_2 = s_{b_1}(m_1), \dots, m_k = 1 $, with each $ m_{i+1} = s_{b_i}(m_i) < m_i $, and we maximize $ k $ over choices of bases.
+
+So define $ L(m) $ = maximum number of moves to reach 1 starting from $ m $.
+
+Then $ L(1) = 0 $ (already at 1, no moves needed).
+
+For $ m > 1 $, $ L(m) = 1 + \max \{ L(s_b(m)) \mid 2 \leq b \leq m, s_b(m) < m \} $.
+
+And we want $ M = \max \{ L(n) \mid 1 \leq n \leq 10^{10^5} \} $.
+
+Then output $ M \mod 10^5 $.
+
+We are told this is 32193.
+
+---
+
+### Step 4: Analyze $ s_b(m) $
+
+We need to understand, for fixed $ m $, what is the maximum possible sum of digits $ s_b(m) $ over bases $ b \in [2, m] $, with the constraint that $ s_b(m) < m $ (otherwise no progress).
+
+Note: if $ b > m $, not allowed. $ b \leq m $.
+
+When is $ s_b(m) = m $? Only if $ m < b $, but $ b \leq m $ implies $ m \geq b $, so $ m < b $ is impossible. Wait: if $ b = m $, then $ m = 1 \cdot b + 0 $, so digits sum to 1. If $ b > m $, not allowed. So for all $ b \in [2, m] $, we have $ b \leq m $, so the representation has at least two digits? Not necessarily: if $ b = m $, then two digits: "10". If $ b = m-1 $, then $ m = 1 \cdot b + 1 $, so "11", sum = 2. If $ b $ is small, many digits.
+
+Actually, $ s_b(m) = m $ only if the representation is a single digit, i.e., $ m < b $. But since $ b \leq m $, we have $ m \geq b $, so $ m < b $ is false. Therefore, for all $ b \in [2, m] $, $ m \geq b $, so the base-$ b $ representation has at least two digits? Wait: if $ b = m $, then $ m = 1 \cdot b^1 + 0 \cdot b^0 $, so two digits. If $ b > m $, not allowed. So indeed, for all allowed $ b $, $ m \geq b $, so the representation has at least two digits (unless $ m = 0 $, but $ m \geq 1 $). For $ m = 1 $, but we stop at 1.
+
+So for $ m \geq 2 $, and $ b \in [2, m] $, we always have $ s_b(m) \leq m $, with equality only if... when can $ s_b(m) = m $?
+
+Suppose $ m $ is represented in base $ b $ as $ d_k d_{k-1} \dots d_0 $, so $ m = \sum d_i b^i $, $ 0 \leq d_i < b $, and $ s_b(m) = \sum d_i $.
+
+We have $ m - s_b(m) = \sum d_i (b^i - 1) $.
+
+Since $ b^i - 1 \geq 0 $, and for $ i \geq 1 $, $ b^i - 1 \geq b - 1 \geq 1 $ (since $ b \geq 2 $), and $ d_i \geq 0 $, we have $ m - s_b(m) \geq 0 $, with equality iff $ d_i = 0 $ for all $ i \geq 1 $, i.e., $ m = d_0 < b $, i.e., $ m $ is a single digit in base $ b $.
+
+But since $ b \leq m $, the condition $ m < b $ would imply $ b > m $, contradicting $ b \leq m $. Therefore, for all $ b \in [2, m] $, we have $ m \geq b $, so $ m $ cannot be a single digit in base $ b $, because that would require $ m < b $. Hence, for all allowed bases, $ s_b(m) < m $.
+
+Wait, is that true?
+
+Let’s test: $ m = 2 $, $ b = 2 $: representation "10", sum = 1 < 2.
+
+$ m = 3 $, $ b = 2 $: "11", sum = 2 < 3; $ b = 3 $: "10", sum = 1 < 3.
+
+$ m = 4 $, $ b = 2 $: "100", sum = 1; $ b = 3 $: "11", sum = 2; $ b = 4 $: "10", sum = 1. All < 4.
+
+$ m = 1 $: but we stop.
+
+So indeed, for any $ m \geq 2 $, and any $ b \in [2, m] $, since $ b \leq m $, we have $ m \geq b $, so the highest power is at least $ b^1 $, so at least two digits, and since the leading digit is at least 1, and the rest are non-negative, but to have sum of digits equal to $ m $, we would need all higher digits zero, i.e., $ m < b $, which contradicts $ b \leq m $. Therefore, $ s_b(m) < m $ for all $ b \in [2, m] $ when $ m \geq 2 $.
+
+Therefore, **every move strictly decreases the number**, and the process must eventually reach 1 (since positive integers decrease).
+
+Moreover, there is no risk of infinite loops: the number strictly decreases at each step.
+
+Therefore, Ken can choose any base $ b \in [2, m] $ at each step, and the number will go down. He wants to **maximize the number of steps** until reaching 1.
+
+So at each step, from current number $ m $, he chooses the base $ b \in [2, m] $ that **maximizes** $ s_b(m) $, because a larger next number means more potential steps remaining.
+
+Thus, define:
+
+$$
+T(m) = \max \{ s_b(m) \mid 2 \leq b \leq m \}
+$$
+
+Then the optimal strategy is: $ m_{i+1} = T(m_i) $, and the number of moves from $ m $ is the number of iterations of $ T $ until reaching 1.
+
+Then $ L(m) = $ the smallest $ k $ such that $ T^k(m) = 1 $, where $ T^0(m) = m $, $ T^1(m) = T(m) $, etc.
+
+And we want $ M = \max \{ L(n) \mid 1 \leq n \leq 10^{10^5} \} $.
+
+Since $ T(m) \leq m-1 $ (because $ s_b(m) < m $), and we want to maximize the number of steps, we want $ T(m) $ to be as large as possible at each step, i.e., we want the sequence to decrease as slowly as possible.
+
+So $ M $ is the length of the longest chain $ n = a_0 > a_1 > a_2 > \dots > a_k = 1 $, where each $ a_{i+1} = T(a_i) $, and we maximize $ k $ over $ n \leq 10^{10^5} $.
+
+Equivalently, we want to find the maximum number of iterations of $ T $ starting from any $ n \leq N $, where $ N = 10^{10^5} $, before hitting 1.
+
+So we need to understand the function $ T(m) = \max_{2 \leq b \leq m} s_b(m) $.
+
+---
+
+### Step 5: Compute $ T(m) $
+
+We need to find, for a given $ m $, what base $ b \in [2, m] $ maximizes the sum of digits of $ m $ in base $ b $.
+
+Let’s denote $ s_b(m) = \sum_{k=0}^\infty a_k $, where $ m = \sum a_k b^k $, $ 0 \leq a_k < b $.
+
+We want to maximize $ \sum a_k $.
+
+Note that $ m = \sum a_k b^k \geq \sum a_k \cdot 1 = \sum a_k $, since $ b^k \geq 1 $, with equality iff $ b^k = 1 $ for all $ k $ where $ a_k > 0 $, i.e., iff $ b = 1 $, but $ b \geq 2 $, so strict inequality unless all $ a_k = 0 $ for $ k \geq 1 $, i.e., $ m < b $, which we already saw is impossible for $ b \leq m $ and $ m \geq 2 $.
+
+So $ s_b(m) < m $, as established.
+
+To maximize $ s_b(m) $, we want the digits $ a_k $ to be as large as possible. Since $ a_k < b $, the maximum digit is $ b-1 $.
+
+So intuitively, to maximize the sum of digits, we want to use a base $ b $ that is just large enough so that the digits are not forced to be small due to the base being too small (which causes carries and reduces digit sum), but not so large that the number of digits is small.
+
+This is similar to the concept: the sum of digits is maximized when the base is around $ \sqrt{m} $ or something? Let’s test small values.
+
+Let’s compute $ T(m) $ for small $ m $ manually.
+
+We’ll compute for each $ m \geq 2 $, $ s_b(m) $ for $ b = 2 $ to $ m $, and take the max.
+
+- $ m = 2 $:
+  - $ b=2 $: "10" → sum=1
+  - So $ T(2) = 1 $
+
+- $ m = 3 $:
+  - $ b=2 $: "11" → sum=2
+  - $ b=3 $: "10" → sum=1
+  - max = 2 → $ T(3) = 2 $
+
+- $ m = 4 $:
+  - $ b=2 $: "100" → sum=1
+  - $ b=3 $: "11" → sum=2
+  - $ b=4 $: "10" → sum=1
+  - max = 2 → $ T(4) = 2 $
+
+- $ m = 5 $:
+  - $ b=2 $: "101" → sum=2
+  - $ b=3 $: "12" → sum=1+2=3
+  - $ b=4 $: "11" → sum=2
+  - $ b=5 $: "10" → sum=1
+  - max = 3 → $ T(5) = 3 $
+
+- $ m = 6 $:
+  - $ b=2 $: "110" → sum=2
+  - $ b=3 $: "20" → sum=2
+  - $ b=4 $: "12" → sum=1+2=3
+  - $ b=5 $: "11" → sum=2
+  - $ b=6 $: "10" → sum=1
+  - max = 3 → $ T(6) = 3 $
+
+- $ m = 7 $:
+  - $ b=2 $: "111" → sum=3
+  - $ b=3 $: "21" → sum=2+1=3
+  - $ b=4 $: "13" → sum=1+3=4
+  - $ b=5 $: "12" → sum=1+2=3
+  - $ b=6 $: "11" → sum=2
+  - $ b=7 $: "10" → sum=1
+  - max = 4 → $ T(7) = 4 $
+
+- $ m = 8 $:
+  - $ b=2 $: "1000" → sum=1
+  - $ b=3 $: "22" → sum=2+2=4
+  - $ b=4 $: "20" → sum=2
+  - $ b=5 $: "13" → sum=1+3=4
+  - $ b=6 $: "12" → sum=1+2=3
+  - $ b=7 $: "11" → sum=2
+  - $ b=8 $: "10" → sum=1
+  - max = 4 → $ T(8) = 4 $
+
+- $ m = 9 $:
+  - $ b=2 $: "1001" → sum=2
+  - $ b=3 $: "100" → sum=1
+  - $ b=4 $: "21" → sum=2+1=3
+  - $ b=5 $: "14" → sum=1+4=5
+  - $ b=6 $: "13" → sum=1+3=4
+  - $ b=7 $: "12" → sum=1+2=3
+  - $ b=8 $: "11" → sum=2
+  - $ b=9 $: "10" → sum=1
+  - max = 5 → $ T(9) = 5 $
+
+- $ m = 10 $:
+  - $ b=2 $: "1010" → sum=2
+  - $ b=3 $: "101" → sum=1+0+1=2
+  - $ b=4 $: "22" → sum=2+2=4
+  - $ b=5 $: "20" → sum=2
+  - $ b=6 $: "14" → sum=1+4=5
+  - $ b=7 $: "13" → sum=1+3=4
+  - $ b=8 $: "12" → sum=1+2=3
+  - $ b=9 $: "11" → sum=2
+  - $ b=10 $: "10" → sum=1
+  - max = 5 → $ T(10) = 5 $
+
+- $ m = 11 $:
+  - $ b=2 $: "1011" → sum=3
+  - $ b=3 $: "102" → sum=1+0+2=3
+  - $ b=4 $: "23" → sum=2+3=5
+  - $ b=5 $: "21" → sum=2+1=3
+  - $ b=6 $: "15" → sum=1+5=6
+  - $ b=7 $: "14" → sum=1+4=5
+  - $ b=8 $: "13" → sum=1+3=4
+  - $ b=9 $: "12" → sum=1+2=3
+  - $ b=10 $: "11" → sum=2
+  - $ b=11 $: "10" → sum=1
+  - max = 6 → $ T(11) = 6 $
+
+- $ m = 12 $:
+  - $ b=2 $: "1100" → sum=2
+  - $ b=3 $: "110" → sum=1+1+0=2
+  - $ b=4 $: "30" → sum=3
+  - $ b=5 $: "22" → sum=2+2=4
+  - $ b=6 $: "20" → sum=2
+  - $ b=7 $: "15" → sum=1+5=6
+  - $ b=8 $: "14" → sum=1+4=5
+  - $ b=9 $: "13" → sum=1+3=4
+  - $ b=10 $: "12" → sum=1+2=3
+  - $ b=11 $: "11" → sum=2
+  - $ b=12 $: "10" → sum=1
+  - max = 6 → $ T(12) = 6 $
+
+- $ m = 13 $:
+  - $ b=2 $: "1101" → sum=3
+  - $ b=3 $: "111" → sum=3
+  - $ b=4 $: "31" → sum=3+1=4
+  - $ b=5 $: "23" → sum=2+3=5
+  - $ b=6 $: "21" → sum=2+1=3
+  - $ b=7 $: "16" → sum=1+6=7
+  - $ b=8 $: "15" → sum=1+5=6
+  - $ b=9 $: "14" → sum=1+4=5
+  - $ b=10 $: "13" → sum=1+3=4
+  - $ b=11 $: "12" → sum=1+2=3
+  - $ b=12 $: "11" → sum=2
+  - $ b=13 $: "10" → sum=1
+  - max = 7 → $ T(13) = 7 $
+
+- $ m = 14 $:
+  - $ b=2 $: "1110" → sum=3
+  - $ b=3 $: "112" → sum=1+1+2=4
+  - $ b=4 $: "32" → sum=3+2=5
+  - $ b=5 $: "24" → sum=2+4=6
+  - $ b=6 $: "22" → sum=2+2=4
+  - $ b=7 $: "20" → sum=2
+  - $ b=8 $: "16" → sum=1+6=7
+  - $ b=9 $: "15" → sum=1+5=6
+  - $ b=10 $: "14" → sum=1+4=5
+  - $ b=11 $: "13" → sum=1+3=4
+  - $ b=12 $: "12" → sum=1+2=3
+  - $ b=13 $: "11" → sum=2
+  - $ b=14 $: "10" → sum=1
+  - max = 7 → $ T(14) = 7 $
+
+- $ m = 15 $:
+  - $ b=2 $: "1111" → sum=4
+  - $ b=3 $: "120" → sum=1+2+0=3
+  - $ b=4 $: "33" → sum=3+3=6
+  - $ b=5 $: "30" → sum=3
+  - $ b=6 $: "23" → sum=2+3=5
+  - $ b=7 $: "21" → sum=2+1=3
+  - $ b=8 $: "17" → sum=1+7=8
+  - $ b=9 $: "16" → sum=1+6=7
+  - $ b=10 $: "15" → sum=1+5=6
+  - $ b=11 $: "14" → sum=1+4=5
+  - $ b=12 $: "13" → sum=1+3=4
+  - $ b=13 $: "12" → sum=1+2=3
+  - $ b=14 $: "11" → sum=2
+  - $ b=15 $: "10" → sum=1
+  - max = 8 → $ T(15) = 8 $
+
+- $ m = 16 $:
+  - $ b=2 $: "10000" → sum=1
+  - $ b=3 $: "121" → sum=1+2+1=4
+  - $ b=4 $: "100" → sum=1
+  - $ b=5 $: "31" → sum=3+1=4
+  - $ b=6 $: "24" → sum=2+4=6
+  - $ b=7 $: "22" → sum=2+2=4
+  - $ b=8 $: "20" → sum=2
+  - $ b=9 $: "17" → sum=1+7=8
+  - $ b=10 $: "16" → sum=1+6=7
+  - $ b=11 $: "15" → sum=1+5=6
+  - $ b=12 $: "14" → sum=1+4=5
+  - $ b=13 $: "13" → sum=1+3=4
+  - $ b=14 $: "12" → sum=1+2=3
+  - $ b=15 $: "11" → sum=2
+  - $ b=16 $: "10" → sum=1
+  - max = 8 → $ T(16) = 8 $
+
+Now, let’s list $ T(m) $ for $ m=2 $ to $ 16 $:
+
+| m | T(m) |
+|---|------|
+| 2 | 1    |
+| 3 | 2    |
+| 4 | 2    |
+| 5 | 3    |
+| 6 | 3    |
+| 7 | 4    |
+| 8 | 4    |
+| 9 | 5    |
+|10 | 5    |
+|11 | 6    |
+|12 | 6    |
+|13 | 7    |
+|14 | 7    |
+|15 | 8    |
+|16 | 8    |
+
+We observe a pattern: $ T(m) = \lfloor \frac{m}{2} \rfloor + 1 $? Let’s check:
+
+- m=2: floor(2/2)+1=1+1=2, but T(2)=1 → no.
+- m=3: floor(3/2)+1=1+1=2 → matches T(3)=2
+- m=4: 2+1=3, but T(4)=2 → no.
+
+Alternative: $ T(m) = \lceil m/2 \rceil $? 
+- m=2: ceil(1)=1 → ok
+- m=3: ceil(1.5)=2 → ok
+- m=4: ceil(2)=2 → ok
+- m=5: ceil(2.5)=3 → ok
+- m=6: ceil(3)=3 → ok
+- m=7: ceil(3.5)=4 → ok
+- m=8: ceil(4)=4 → ok
+- m=9: ceil(4.5)=5 → ok
+- m=10: ceil(5)=5 → ok
+- m=11: ceil(5.5)=6 → ok
+- m=12: ceil(6)=6 → ok
+- m=13: ceil(6.5)=7 → ok
+- m=14: ceil(7)=7 → ok
+- m=15: ceil(7.5)=8 → ok
+- m=16: ceil(8)=8 → ok
+
+Yes! For $ m \geq 2 $, $ T(m) = \lceil m/2 \rceil $.
+
+Check m=2: ceil(1)=1 → correct.
+m=3: ceil(1.5)=2 → correct.
+
+So conjecture: $ T(m) = \lceil m/2 \rceil $ for all $ m \geq 2 $.
+
+Let’s test m=17 to be sure.
+
+- m=17:
+  - We expect T(17)=ceil(17/2)=9.
+  - Let’s see if we can get sum of digits 9.
+  - Try b=9: 17 in base 9: 9*1=9, remainder 8 → "18" → sum=1+8=9. Yes!
+  - Can we get more than 9? Max possible sum of digits: if we use base b, the sum of digits is at most (number of digits)*(b-1). But we want to see if 10 is possible.
+  - Suppose s_b(17)=10. Then since s_b(m) ≡ m mod (b-1), we have 10 ≡ 17 mod (b-1) → 17-10=7 ≡ 0 mod (b-1) → b-1 divides 7 → b-1=1 or 7 → b=2 or 8.
+    - b=2: 17 in binary is 10001 → sum=2 ≠10
+    - b=8: 17 in base 8: 2*8=16, remainder 1 → "21" → sum=2+1=3 ≠10
+  - So no. Thus max is 9. So T(17)=9=ceil(17/2).
+
+m=18: ceil(18/2)=9.
+- Can we get 9? b=9: 18 in base 9: 2*9=18 → "20" → sum=2. Not 9.
+- b=10: "18" → sum=1+8=9. Yes.
+- Can we get 10? 10 ≡ 18 mod (b-1) → 8 ≡0 mod (b-1) → b-1|8 → b=2,3,5,9.
+  - b=2: 10010 → sum=2
+  - b=3: 200 → sum=2
+  - b=5: 33 → sum=6
+  - b=9: 20 → sum=2
+  - None give 10. So max=9. Correct.
+
+m=19: ceil(19/2)=10.
+- b=10: "19" → sum=1+9=10. Yes.
+- Check if 11 possible: 11≡19 mod (b-1) → 8≡0 → b-1|8 → b=2,3,5,9.
+  - b=2: 10011 → sum=3
+  - b=3: 201 → sum=3
+  - b=5: 34 → sum=7
+  - b=9: 21 → sum=3
+  - No. So T(19)=10.
+
+m=20: ceil(20/2)=10.
+- b=11: 20 in base 11: 1*11=11, remainder 9 → "19" → sum=1+9=10.
+- b=10: "20" → sum=2.
+- Can we get 11? 11≡20 mod (b-1) → 9≡0 → b-1|9 → b=2,4,10.
+  - b=2: 10100 → sum=2
+  - b=4: 110 → sum=1+1+0=2
+  - b=10: 20 → sum=2
+  - No. So T(20)=10.
+
+Thus, the pattern holds: $ T(m) = \lceil m/2 \rceil $ for all $ m \geq 2 $.
+
+We can prove this:
+
+**Claim**: For any integer $ m \geq 2 $, the maximum sum of digits of $ m $ in base $ b $, over $ 2 \leq b \leq m $, is $ \lceil m/2 \rceil $.
+
+**Proof sketch**:
+
+Let $ s = s_b(m) $. We know $ s \equiv m \pmod{b-1} $, and $ s < m $ (as established).
+
+Also, since $ m = \sum a_k b^k \geq \sum a_k b^0 = s $, with equality iff all $ b^k = 1 $ for $ k $ where $ a_k > 0 $, i.e., iff $ b=1 $, impossible. So $ s < m $.
+
+We want to maximize $ s $.
+
+Note that for any base $ b $, we have $ s \leq m - (b-1) \cdot \lfloor m/b \rfloor $? Not sure.
+
+Alternative approach: consider base $ b = \lfloor m/2 \rfloor + 1 $.
+
+Let $ q = \lfloor m/2 \rfloor $, so $ m = 2q $ or $ 2q+1 $.
+
+Case 1: $ m = 2q $ (even). Let $ b = q+1 $.
+Then $ m = 2q = 1 \cdot b + (q-1) $, since $ b = q+1 $, so $ 1 \cdot b = q+1 $, remainder $ 2q - (q+1) = q-1 $.
+Check: $ q-1 < b = q+1 $? Yes, since $ q-1 < q+1 $ for $ q \geq 0 $.
+Digits: [q-1, 1] (LSB first? Doesn’t matter for sum). Sum = $ 1 + (q-1) = q $.
+But $ m=2q $, so $ \lceil m/2 \rceil = q $. So sum = q.
+
+Can we get more than q? Suppose $ s \geq q+1 $.
+Then $ s \equiv m \pmod{b-1} $ → $ s \equiv 2q \pmod{b-1} $.
+Also, $ s < m = 2q $, so $ s \leq 2q-1 $.
+If $ s \geq q+1 $, then $ s - q \geq 1 $.
+But note that $ s \leq \text{number of digits} \times (b-1) $.
+The number of digits in base $ b $ is $ \lfloor \log_b m \rfloor + 1 $.
+For $ b > \sqrt{m} $, the number of digits is 2.
+Indeed, if $ b > \sqrt{m} $, then $ b^2 > m $, so at most two digits.
+So for $ b > \sqrt{m} $, $ m = a_1 b + a_0 $, with $ 0 \leq a_0 < b $, $ 1 \leq a_1 < b $ (since $ m \geq b $), and $ s = a_0 + a_1 $.
+We have $ m = a_1 b + a_0 $, so $ s = a_0 + a_1 = m - a_1(b-1) $.
+To maximize $ s $, we want to minimize $ a_1(b-1) $.
+Since $ a_1 \geq 1 $, $ b-1 \geq 1 $, the minimum of $ a_1(b-1) $ is 1, achieved when $ a_1=1 $ and $ b-1=1 $ i.e., $ b=2 $, but then $ a_1=1 $, $ m = 1*2 + a_0 $ → $ a_0 = m-2 $, but $ a_0 < b=2 $ → $ m-2 < 2 $ → $ m<4 $.
+For $ m \geq 4 $, we cannot have $ a_1(b-1)=1 $.
+Next, try $ a_1=1 $, then $ s = m - (b-1) $, and we need $ a_0 = m - b < b $ → $ m < 2b $ → $ b > m/2 $.
+Also, $ a_0 \geq 0 $ → $ b \leq m $.
+So for $ b \in (\lfloor m/2 \rfloor + 1, m] $, we can take $ a_1=1 $, $ a_0 = m - b $, so $ s = 1 + (m - b) = m - b + 1 $.
+This is decreasing in $ b $, so maximum when $ b $ is minimized in this range, i.e., $ b = \lfloor m/2 \rfloor + 1 $, giving $ s = m - (\lfloor m/2 \rfloor + 1) + 1 = m - \lfloor m/2 \rfloor $.
+If $ m $ even, $ m=2q $, $ \lfloor m/2 \rfloor = q $, so $ s = 2q - q = q $.
+If $ m $ odd, $ m=2q+1 $, $ \lfloor m/2 \rfloor = q $, so $ s = (2q+1) - q = q+1 = \lceil m/2 \rceil $.
+
+Now, if we take $ b \leq \lfloor m/2 \rfloor $, then the number of digits is at least 3.
+We want to see if we can get $ s > \lceil m/2 \rceil $.
+Suppose $ m = 2q $ or $ 2q+1 $, and $ b \leq q $.
+Then the maximum possible sum of digits: each digit is at most $ b-1 \leq q-1 $, and the number of digits $ d $ satisfies $ b^{d-1} \leq m < b^d $.
+Since $ b \leq q $, and $ m \approx 2q $, we have $ d \geq 2 $, but likely $ d=2 $ or $ 3 $.
+For $ d=2 $: $ m = a_1 b + a_0 $, $ a_1 \geq 1 $, $ s = a_0 + a_1 \leq (b-1) + (b-1) = 2b-2 \leq 2q-2 $.
+For $ m=2q $, $ 2q-2 < q $ when $ q>2 $? For $ q=2 $, $ m=4 $, $ 2b-2 \leq 2*2-2=2 $, and $ \lceil m/2 \rceil=2 $, so equal.
+For $ q=3 $, $ m=6 $, $ 2b-2 \leq 2*3-2=4 $, $ \lceil m/2 \

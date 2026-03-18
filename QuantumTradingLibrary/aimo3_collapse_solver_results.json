@@ -1,0 +1,330 @@
+{
+  "score": "2/10",
+  "time_minutes": 155.5,
+  "model": "nemotron-3-super:cloud",
+  "routing": "associator_fingerprint",
+  "top_k": 2,
+  "num_attempts": 5,
+  "results": [
+    {
+      "id": "0e644e",
+      "category": "geometry",
+      "predicted": 2,
+      "correct": 336,
+      "status": "WRONG",
+      "time_s": 1002,
+      "routing": {
+        "chaos": 11.456103626096665,
+        "intent": 1.0746514927387205,
+        "control_norm": 1.6948493524022623,
+        "nearest": [
+          [
+            0.3930141983461655,
+            "86e8e5",
+            "number_theory"
+          ],
+          [
+            0.24319303742049603,
+            "92ba6a",
+            "algebra"
+          ]
+        ],
+        "all_answers": [
+          3,
+          3227,
+          2,
+          18,
+          2
+        ]
+      }
+    },
+    {
+      "id": "26de63",
+      "category": "number_theory",
+      "predicted": 32951,
+      "correct": 32951,
+      "status": "CORRECT",
+      "time_s": 748,
+      "routing": {
+        "chaos": 16.261270618658994,
+        "intent": 1.35691521435108,
+        "control_norm": 3.546591159567431,
+        "nearest": [
+          [
+            0.8314403118439888,
+            "86e8e5",
+            "number_theory"
+          ],
+          [
+            0.6350703988767911,
+            "9c1c5f",
+            "algebra"
+          ]
+        ],
+        "all_answers": [
+          32951,
+          32,
+          32951,
+          32951,
+          32951
+        ]
+      }
+    },
+    {
+      "id": "424e18",
+      "category": "combinatorics",
+      "predicted": 2,
+      "correct": 21818,
+      "status": "WRONG",
+      "time_s": 1146,
+      "routing": {
+        "chaos": 17.430719490443515,
+        "intent": 1.213926027258493,
+        "control_norm": 2.0821380242375875,
+        "nearest": [
+          [
+            0.4607046332553303,
+            "a295e9",
+            "combinatorics"
+          ],
+          [
+            0.45844442759585846,
+            "dd7f5e",
+            "algebra"
+          ]
+        ],
+        "all_answers": [
+          2,
+          20,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "42d360",
+      "category": "number_theory",
+      "predicted": 2,
+      "correct": 32193,
+      "status": "WRONG",
+      "time_s": 821,
+      "routing": {
+        "chaos": 8.934207464700622,
+        "intent": 0.6132986634394599,
+        "control_norm": 0.2574210458732261,
+        "nearest": [
+          [
+            0.6743454892895805,
+            "9c1c5f",
+            "algebra"
+          ],
+          [
+            0.5683736360391188,
+            "a295e9",
+            "combinatorics"
+          ]
+        ],
+        "all_answers": [
+          3,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "641659",
+      "category": "geometry",
+      "predicted": 2,
+      "correct": 57447,
+      "status": "WRONG",
+      "time_s": 800,
+      "routing": {
+        "chaos": 10.390063668947501,
+        "intent": 0.7315346034617374,
+        "control_norm": 2.619215581709657,
+        "nearest": [
+          [
+            0.5759845029299803,
+            "86e8e5",
+            "number_theory"
+          ],
+          [
+            0.5686186474879864,
+            "26de63",
+            "number_theory"
+          ]
+        ],
+        "all_answers": [
+          0,
+          2,
+          2,
+          2,
+          57447
+        ]
+      }
+    },
+    {
+      "id": "86e8e5",
+      "category": "number_theory",
+      "predicted": 3,
+      "correct": 8687,
+      "status": "WRONG",
+      "time_s": 939,
+      "routing": {
+        "chaos": 7.332843048996608,
+        "intent": 0.5578583997693064,
+        "control_norm": 3.342396094657897,
+        "nearest": [
+          [
+            0.8314403118439888,
+            "26de63",
+            "number_theory"
+          ],
+          [
+            0.5759845029299803,
+            "641659",
+            "geometry"
+          ]
+        ],
+        "all_answers": [
+          12,
+          3,
+          2,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "92ba6a",
+      "category": "algebra",
+      "predicted": 50,
+      "correct": 50,
+      "status": "CORRECT",
+      "time_s": 695,
+      "routing": {
+        "chaos": 11.122308377549645,
+        "intent": 0.5083662625909225,
+        "control_norm": 1.6599198912317306,
+        "nearest": [
+          [
+            0.5768819342848027,
+            "26de63",
+            "number_theory"
+          ],
+          [
+            0.496815734244848,
+            "86e8e5",
+            "number_theory"
+          ]
+        ],
+        "all_answers": [
+          50,
+          10,
+          50,
+          2,
+          50
+        ]
+      }
+    },
+    {
+      "id": "9c1c5f",
+      "category": "algebra",
+      "predicted": 250,
+      "correct": 580,
+      "status": "WRONG",
+      "time_s": 1096,
+      "routing": {
+        "chaos": 13.824738784028318,
+        "intent": 1.0777530996880624,
+        "control_norm": 2.293723799159057,
+        "nearest": [
+          [
+            0.6743454892895805,
+            "42d360",
+            "number_theory"
+          ],
+          [
+            0.6350703988767911,
+            "26de63",
+            "number_theory"
+          ]
+        ],
+        "all_answers": [
+          250,
+          580,
+          83,
+          7,
+          11340
+        ]
+      }
+    },
+    {
+      "id": "a295e9",
+      "category": "combinatorics",
+      "predicted": 50,
+      "correct": 520,
+      "status": "WRONG",
+      "time_s": 1050,
+      "routing": {
+        "chaos": 4.3841919898117485,
+        "intent": 0.5028074747252382,
+        "control_norm": 1.2355725136621116,
+        "nearest": [
+          [
+            0.5683736360391188,
+            "42d360",
+            "number_theory"
+          ],
+          [
+            0.5230137223302572,
+            "9c1c5f",
+            "algebra"
+          ]
+        ],
+        "all_answers": [
+          50,
+          135,
+          706,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "id": "dd7f5e",
+      "category": "algebra",
+      "predicted": 8,
+      "correct": 160,
+      "status": "WRONG",
+      "time_s": 1033,
+      "routing": {
+        "chaos": 8.791434381055169,
+        "intent": 0.6817189421025461,
+        "control_norm": 2.3335438949277845,
+        "nearest": [
+          [
+            0.45844442759585846,
+            "424e18",
+            "combinatorics"
+          ],
+          [
+            0.32468701088492824,
+            "641659",
+            "geometry"
+          ]
+        ],
+        "all_answers": [
+          4,
+          2,
+          8,
+          8,
+          3
+        ]
+      }
+    }
+  ]
+}

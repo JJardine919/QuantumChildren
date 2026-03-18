@@ -1,0 +1,283 @@
+2026-03-12 15:42:25,651 | GENESIS | ============================================================
+2026-03-12 15:42:25,651 | GENESIS |   VOODOO GENESIS — Live Runner
+2026-03-12 15:42:25,651 | GENESIS |   Account: FTMO_DEMO (1512752776)
+2026-03-12 15:42:25,651 | GENESIS |   Symbol: BTCUSD M5
+2026-03-12 15:42:25,651 | GENESIS |   SL: $1.00 (sacred)
+2026-03-12 15:42:25,652 | GENESIS |   Confidence threshold: 0.50
+2026-03-12 15:42:25,652 | GENESIS | ============================================================
+2026-03-12 15:42:30,623 | GENESIS | MT5 connected: account=1512752776 balance=$199093.70 server=FTMO-Demo
+2026-03-12 15:42:30,623 | GENESIS | VoodooGenesis initialized. Circuit: qubits=23 shots=1024 gates=10 channels=4
+2026-03-12 15:42:30,624 | GENESIS | Genesis initialized. Entering main loop...
+2026-03-12 15:42:30,624 | GENESIS | --- Cycle 1 [21:42:30 UTC] ---
+2026-03-12 15:42:30,650 | GENESIS | Perception: chaos=0.37 intent=0.2444 faults=0 ATP=0.80 mode=cool
+2026-03-12 15:42:30,667 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 15:42:30,668 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 15:42:30,668 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 15:47:30,669 | GENESIS | --- Cycle 2 [21:47:30 UTC] ---
+2026-03-12 15:47:30,692 | GENESIS | Perception: chaos=0.13 intent=0.1484 faults=0 ATP=0.78 mode=cool
+2026-03-12 15:47:30,706 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 15:47:30,707 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 15:47:30,707 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 15:52:30,707 | GENESIS | --- Cycle 3 [21:52:30 UTC] ---
+2026-03-12 15:52:30,722 | GENESIS | Perception: chaos=0.04 intent=0.0643 faults=0 ATP=0.81 mode=cool
+2026-03-12 15:52:30,735 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 15:52:30,736 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 15:52:30,736 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 15:57:30,736 | GENESIS | --- Cycle 4 [21:57:30 UTC] ---
+2026-03-12 15:57:30,748 | GENESIS | Perception: chaos=0.09 intent=0.0687 faults=0 ATP=0.84 mode=cool
+2026-03-12 15:57:30,763 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 15:57:30,764 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 15:57:30,764 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:02:30,765 | GENESIS | --- Cycle 5 [22:02:30 UTC] ---
+2026-03-12 16:02:30,792 | GENESIS | Perception: chaos=0.05 intent=0.1249 faults=0 ATP=0.87 mode=cool
+2026-03-12 16:02:30,817 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:02:30,819 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:02:30,820 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:07:30,821 | GENESIS | --- Cycle 6 [22:07:30 UTC] ---
+2026-03-12 16:07:30,834 | GENESIS | Perception: chaos=0.06 intent=0.0216 faults=0 ATP=0.90 mode=cool
+2026-03-12 16:07:30,856 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:07:30,857 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:07:30,857 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:12:30,857 | GENESIS | --- Cycle 7 [22:12:30 UTC] ---
+2026-03-12 16:12:30,884 | GENESIS | Perception: chaos=0.14 intent=0.1538 faults=0 ATP=0.93 mode=cool
+2026-03-12 16:12:30,911 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:12:30,912 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:12:30,913 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:17:30,913 | GENESIS | --- Cycle 8 [22:17:30 UTC] ---
+2026-03-12 16:17:30,933 | GENESIS | Perception: chaos=0.19 intent=0.0408 faults=0 ATP=0.96 mode=cool
+2026-03-12 16:17:30,954 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:17:30,956 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:17:30,956 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:22:30,956 | GENESIS | --- Cycle 9 [22:22:30 UTC] ---
+2026-03-12 16:22:30,975 | GENESIS | Perception: chaos=0.29 intent=0.1605 faults=0 ATP=0.99 mode=cool
+2026-03-12 16:22:30,996 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:22:30,998 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:22:30,998 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:27:30,999 | GENESIS | --- Cycle 10 [22:27:30 UTC] ---
+2026-03-12 16:27:31,008 | GENESIS | Perception: chaos=0.35 intent=0.2575 faults=0 ATP=1.00 mode=cool
+2026-03-12 16:27:31,039 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:27:31,040 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:27:31,040 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:32:31,042 | GENESIS | --- Cycle 11 [22:32:31 UTC] ---
+2026-03-12 16:32:31,057 | GENESIS | Perception: chaos=0.41 intent=0.2297 faults=0 ATP=1.00 mode=cool
+2026-03-12 16:32:31,077 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:32:31,078 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:32:31,078 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:37:31,079 | GENESIS | --- Cycle 12 [22:37:31 UTC] ---
+2026-03-12 16:37:31,098 | GENESIS | Perception: chaos=0.43 intent=0.2922 faults=0 ATP=1.00 mode=cool
+2026-03-12 16:37:31,121 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:37:31,122 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:37:31,123 | GENESIS | RL Stats: {'total': 0, 'accuracy': 0.0, 'total_pnl': 0.0}
+2026-03-12 16:37:31,123 | GENESIS | Genesis: mode=cool ATP=1.00 stress=0.00 wins=0 mode=normal ctx=0
+2026-03-12 16:37:31,123 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:42:31,124 | GENESIS | --- Cycle 13 [22:42:31 UTC] ---
+2026-03-12 16:42:31,147 | GENESIS | Perception: chaos=0.44 intent=0.3689 faults=0 ATP=1.00 mode=cool
+2026-03-12 16:42:31,180 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:42:31,182 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:42:31,182 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:47:31,183 | GENESIS | --- Cycle 14 [22:47:31 UTC] ---
+2026-03-12 16:47:31,211 | GENESIS | Perception: chaos=0.43 intent=0.4542 faults=0 ATP=1.00 mode=cool
+2026-03-12 16:47:31,238 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:47:31,239 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:47:31,239 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:52:31,240 | GENESIS | --- Cycle 15 [22:52:31 UTC] ---
+2026-03-12 16:52:31,262 | GENESIS | Perception: chaos=0.47 intent=0.4366 faults=0 ATP=1.00 mode=cool
+2026-03-12 16:52:31,284 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:52:31,285 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:52:31,286 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 16:57:31,287 | GENESIS | --- Cycle 16 [22:57:31 UTC] ---
+2026-03-12 16:57:31,305 | GENESIS | Perception: chaos=0.39 intent=0.5661 faults=0 ATP=1.00 mode=cool
+2026-03-12 16:57:31,340 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 16:57:31,341 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 16:57:31,341 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:02:31,342 | GENESIS | --- Cycle 17 [23:02:31 UTC] ---
+2026-03-12 17:02:31,357 | GENESIS | Perception: chaos=0.34 intent=0.5370 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:02:31,383 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:02:31,384 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:02:31,384 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:07:31,385 | GENESIS | --- Cycle 18 [23:07:31 UTC] ---
+2026-03-12 17:07:31,405 | GENESIS | Perception: chaos=0.29 intent=0.1667 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:07:31,422 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:07:31,424 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:07:31,424 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:12:31,426 | GENESIS | --- Cycle 19 [23:12:31 UTC] ---
+2026-03-12 17:12:31,452 | GENESIS | Perception: chaos=0.31 intent=0.0257 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:12:31,471 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:12:31,473 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:12:31,473 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:17:31,475 | GENESIS | --- Cycle 20 [23:17:31 UTC] ---
+2026-03-12 17:17:31,494 | GENESIS | Perception: chaos=0.39 intent=0.0398 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:17:31,518 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:17:31,518 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:17:31,518 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:22:31,519 | GENESIS | --- Cycle 21 [23:22:31 UTC] ---
+2026-03-12 17:22:31,528 | GENESIS | Perception: chaos=0.38 intent=0.2012 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:22:31,543 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:22:31,543 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:22:31,543 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:27:31,544 | GENESIS | --- Cycle 22 [23:27:31 UTC] ---
+2026-03-12 17:27:31,567 | GENESIS | Perception: chaos=0.28 intent=0.0458 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:27:31,591 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:27:31,592 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:27:31,592 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:32:31,594 | GENESIS | --- Cycle 23 [23:32:31 UTC] ---
+2026-03-12 17:32:31,616 | GENESIS | Perception: chaos=0.35 intent=0.0698 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:32:31,643 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:32:31,644 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:32:31,644 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:37:31,645 | GENESIS | --- Cycle 24 [23:37:31 UTC] ---
+2026-03-12 17:37:31,671 | GENESIS | Perception: chaos=0.30 intent=0.0732 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:37:31,697 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:37:31,699 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:37:31,700 | GENESIS | RL Stats: {'total': 0, 'accuracy': 0.0, 'total_pnl': 0.0}
+2026-03-12 17:37:31,701 | GENESIS | Genesis: mode=cool ATP=1.00 stress=0.00 wins=0 mode=normal ctx=0
+2026-03-12 17:37:31,701 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:42:31,701 | GENESIS | --- Cycle 25 [23:42:31 UTC] ---
+2026-03-12 17:42:31,722 | GENESIS | Perception: chaos=0.39 intent=0.0960 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:42:31,747 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:42:31,747 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:42:31,747 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:47:31,748 | GENESIS | --- Cycle 26 [23:47:31 UTC] ---
+2026-03-12 17:47:31,768 | GENESIS | Perception: chaos=0.35 intent=0.1666 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:47:31,796 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:47:31,797 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:47:31,797 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:52:31,799 | GENESIS | --- Cycle 27 [23:52:31 UTC] ---
+2026-03-12 17:52:31,819 | GENESIS | Perception: chaos=0.44 intent=0.1341 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:52:31,840 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:52:31,842 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:52:31,843 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 17:57:31,843 | GENESIS | --- Cycle 28 [23:57:31 UTC] ---
+2026-03-12 17:57:31,872 | GENESIS | Perception: chaos=0.52 intent=0.1613 faults=0 ATP=1.00 mode=cool
+2026-03-12 17:57:31,898 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 17:57:31,900 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 17:57:31,900 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:02:31,900 | GENESIS | --- Cycle 29 [00:02:31 UTC] ---
+2026-03-12 18:02:31,917 | GENESIS | Perception: chaos=0.50 intent=0.3958 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:02:31,941 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:02:31,943 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:02:31,943 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:07:31,945 | GENESIS | --- Cycle 30 [00:07:31 UTC] ---
+2026-03-12 18:07:31,965 | GENESIS | Perception: chaos=0.35 intent=0.0202 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:07:31,989 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:07:31,990 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:07:31,990 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:12:31,991 | GENESIS | --- Cycle 31 [00:12:31 UTC] ---
+2026-03-12 18:12:32,012 | GENESIS | Perception: chaos=0.39 intent=0.1096 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:12:32,041 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:12:32,043 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:12:32,044 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:17:32,045 | GENESIS | --- Cycle 32 [00:17:32 UTC] ---
+2026-03-12 18:17:32,070 | GENESIS | Perception: chaos=0.21 intent=0.2010 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:17:32,097 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:17:32,099 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:17:32,100 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:22:32,101 | GENESIS | --- Cycle 33 [00:22:32 UTC] ---
+2026-03-12 18:22:32,121 | GENESIS | Perception: chaos=0.19 intent=0.2624 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:22:32,138 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:22:32,141 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:22:32,141 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:27:32,142 | GENESIS | --- Cycle 34 [00:27:32 UTC] ---
+2026-03-12 18:27:32,170 | GENESIS | Perception: chaos=0.16 intent=0.0391 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:27:32,194 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:27:32,197 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:27:32,198 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:32:32,198 | GENESIS | --- Cycle 35 [00:32:32 UTC] ---
+2026-03-12 18:32:32,217 | GENESIS | Perception: chaos=0.17 intent=0.1107 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:32:32,252 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:32:32,255 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:32:32,256 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:37:32,256 | GENESIS | --- Cycle 36 [00:37:32 UTC] ---
+2026-03-12 18:37:32,276 | GENESIS | Perception: chaos=0.12 intent=0.0665 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:37:32,298 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:37:32,299 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:37:32,299 | GENESIS | RL Stats: {'total': 0, 'accuracy': 0.0, 'total_pnl': 0.0}
+2026-03-12 18:37:32,299 | GENESIS | Genesis: mode=cool ATP=1.00 stress=0.00 wins=0 mode=normal ctx=0
+2026-03-12 18:37:32,299 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:42:32,300 | GENESIS | --- Cycle 37 [00:42:32 UTC] ---
+2026-03-12 18:42:32,326 | GENESIS | Perception: chaos=0.16 intent=0.1891 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:42:32,358 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:42:32,360 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:42:32,360 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:47:32,361 | GENESIS | --- Cycle 38 [00:47:32 UTC] ---
+2026-03-12 18:47:32,391 | GENESIS | Perception: chaos=0.30 intent=0.2161 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:47:32,430 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:47:32,431 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:47:32,431 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:52:32,432 | GENESIS | --- Cycle 39 [00:52:32 UTC] ---
+2026-03-12 18:52:32,467 | GENESIS | Perception: chaos=0.38 intent=0.0950 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:52:32,485 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:52:32,486 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:52:32,486 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 18:57:32,487 | GENESIS | --- Cycle 40 [00:57:32 UTC] ---
+2026-03-12 18:57:32,498 | GENESIS | Perception: chaos=0.46 intent=0.0761 faults=0 ATP=1.00 mode=cool
+2026-03-12 18:57:32,516 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 18:57:32,517 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 18:57:32,517 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:02:32,517 | GENESIS | --- Cycle 41 [01:02:32 UTC] ---
+2026-03-12 19:02:32,530 | GENESIS | Perception: chaos=0.52 intent=0.1201 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:02:32,547 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:02:32,548 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:02:32,548 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:07:32,549 | GENESIS | --- Cycle 42 [01:07:32 UTC] ---
+2026-03-12 19:07:32,589 | GENESIS | Perception: chaos=0.63 intent=0.1453 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:07:32,627 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:07:32,628 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:07:32,629 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:12:32,630 | GENESIS | --- Cycle 43 [01:12:32 UTC] ---
+2026-03-12 19:12:32,647 | GENESIS | Perception: chaos=0.67 intent=0.0596 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:12:32,676 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:12:32,678 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:12:32,678 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:17:32,679 | GENESIS | --- Cycle 44 [01:17:32 UTC] ---
+2026-03-12 19:17:32,712 | GENESIS | Perception: chaos=0.70 intent=0.1909 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:17:32,758 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:17:32,760 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:17:32,760 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:22:32,760 | GENESIS | --- Cycle 45 [01:22:32 UTC] ---
+2026-03-12 19:22:32,779 | GENESIS | Perception: chaos=0.76 intent=0.0887 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:22:32,811 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:22:32,811 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:22:32,811 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:27:32,813 | GENESIS | --- Cycle 46 [01:27:32 UTC] ---
+2026-03-12 19:27:32,837 | GENESIS | Perception: chaos=0.84 intent=0.1990 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:27:32,858 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:27:32,858 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:27:32,860 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:32:32,863 | GENESIS | --- Cycle 47 [01:32:32 UTC] ---
+2026-03-12 19:32:32,895 | GENESIS | Perception: chaos=0.94 intent=0.2529 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:32:32,928 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:32:32,928 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:32:32,930 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:37:32,931 | GENESIS | --- Cycle 48 [01:37:32 UTC] ---
+2026-03-12 19:37:32,951 | GENESIS | Perception: chaos=0.83 intent=0.0457 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:37:32,973 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:37:32,973 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:37:32,973 | GENESIS | RL Stats: {'total': 0, 'accuracy': 0.0, 'total_pnl': 0.0}
+2026-03-12 19:37:32,973 | GENESIS | Genesis: mode=cool ATP=1.00 stress=0.00 wins=0 mode=normal ctx=0
+2026-03-12 19:37:32,974 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:42:32,975 | GENESIS | --- Cycle 49 [01:42:32 UTC] ---
+2026-03-12 19:42:33,003 | GENESIS | Perception: chaos=0.62 intent=0.1949 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:42:33,049 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:42:33,051 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:42:33,051 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:47:33,053 | GENESIS | --- Cycle 50 [01:47:33 UTC] ---
+2026-03-12 19:47:33,089 | GENESIS | Perception: chaos=0.74 intent=0.1538 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:47:33,125 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:47:33,126 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:47:33,127 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:52:33,127 | GENESIS | --- Cycle 51 [01:52:33 UTC] ---
+2026-03-12 19:52:33,157 | GENESIS | Perception: chaos=0.79 intent=0.1303 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:52:33,190 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:52:33,192 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:52:33,192 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 19:57:33,193 | GENESIS | --- Cycle 52 [01:57:33 UTC] ---
+2026-03-12 19:57:33,220 | GENESIS | Perception: chaos=0.79 intent=0.0193 faults=0 ATP=1.00 mode=cool
+2026-03-12 19:57:33,266 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 19:57:33,266 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 19:57:33,266 | GENESIS | Sleeping 300s until next M5 bar...
+2026-03-12 20:02:33,267 | GENESIS | --- Cycle 53 [02:02:33 UTC] ---
+2026-03-12 20:02:33,298 | GENESIS | Perception: chaos=0.78 intent=0.1565 faults=0 ATP=1.00 mode=cool
+2026-03-12 20:02:33,338 | GENESIS | Nemotron decision failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-03-12 20:02:33,340 | GENESIS | Decision: FLAT conf=0.00 execute=False reason=Decision error: 404 Client Error: Not Found for url: http://localhost:11434/api/
+2026-03-12 20:02:33,340 | GENESIS | Sleeping 300s until next M5 bar...

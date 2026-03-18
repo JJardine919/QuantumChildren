@@ -1,0 +1,76 @@
+{
+  "score": "2/10",
+  "time_minutes": 127.0,
+  "results": [
+    {
+      "id": "0e644e",
+      "predicted": 2,
+      "correct": 336,
+      "status": "WRONG",
+      "time_s": 915
+    },
+    {
+      "id": "26de63",
+      "predicted": 32951,
+      "correct": 32951,
+      "status": "CORRECT",
+      "time_s": 790
+    },
+    {
+      "id": "424e18",
+      "predicted": 2,
+      "correct": 21818,
+      "status": "WRONG",
+      "time_s": 1108
+    },
+    {
+      "id": "42d360",
+      "predicted": 1,
+      "correct": 32193,
+      "status": "WRONG",
+      "time_s": 911
+    },
+    {
+      "id": "641659",
+      "predicted": 2,
+      "correct": 57447,
+      "status": "WRONG",
+      "time_s": 561
+    },
+    {
+      "id": "86e8e5",
+      "predicted": 3,
+      "correct": 8687,
+      "status": "WRONG",
+      "time_s": 681
+    },
+    {
+      "id": "92ba6a",
+      "predicted": 50,
+      "correct": 50,
+      "status": "CORRECT",
+      "time_s": 446
+    },
+    {
+      "id": "9c1c5f",
+      "predicted": 5,
+      "correct": 580,
+      "status": "WRONG",
+      "time_s": 521
+    },
+    {
+      "id": "a295e9",
+      "predicted": 706,
+      "correct": 520,
+      "status": "WRONG",
+      "time_s": 794
+    },
+    {
+      "id": "dd7f5e",
+      "predicted": 1,
+      "correct": 160,
+      "status": "WRONG",
+      "time_s": 888
+    }
+  ]
+}

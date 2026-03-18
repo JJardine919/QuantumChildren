@@ -1,0 +1,73 @@
+[
+  {
+    "test": "fault_diagnosis",
+    "n_calls": 500,
+    "total_seconds": 3.1001,
+    "throughput_per_sec": 161.28,
+    "latency_min_ms": 4.751,
+    "latency_median_ms": 6.137,
+    "latency_p95_ms": 7.549,
+    "latency_p99_ms": 8.441,
+    "latency_max_ms": 24.234
+  },
+  {
+    "test": "maxcut_optimize",
+    "n_calls": 100,
+    "num_reads": 50,
+    "total_seconds": 946.2292,
+    "throughput_per_sec": 0.11,
+    "latency_min_ms": 7220.957,
+    "latency_median_ms": 10048.453,
+    "latency_p95_ms": 10810.253,
+    "latency_p99_ms": 10858.129,
+    "latency_max_ms": 10858.129
+  },
+  {
+    "test": "full_pipeline",
+    "n_calls": 500,
+    "total_seconds": 3.2182,
+    "throughput_per_sec": 155.36,
+    "latency_min_ms": 4.997,
+    "latency_median_ms": 6.192,
+    "latency_p95_ms": 8.398,
+    "latency_p99_ms": 9.843,
+    "latency_max_ms": 27.006
+  },
+  {
+    "test": "memory_profiling",
+    "n_calls": 200,
+    "current_kb": 928.22,
+    "peak_kb": 1304.7,
+    "peak_mb": 1.274
+  },
+  {
+    "test": "bqm_scaling",
+    "scaling": [
+      {
+        "transponder_count": 32,
+        "bqm_variables": 64,
+        "avg_solve_ms": 0.014
+      },
+      {
+        "transponder_count": 64,
+        "bqm_variables": 128,
+        "avg_solve_ms": 0.035
+      },
+      {
+        "transponder_count": 128,
+        "bqm_variables": 256,
+        "avg_solve_ms": 0.078
+      },
+      {
+        "transponder_count": 256,
+        "bqm_variables": 512,
+        "avg_solve_ms": 0.174
+      },
+      {
+        "transponder_count": 512,
+        "bqm_variables": 1024,
+        "avg_solve_ms": 0.37
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+PROBLEM: 42d360
+CORRECT ANSWER: 32193
+OUR ANSWER: None
+CATEGORY: algebra
+PRE-COLLAPSE: chaos=0.48 mode=ASSERT
+======================================================================
+

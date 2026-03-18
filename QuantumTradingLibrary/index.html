@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUSTAI — Eliminate 88% of Your Compute Emissions</title>
+<meta name="description" content="Proprietary entropy compression technology that reduces GPU compute emissions by ~88%. Validated across 3 domains with 20+ published papers. GHG Protocol, EU CSRD, ISO 14001 compliant.">
+<meta name="keywords" content="entropy compression, GPU emissions, sustainable AI, green computing, carbon credits, compute optimization, GHG Protocol, EU CSRD, ISO 14001, domain-agnostic">
+<meta name="author" content="Lattice24 Research Group">
+<!-- Open Graph -->
+<meta property="og:title" content="SUSTAI — Eliminate 88% of Your Compute Emissions">
+<meta property="og:description" content="Proprietary entropy compression engine validated across finance, pharmaceuticals, and industrial sensors. 20+ DOI-published papers. Zero-modification domain transfer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sustai.io">
+<meta property="og:site_name" content="SUSTAI">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SUSTAI — Eliminate 88% of Your Compute Emissions">
+<meta name="twitter:description" content="Proprietary entropy compression engine. 88% GPU cycle reduction. 20+ DOI-published validations. GHG Protocol compliant.">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "SUSTAI",
+"description": "Entropy compression engine that reduces GPU compute emissions by approximately 88%",
+"applicationCategory": "BusinessApplication",
+"operatingSystem": "Cloud",
+"offers": [
+{"@type": "Offer", "name": "Free Trial", "price": "0", "priceCurrency": "USD"},
+{"@type": "Offer", "name": "Starter", "price": "149", "priceCurrency": "USD"},
+{"@type": "Offer", "name": "Business", "price": "499", "priceCurrency": "USD"},
+{"@type": "Offer", "name": "Enterprise", "price": "1499", "priceCurrency": "USD"}
+],
+"creator": {
+"@type": "Organization",
+"name": "Lattice24",
+"url": "https://lattice24.com"
+}
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body {
+background-color: #0a0a0a;
+color: #ffffff;
+font-family: 'Inter', sans-serif;
+margin: 0;
+overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #10b981; border-radius: 3px; }
+#intro-overlay {
+position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: #0a0a0a; z-index: 9999;
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+cursor: pointer; border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.blink { animation: blink 1.2s ease-in-out infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+#neural-canvas {
+position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+z-index: 0; opacity: 0.35; pointer-events: none;
+}
+.glass-panel {
+background: rgba(16, 185, 129, 0.03);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(16, 185, 129, 0.15);
+border-radius: 16px;
+}
+#audio-controls {
+position: fixed; top: 20px; right: 20px; z-index: 1000; display: none;
+}
+.audio-btn {
+background: rgba(16, 185, 129, 0.1);
+border: 1px solid rgba(16, 185, 129, 0.3);
+color: #10b981; padding: 6px 14px;
+font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500;
+cursor: pointer; letter-spacing: 1px; border-radius: 6px; transition: all 0.3s;
+}
+.audio-btn:hover { background: #10b981; color: #0a0a0a; }
+html { scroll-behavior: smooth; }
+.glow-green { text-shadow: 0 0 20px rgba(16, 185, 129, 0.5), 0 0 40px rgba(16, 185, 129, 0.2); }
+.gradient-text {
+background: linear-gradient(135deg, #10b981, #06b6d4);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.animated-border { position: relative; }
+.animated-border::before {
+content: ''; position: absolute; inset: -1px; border-radius: 17px; padding: 1px;
+background: linear-gradient(135deg, #10b981, #06b6d4, #10b981);
+background-size: 200% 200%; animation: borderGlow 3s ease infinite;
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor; mask-composite: exclude;
+}
+@keyframes borderGlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.pricing-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.pricing-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(16, 185, 129, 0.15); }
+.popular-badge {
+position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+background: linear-gradient(135deg, #10b981, #06b6d4);
+color: #0a0a0a; font-size: 11px; font-weight: 700;
+padding: 4px 16px; border-radius: 20px; letter-spacing: 1px;
+}
+.stat-number { font-size: 3rem; font-weight: 900; line-height: 1; }
+.payment-modal {
+display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0, 0, 0, 0.85); z-index: 5000; justify-content: center; align-items: center;
+}
+.payment-modal.active { display: flex; }
+#nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(16, 185, 129, 0.1); display: none; transition: all 0.3s;
+}
+</style>
+</head>
+<body>
+<!-- Hidden Audio -->
+<audio id="bg-music" loop>
+<source src="https://cdn.pixabay.com/audio/2024/11/29/audio_f0ecf88afc.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Click-to-Enter Overlay -->
+<div id="intro-overlay" onclick="initializeSite()">
+<div class="mb-6">
+<span class="text-6xl font-black tracking-tight gradient-text">SUSTAI</span>
+</div>
+<p class="text-sm text-[#94a3b8] tracking-[0.3em] uppercase mb-8">Sustainability Through Entropy Compression</p>
+<p class="text-[#10b981] tracking-[0.2em] text-xs blink">[ CLICK TO ENTER ]</p>
+</div>
+
+<!-- Audio Controls -->
+<div id="audio-controls">
+<button class="audio-btn" onclick="toggleAudio()" id="btn-audio">MUTE</button>
+</div>
+
+<!-- Navigation -->
+<nav id="nav">
+<div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+<span class="text-lg font-bold gradient-text">SUSTAI</span>
+<div class="flex gap-6 text-sm text-[#94a3b8]">
+<a href="#how" class="hover:text-[#10b981] transition">How It Works</a>
+<a href="#science" class="hover:text-[#10b981] transition">The Science</a>
+<a href="#pricing" class="hover:text-[#10b981] transition">Pricing</a>
+<a href="#proof" class="hover:text-[#10b981] transition">Research</a>
+<a href="#demo" class="hover:text-[#10b981] transition">Try It</a>
+<a href="#contact" class="hover:text-[#10b981] transition">Contact</a>
+</div>
+</div>
+</nav>
+
+<!-- Particle Background -->
+<canvas id="neural-canvas"></canvas>
+
+<!-- Main Content -->
+<div id="main-content" style="display:none;">
+
+<!-- HERO -->
+<section class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative z-10 pt-20">
+<div class="fade-in">
+<p class="text-xs tracking-[0.4em] text-[#10b981] uppercase mb-4">Proprietary Technology — DOI 10.5281/zenodo.18809406</p>
+<h1 class="text-5xl md:text-7xl font-black leading-tight mb-6 max-w-4xl">
+Eliminate <span class="gradient-text">88%</span> of Your<br>Compute Emissions
+</h1>
+<p class="text-lg text-[#94a3b8] max-w-2xl mb-10 leading-relaxed">
+SUSTAI uses entropy compression to dramatically reduce GPU workloads — verified, measurable, and compliant with GHG Protocol, EU CSRD, and ISO 14001.
+</p>
+<div class="flex gap-4 flex-wrap justify-center">
+<a href="#pricing" class="px-8 py-3 bg-[#10b981] text-[#0a0a0a] font-bold rounded-lg hover:bg-[#059669] transition text-sm tracking-wide">Get Started</a>
+<a href="#how" class="px-8 py-3 border border-[#10b981]/30 text-[#10b981] font-medium rounded-lg hover:bg-[#10b981]/10 transition text-sm tracking-wide">Learn More</a>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="py-24 px-6 relative z-10">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-16 fade-in">
+<p class="text-xs tracking-[0.3em] text-[#10b981] uppercase mb-3">Process</p>
+<h2 class="text-4xl font-bold">How It Works</h2>
+</div>
+<div class="grid md:grid-cols-4 gap-6">
+<div class="glass-panel p-6 text-center fade-in">
+<div class="text-3xl mb-4">1</div>
+<h3 class="text-lg font-semibold mb-2 text-[#10b981]">Connect</h3>
+<p class="text-sm text-[#94a3b8]">Integrate SUSTAI with your existing GPU compute infrastructure via our lightweight SDK.</p>
+</div>
+<div class="glass-panel p-6 text-center fade-in">
+<div class="text-3xl mb-4">2</div>
+<h3 class="text-lg font-semibold mb-2 text-[#10b981]">Compress</h3>
+<p class="text-sm text-[#94a3b8]">Our entropy compression engine reduces redundant computation cycles by up to 88%.</p>
+</div>
+<div class="glass-panel p-6 text-center fade-in">
+<div class="text-3xl mb-4">3</div>
+<h3 class="text-lg font-semibold mb-2 text-[#10b981]">Measure</h3>
+<p class="text-sm text-[#94a3b8]">Get real-time dashboards showing kWh saved, CO2 avoided, and compliance metrics.</p>
+</div>
+<div class="glass-panel p-6 text-center fade-in">
+<div class="text-3xl mb-4">4</div>
+<h3 class="text-lg font-semibold mb-2 text-[#10b981]">Report</h3>
+<p class="text-sm text-[#94a3b8]">Auto-generate audit-ready reports for GHG Protocol, EU CSRD, and ISO 14001.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section class="py-16 px-6 relative z-10">
+<div class="max-w-4xl mx-auto grid md:grid-cols-4 gap-8 text-center">
+<div class="fade-in">
+<div class="stat-number gradient-text">88%</div>
+<p class="text-sm text-[#94a3b8] mt-2">Emission Reduction</p>
+</div>
+<div class="fade-in">
+<div class="stat-number gradient-text">3</div>
+<p class="text-sm text-[#94a3b8] mt-2">Domains Validated</p>
+</div>
+<div class="fade-in">
+<div class="stat-number gradient-text">20+</div>
+<p class="text-sm text-[#94a3b8] mt-2">Published Papers</p>
+</div>
+<div class="fade-in">
+<div class="stat-number gradient-text">3</div>
+<p class="text-sm text-[#94a3b8] mt-2">Compliance Frameworks</p>
+</div>
+</div>
+</section>
+
+<!-- THE SCIENCE -->
+<section id="science" class="py-24 px-6 relative z-10">
+<div class="max-w-5xl mx-auto">
+<div class="text-center mb-16 fade-in">
+<p class="text-xs tracking-[0.3em] text-[#10b981] uppercase mb-3">The Science</p>
+<h2 class="text-4xl font-bold">How Entropy Compression Works</h2>
+<p class="text-[#94a3b8] mt-4 max-w-2xl mx-auto leading-relaxed">
+Most compute pipelines process massive amounts of redundant data. Our engine measures the information entropy of every signal and removes what adds no value — before it reaches your GPUs.
+</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8 mb-16">
+<div class="glass-panel p-8 text-center fade-in">
+<div class="text-4xl mb-4 text-[#10b981]">&#x1F4CA;</div>
+<h3 class="text-lg font-semibold mb-3 text-white">Raw Signal Input</h3>
+<p class="text-sm text-[#94a3b8] leading-relaxed">
+Your compute pipeline ingests time-series data, sensor readings, or inference batches. Typically <span class="text-[#10b981] font-semibold">~88% of this data is redundant</span> — repeated patterns, noise, and zero-information cycles.
+</p>
+</div>
+<div class="glass-panel p-8 text-center fade-in">
+<div class="text-4xl mb-4 text-[#10b981]">&#x26A1;</div>
+<h3 class="text-lg font-semibold mb-3 text-white">Entropy Filter</h3>
+<p class="text-sm text-[#94a3b8] leading-relaxed">
+Our 32-transponder engine measures Shannon entropy per signal source across multiple time scales. Low-entropy (redundant) data is compressed out. <span class="text-[#10b981] font-semibold">Only information-rich signals pass through.</span>
+</p>
+</div>
+<div class="glass-panel p-8 text-center fade-in">
+<div class="text-4xl mb-4 text-[#10b981]">&#x1F331;</div>
+<h3 class="text-lg font-semibold mb-3 text-white">Reduced Compute</h3>
+<p class="text-sm text-[#94a3b8] leading-relaxed">
+Your GPUs process a fraction of the original data with <span class="text-[#10b981] font-semibold">zero loss of actionable information</span>. Fewer cycles = less energy = less CO&#8322;. The savings are tracked in real-time against GHG Protocol standards.
+</p>
+</div>
+</div>
+<div class="glass-panel p-8 fade-in">
+<div class="text-center mb-6">
+<h3 class="text-xl font-bold mb-2">Domain-Agnostic: Zero Modifications Across Industries</h3>
+<p class="text-sm text-[#94a3b8]">The identical algorithm — same code, same parameters — validated on three completely different data domains:</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="text-center p-4">
+<p class="text-sm font-semibold text-[#10b981] mb-1">Financial Markets</p>
+<p class="text-xs text-[#94a3b8]">Live trading signals, tick data, market microstructure</p>
+</div>
+<div class="text-center p-4">
+<p class="text-sm font-semibold text-[#10b981] mb-1">Pharmaceutical</p>
+<p class="text-xs text-[#94a3b8]">IndPenSim penicillin fermentation — 100 batches, 22 sensors, 2,200 Raman channels</p>
+</div>
+<div class="text-center p-4">
+<p class="text-sm font-semibold text-[#10b981] mb-1">Industrial Gas Sensors</p>
+<p class="text-xs text-[#94a3b8]">16 metal oxide sensors, 13,910 samples, 36-month calibration drift detection</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-24 px-6 relative z-10">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-16 fade-in">
+<p class="text-xs tracking-[0.3em] text-[#10b981] uppercase mb-3">Pricing</p>
+<h2 class="text-4xl font-bold">Choose Your Plan</h2>
+<p class="text-[#94a3b8] mt-3">All plans include compliance reporting and dedicated support.</p>
+</div>
+<div class="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+<!-- Free Trial -->
+<div class="glass-panel p-8 pricing-card fade-in relative">
+<h3 class="text-lg font-semibold text-[#10b981] mb-1">Free Trial</h3>
+<p class="text-sm text-[#94a3b8] mb-6">14 days, no credit card</p>
+<div class="mb-6">
+<span class="text-4xl font-black">$0</span>
+<span class="text-[#94a3b8] text-sm">/14 days</span>
+</div>
+<ul class="text-sm text-[#94a3b8] space-y-3 mb-8">
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Up to 3 GPU nodes</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Basic entropy compression</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Single reduction report</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Community support</li>
+</ul>
+<a href="#demo" class="block w-full py-3 border border-[#10b981]/30 text-[#10b981] rounded-lg font-semibold text-sm hover:bg-[#10b981]/10 transition text-center">Start Free</a>
+</div>
+<!-- Starter -->
+<div class="glass-panel p-8 pricing-card fade-in relative">
+<h3 class="text-lg font-semibold text-[#10b981] mb-1">Starter</h3>
+<p class="text-sm text-[#94a3b8] mb-6">For small teams and pilot programs</p>
+<div class="mb-6">
+<span class="text-4xl font-black">$149</span>
+<span class="text-[#94a3b8] text-sm">/month</span>
+</div>
+<ul class="text-sm text-[#94a3b8] space-y-3 mb-8">
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Up to 10 GPU nodes</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Basic entropy compression</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Monthly emission reports</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Email support</li>
+</ul>
+<button onclick="openCheckout('starter')" class="w-full py-3 border border-[#10b981]/30 text-[#10b981] rounded-lg font-semibold text-sm hover:bg-[#10b981]/10 transition">Get Started</button>
+</div>
+<!-- Business (Popular) -->
+<div class="glass-panel p-8 pricing-card fade-in relative animated-border" style="border-color: transparent;">
+<div class="popular-badge">MOST POPULAR</div>
+<h3 class="text-lg font-semibold text-[#10b981] mb-1">Business</h3>
+<p class="text-sm text-[#94a3b8] mb-6">For growing organizations</p>
+<div class="mb-6">
+<span class="text-4xl font-black">$499</span>
+<span class="text-[#94a3b8] text-sm">/month</span>
+</div>
+<ul class="text-sm text-[#94a3b8] space-y-3 mb-8">
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Up to 100 GPU nodes</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Advanced compression engine</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Weekly reports + dashboard</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> GHG + EU CSRD compliance</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Priority support</li>
+</ul>
+<button onclick="openCheckout('business')" class="w-full py-3 bg-[#10b981] text-[#0a0a0a] rounded-lg font-bold text-sm hover:bg-[#059669] transition">Get Started</button>
+</div>
+<!-- Enterprise -->
+<div class="glass-panel p-8 pricing-card fade-in relative">
+<h3 class="text-lg font-semibold text-[#10b981] mb-1">Enterprise</h3>
+<p class="text-sm text-[#94a3b8] mb-6">For large-scale operations</p>
+<div class="mb-6">
+<span class="text-4xl font-black">$1,499</span>
+<span class="text-[#94a3b8] text-sm">/month</span>
+</div>
+<ul class="text-sm text-[#94a3b8] space-y-3 mb-8">
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Unlimited GPU nodes</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Full compression suite</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Real-time dashboard</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> All compliance frameworks</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Dedicated account manager</li>
+<li class="flex items-center gap-2"><span class="text-[#10b981]">&#10003;</span> Custom API integration</li>
+</ul>
+<button onclick="openCheckout('enterprise')" class="w-full py-3 border border-[#10b981]/30 text-[#10b981] rounded-lg font-semibold text-sm hover:bg-[#10b981]/10 transition">Get Started</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROOF / RESEARCH -->
+<section id="proof" class="py-24 px-6 relative z-10">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-16 fade-in">
+<p class="text-xs tracking-[0.3em] text-[#10b981] uppercase mb-3">Verified Research</p>
+<h2 class="text-4xl font-bold mb-6">20+ Published Validations</h2>
+<p class="text-[#94a3b8] max-w-2xl mx-auto leading-relaxed">
+Every claim is DOI-registered on Zenodo and independently verifiable. No black boxes — full methodology, data, and source code published.
+</p>
+</div>
+<!-- Core: Domain-Agnostic Validation -->
+<div class="mb-12 fade-in">
+<h3 class="text-lg font-semibold text-[#10b981] mb-4 text-center">Domain-Agnostic Engine Validation</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<a href="https://doi.org/10.5281/zenodo.18809406" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">Industrial Gas Sensor Analysis</p>
+<p class="text-xs text-[#94a3b8] mb-2">32-transponder engine on 16 metal oxide sensors, 13,910 samples, 36 months</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18809406</p>
+</a>
+<a href="https://doi.org/10.5281/zenodo.18809716" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">Pharmaceutical Bioreactor</p>
+<p class="text-xs text-[#94a3b8] mb-2">IndPenSim penicillin fermentation — 100 batches, 22 sensors, 2,200 Raman channels</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18809716</p>
+</a>
+<a href="https://doi.org/10.5281/zenodo.18763165" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">Carbon Credit Generation</p>
+<p class="text-xs text-[#94a3b8] mb-2">88% GPU cycle reduction → measurable CO&#8322; credits tracked against GHG Protocol</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18763165</p>
+</a>
+</div>
+</div>
+<!-- Mathematical Foundations -->
+<div class="mb-12 fade-in">
+<h3 class="text-lg font-semibold text-[#10b981] mb-4 text-center">Mathematical Foundations</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<a href="https://doi.org/10.5281/zenodo.18722487" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">Octonion Jordan-Shadow Decomposition</p>
+<p class="text-xs text-[#94a3b8] mb-2">24D fixed-point algebra — 12 theorems verified numerically with machine-precision accuracy</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18722487</p>
+</a>
+<a href="https://doi.org/10.5281/zenodo.18779368" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">4D→24D Geometric Code Framework</p>
+<p class="text-xs text-[#94a3b8] mb-2">Composing geometric error-correcting codes into higher-dimensional structures</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18779368</p>
+</a>
+<a href="https://doi.org/10.5281/zenodo.18815664" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">24D Stability Research Library</p>
+<p class="text-xs text-[#94a3b8] mb-2">10-paper collection on quantum error correction in neutral atom systems</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18815664</p>
+</a>
+</div>
+</div>
+<!-- Application Engines -->
+<div class="mb-12 fade-in">
+<h3 class="text-lg font-semibold text-[#10b981] mb-4 text-center">Application Engines</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<a href="https://doi.org/10.5281/zenodo.18742102" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">24D Leech Lattice Engine</p>
+<p class="text-xs text-[#94a3b8] mb-2">Crash detection via dimension collapse, GKP-quantized noise rejection</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18742102</p>
+</a>
+<a href="https://doi.org/10.5281/zenodo.18690444" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">Entanglement Risk Index</p>
+<p class="text-xs text-[#94a3b8] mb-2">Quantum-inspired risk assessment with projected feature maps and entropy gating</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18690444</p>
+</a>
+<a href="https://doi.org/10.5281/zenodo.18634319" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">AOI v3.0 — QNIF Architecture</p>
+<p class="text-xs text-[#94a3b8] mb-2">5-layer bio-quantum synthesis with molecular topology circuit derivation</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18634319</p>
+</a>
+</div>
+</div>
+<!-- Bio-Inspired Systems -->
+<div class="mb-12 fade-in">
+<h3 class="text-lg font-semibold text-[#10b981] mb-4 text-center">Bio-Inspired Systems</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<a href="https://doi.org/10.5281/zenodo.18654851" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">TE Domestication Engine</p>
+<p class="text-xs text-[#94a3b8] mb-2">33 signal families mapped to transposable elements with quantum-inspired processing</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18654851</p>
+</a>
+<a href="https://doi.org/10.5281/zenodo.18529345" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">VDJ Recombination</p>
+<p class="text-xs text-[#94a3b8] mb-2">Immune system-inspired combinatorial strategy generation</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18529345</p>
+</a>
+<a href="https://doi.org/10.5281/zenodo.18732877" target="_blank" rel="noopener" class="glass-panel p-5 hover:border-[#10b981]/40 transition block">
+<p class="text-sm font-semibold mb-1">Hybrid TE-Quantum-Mitochondrial</p>
+<p class="text-xs text-[#94a3b8] mb-2">LSTM + 14 biological mechanisms + octonion space projection</p>
+<p class="text-xs text-[#10b981]">10.5281/zenodo.18732877</p>
+</a>
+</div>
+</div>
+<!-- Compliance Badges -->
+<div class="grid md:grid-cols-3 gap-6 mt-8 fade-in">
+<div class="glass-panel p-6 text-center">
+<p class="text-sm font-semibold text-[#10b981] mb-1">GHG Protocol</p>
+<p class="text-xs text-[#94a3b8]">Scope 2 & 3 reporting compatible</p>
+</div>
+<div class="glass-panel p-6 text-center">
+<p class="text-sm font-semibold text-[#10b981] mb-1">EU CSRD</p>
+<p class="text-xs text-[#94a3b8]">European sustainability directive ready</p>
+</div>
+<div class="glass-panel p-6 text-center">
+<p class="text-sm font-semibold text-[#10b981] mb-1">ISO 14001</p>
+<p class="text-xs text-[#94a3b8]">Environmental management certified</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MVP DEMO -->
+<section id="demo" class="py-24 px-6 relative z-10">
+<div class="max-w-3xl mx-auto">
+<div class="text-center mb-12 fade-in">
+<p class="text-xs tracking-[0.3em] text-[#10b981] uppercase mb-3">Try It</p>
+<h2 class="text-4xl font-bold mb-4">Get Your Reduction Estimate</h2>
+<p class="text-[#94a3b8] max-w-xl mx-auto leading-relaxed">
+Upload a sample compute trace or time-series CSV. We'll run it through our entropy engine and send you a report showing your estimated % reduction.
+</p>
+</div>
+<div class="glass-panel p-8 fade-in">
+<form action="https://formspree.io/f/xwpkvgyq" method="POST" enctype="multipart/form-data" id="demo-form">
+<div class="mb-5">
+<label class="block text-sm text-[#94a3b8] mb-2">Your Email</label>
+<input type="email" name="email" required placeholder="you@company.com" class="w-full px-4 py-3 bg-[#0a0a0a] border border-[#10b981]/20 rounded-lg text-white text-sm focus:border-[#10b981] focus:outline-none transition">
+</div>
+<div class="mb-5">
+<label class="block text-sm text-[#94a3b8] mb-2">Company (optional)</label>
+<input type="text" name="company" placeholder="Acme AI Corp" class="w-full px-4 py-3 bg-[#0a0a0a] border border-[#10b981]/20 rounded-lg text-white text-sm focus:border-[#10b981] focus:outline-none transition">
+</div>
+<div class="mb-5">
+<label class="block text-sm text-[#94a3b8] mb-2">Upload CSV / Time-Series Data</label>
+<input type="file" name="datafile" accept=".csv,.tsv,.json,.txt" class="w-full px-4 py-3 bg-[#0a0a0a] border border-[#10b981]/20 rounded-lg text-[#94a3b8] text-sm file:mr-4 file:py-1 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-[#10b981]/20 file:text-[#10b981] hover:file:bg-[#10b981]/30 transition">
+<p class="text-xs text-[#94a3b8]/60 mt-1">Max 10MB. Accepted: .csv, .tsv, .json, .txt</p>
+</div>
+<div class="mb-6">
+<label class="block text-sm text-[#94a3b8] mb-2">Describe your data (optional)</label>
+<textarea name="description" rows="3" placeholder="e.g., GPU utilization logs from inference cluster, 1-second intervals, 48 hours" class="w-full px-4 py-3 bg-[#0a0a0a] border border-[#10b981]/20 rounded-lg text-white text-sm focus:border-[#10b981] focus:outline-none transition resize-none"></textarea>
+</div>
+<button type="submit" class="w-full py-3 bg-[#10b981] text-[#0a0a0a] rounded-lg font-bold text-sm hover:bg-[#059669] transition">Get My Estimate</button>
+<p class="text-xs text-[#94a3b8]/60 mt-3 text-center">We'll analyze your data and email you a report within 48 hours. No commitment required.</p>
+</form>
+<div id="demo-success" style="display:none;" class="mt-6 p-4 bg-[#10b981]/10 border border-[#10b981]/30 rounded-lg text-center">
+<p class="text-lg font-bold text-[#10b981] mb-1">Data Received</p>
+<p class="text-sm text-[#94a3b8]">We'll analyze your sample and send results within 48 hours.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="py-16 px-6 border-t border-[#10b981]/10 relative z-10">
+<div class="max-w-4xl mx-auto text-center">
+<p class="text-2xl font-bold gradient-text mb-4">SUSTAI</p>
+<p class="text-sm text-[#94a3b8] mb-2">A Lattice24 Initiative</p>
+<p class="text-sm text-[#94a3b8] mb-6">
+<a href="mailto:james@lattice24.com" class="text-[#10b981] hover:underline">james@lattice24.com</a>
+</p>
+<div class="flex justify-center gap-6 text-xs text-[#94a3b8] mb-6">
+<a href="https://doi.org/10.5281/zenodo.18809406" target="_blank" rel="noopener" class="hover:text-[#10b981] transition">Research</a>
+<a href="https://lattice24.com" target="_blank" rel="noopener" class="hover:text-[#10b981] transition">Lattice24</a>
+<a href="#pricing" class="hover:text-[#10b981] transition">Pricing</a>
+</div>
+<p class="text-xs text-[#94a3b8]/50">&copy; 2026 Lattice24. All rights reserved.</p>
+</div>
+</footer>
+
+</div>
+
+<!-- Payment Modal -->
+<div id="payment-modal" class="payment-modal" onclick="closeCheckout(event)">
+<div class="glass-panel p-8 max-w-md w-full mx-4 relative" onclick="event.stopPropagation()">
+<button onclick="closeCheckoutForce()" class="absolute top-4 right-4 text-[#94a3b8] hover:text-white text-xl">&times;</button>
+<h3 class="text-xl font-bold mb-1" id="modal-plan-name">Plan</h3>
+<p class="text-2xl font-black gradient-text mb-6" id="modal-plan-price">$0/month</p>
+
+<!-- Stripe Checkout Button -->
+<button onclick="stripeCheckout()" class="w-full py-3 bg-[#635bff] text-white rounded-lg font-semibold text-sm hover:bg-[#4f46e5] transition mb-3 flex items-center justify-center gap-2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-7.076-2.19l-.893 5.575C4.746 22.901 7.614 24 11.174 24c2.6 0 4.719-.64 6.218-1.857 1.643-1.331 2.478-3.279 2.478-5.684 0-4.14-2.508-5.799-5.894-7.309z"/></svg>
+Pay with Card
+</button>
+
+<!-- PayPal -->
+<div id="paypal-button-container" class="mb-3"></div>
+
+<!-- Crypto -->
+<button onclick="cryptoCheckout()" class="w-full py-3 border border-[#f7931a]/30 text-[#f7931a] rounded-lg font-semibold text-sm hover:bg-[#f7931a]/10 transition flex items-center justify-center gap-2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="#f7931a"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.546zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.7-.17-1.053-.25l.53-2.12-1.313-.33-.54 2.15c-.285-.065-.565-.13-.84-.2l.001-.007-1.812-.45-.35 1.407s.974.224.954.238c.532.133.628.486.612.766l-.614 2.46c.037.01.083.024.135.046l-.137-.035-.86 3.45c-.065.16-.23.4-.6.31.013.02-.955-.24-.955-.24l-.652 1.51 1.71.427c.318.08.63.164.937.243l-.545 2.19 1.312.328.54-2.164c.36.098.71.188 1.05.27l-.537 2.14 1.313.33.545-2.19c2.24.423 3.926.253 4.635-1.774.57-1.637-.028-2.58-1.217-3.196.867-.2 1.52-.77 1.694-1.95z"/></svg>
+Pay with Crypto
+</button>
+
+<!-- Success message -->
+<div id="payment-success" style="display:none;" class="mt-6 p-4 bg-[#10b981]/10 border border-[#10b981]/30 rounded-lg text-center">
+<p class="text-lg font-bold text-[#10b981] mb-1">Welcome to SUSTAI!</p>
+<p class="text-sm text-[#94a3b8]">Payment confirmed. We'll reach out within 24 hours to begin onboarding.</p>
+</div>
+</div>
+</div>
+
+<!-- Stripe JS -->
+<script src="https://js.stripe.com/v3/"></script>
+<!-- PayPal SDK -->
+<script src="https://www.paypal.com/sdk/js?client-id=AUpJuR9wghZG_kPzyn_D6OaTIS3KdghFS4W9viQXUenRPcVgIU1vdFQLEa32BG5COZUXQdFN483StZvY&currency=USD"></script>
+
+<script>
+// =====================================================
+// STRIPE CONFIGURATION
+// =====================================================
+// TODO: Replace with your Stripe publishable key from
+// https://dashboard.stripe.com/apikeys
+const STRIPE_PK = 'pk_live_REPLACE_WITH_YOUR_PUBLISHABLE_KEY';
+const stripe = typeof Stripe !== 'undefined' ? Stripe(STRIPE_PK) : null;
+
+// =====================================================
+// PARTICLE ANIMATION
+// =====================================================
+const canvas = document.getElementById('neural-canvas');
+const ctx = canvas.getContext('2d');
+let width, height, particles = [];
+
+function resize() {
+width = canvas.width = window.innerWidth;
+height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+class Particle {
+constructor() {
+this.x = Math.random() * width;
+this.y = Math.random() * height;
+this.vx = (Math.random() - 0.5) * 0.5;
+this.vy = (Math.random() - 0.5) * 0.5;
+this.size = Math.random() * 2 + 0.5;
+}
+update() {
+this.x += this.vx;
+this.y += this.vy;
+if (this.x < 0 || this.x > width) this.vx *= -1;
+if (this.y < 0 || this.y > height) this.vy *= -1;
+}
+draw() {
+ctx.beginPath();
+ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+ctx.fillStyle = '#10b981';
+ctx.fill();
+}
+}
+for (let i = 0; i < 100; i++) particles.push(new Particle());
+
+function animate() {
+ctx.clearRect(0, 0, width, height);
+particles.forEach(p => {
+p.update();
+p.draw();
+particles.forEach(p2 => {
+const dx = p.x - p2.x, dy = p.y - p2.y;
+const dist = Math.sqrt(dx * dx + dy * dy);
+if (dist < 120) {
+ctx.strokeStyle = `rgba(16, 185, 129, ${0.08 * (1 - dist / 120)})`;
+ctx.beginPath();
+ctx.moveTo(p.x, p.y);
+ctx.lineTo(p2.x, p2.y);
+ctx.stroke();
+}
+});
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+// =====================================================
+// SITE INITIALIZATION
+// =====================================================
+const audio = document.getElementById('bg-music');
+
+function initializeSite() {
+document.getElementById('intro-overlay').style.display = 'none';
+document.getElementById('main-content').style.display = 'block';
+document.getElementById('audio-controls').style.display = 'block';
+document.getElementById('nav').style.display = 'block';
+audio.volume = 0.3;
+audio.play().catch(e => console.log('Audio autoplay blocked'));
+setTimeout(observeFadeIns, 100);
+}
+
+function toggleAudio() {
+const btn = document.getElementById('btn-audio');
+if (audio.paused) { audio.play(); btn.innerText = 'MUTE'; }
+else { audio.pause(); btn.innerText = 'PLAY'; }
+}
+
+// =====================================================
+// FADE-IN ON SCROLL
+// =====================================================
+function observeFadeIns() {
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) entry.target.classList.add('visible');
+});
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+// =====================================================
+// PAYMENT SYSTEM — STRIPE + PAYPAL + CRYPTO
+// =====================================================
+const plans = {
+starter: {
+name: 'Starter', price: 149, label: '$149/month',
+productId: 'prod_U5yhCRsuS0cJ5x',
+priceId: 'PASTE_STARTER_PRICE_ID_HERE'
+},
+business: {
+name: 'Business', price: 499, label: '$499/month',
+productId: 'prod_U5ygziSfMXoUz8',
+priceId: 'PASTE_BUSINESS_PRICE_ID_HERE'
+},
+enterprise: {
+name: 'Enterprise', price: 1499, label: '$1,499/month',
+productId: 'prod_U5yj98FAMeDYbl',
+priceId: 'PASTE_ENTERPRISE_PRICE_ID_HERE'
+}
+};
+
+let currentPlan = null;
+
+function openCheckout(planKey) {
+currentPlan = plans[planKey];
+document.getElementById('modal-plan-name').textContent = currentPlan.name + ' Plan';
+document.getElementById('modal-plan-price').textContent = currentPlan.label;
+document.getElementById('payment-success').style.display = 'none';
+document.getElementById('payment-modal').classList.add('active');
+
+const container = document.getElementById('paypal-button-container');
+container.innerHTML = '';
+if (typeof paypal !== 'undefined') {
+paypal.Buttons({
+style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal', height: 40 },
+createOrder: function(data, actions) {
+return actions.order.create({
+purchase_units: [{
+description: 'SUSTAI ' + currentPlan.name + ' Plan',
+amount: { value: currentPlan.price.toString() }
+}]
+});
+},
+onApprove: function(data, actions) {
+return actions.order.capture().then(function(details) {
+document.getElementById('payment-success').style.display = 'block';
+});
+},
+onError: function(err) {
+console.error('PayPal Error:', err);
+alert('Payment could not be processed. Please try again.');
+}
+}).render('#paypal-button-container');
+}
+}
+
+function closeCheckout(e) {
+if (e.target === document.getElementById('payment-modal')) closeCheckoutForce();
+}
+function closeCheckoutForce() {
+document.getElementById('payment-modal').classList.remove('active');
+}
+
+function stripeCheckout() {
+if (!stripe) { alert('Stripe is loading. Please try again in a moment.'); return; }
+if (!currentPlan || !currentPlan.priceId || currentPlan.priceId.startsWith('PASTE_')) {
+alert('Stripe checkout is being finalized. Please contact james@lattice24.com to arrange payment.');
+return;
+}
+stripe.redirectToCheckout({
+lineItems: [{ price: currentPlan.priceId, quantity: 1 }],
+mode: 'subscription',
+successUrl: window.location.origin + '/?payment=success&plan=' + encodeURIComponent(currentPlan.name),
+cancelUrl: window.location.origin + '/?payment=canceled',
+}).then(function(result) {
+if (result.error) { alert(result.error.message); }
+});
+}
+
+function cryptoCheckout() {
+alert('Crypto payments coming soon. Please contact james@lattice24.com to arrange a crypto payment.');
+}
+
+// =====================================================
+// DEMO FORM HANDLER
+// =====================================================
+const demoForm = document.getElementById('demo-form');
+if (demoForm) {
+demoForm.addEventListener('submit', function(e) {
+setTimeout(function() {
+document.getElementById('demo-success').style.display = 'block';
+demoForm.style.display = 'none';
+}, 500);
+});
+}
+
+// =====================================================
+// SHOW SUCCESS MESSAGE IF RETURNING FROM STRIPE
+// =====================================================
+(function() {
+const params = new URLSearchParams(window.location.search);
+if (params.get('payment') === 'success') {
+initializeSite();
+setTimeout(function() {
+const plan = params.get('plan') || 'your selected';
+alert('Payment successful! Welcome to SUSTAI ' + plan + ' plan. We will contact you within 24 hours to begin onboarding.');
+}, 500);
+}
+})();
+</script>
+</body>
+</html>

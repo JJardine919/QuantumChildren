@@ -1,0 +1,883 @@
+PROBLEM ID: 92ba6a
+ANSWER: 50
+
+PROBLEM:
+Alice and Bob are each holding some integer number of sweets. Alice says to Bob: 'If we each added the number of sweets we're holding to our (positive integer) age, my answer would be double yours. If we took the product, then my answer would be four times yours.' Bob replies: 'Why don't you give me five of your sweets because then both our sum and product would be equal.' What is the product of Alice and Bob's ages?
+
+VOODOO'S SOLUTION:
+We are given a word problem involving Alice and Bob, each holding some integer number of sweets and having positive integer ages. We are told:
+
+1. Alice says:  
+   - *"If we each added the number of sweets we're holding to our (positive integer) age, my answer would be double yours."*  
+   - *"If we took the product, then my answer would be four times yours."*
+
+2. Bob replies:  
+   - *"Why don't you give me five of your sweets because then both our sum and product would be equal."*
+
+We are told that **the product of Alice and Bob's ages is 50**, and we must **work backwards** from this answer to reconstruct the full solution path, verifying consistency and deriving all unknowns.
+
+---
+
+### Step 1: Define Variables
+
+Let:
+- $ A $ = Alice's age (positive integer)
+- $ B $ = Bob's age (positive integer)
+- $ x $ = number of sweets Alice is holding (integer, possibly negative? But sweets count → non-negative integer; but we'll see)
+- $ y $ = number of sweets Bob is holding (same)
+
+We are told that after Bob’s suggestion — Alice gives Bob 5 sweets — then:
+- Alice’s new sweets: $ x - 5 $
+- Bob’s new sweets: $ y + 5 $
+
+And then:  
+> "both our sum and product would be equal."
+
+This is ambiguous: "both our sum and product" — sum of what? Product of what?
+
+Interpretation: After the transfer, the **sum of their ages and sweets**? Or sum of sweets? Product of sweets?
+
+But Bob says: *"then both our sum and product would be equal."*  
+Given the context, it likely means:
+> After Alice gives Bob 5 sweets, the **sum of their sweets equals the product of their sweets**.
+
+That is:
+$$
+(x - 5) + (y + 5) = (x - 5)(y + 5)
+$$
+Simplify left: $ x + y $
+Right: $ (x - 5)(y + 5) = xy + 5x - 5y - 25 $
+
+So:
+$$
+x + y = xy + 5x - 5y - 25
+$$
+Bring all to one side:
+$$
+0 = xy + 5x - 5y - 25 - x - y = xy + 4x - 6y - 25
+$$
+So:
+$$
+xy + 4x - 6y = 25 \tag{1}
+$$
+
+This is a Diophantine equation. We'll use it later.
+
+---
+
+### Step 2: Use Alice’s Statements
+
+Alice says:
+> "If we each added the number of sweets we're holding to our (positive integer) age, my answer would be double yours."
+
+So:
+- Alice’s "answer": her age + her sweets = $ A + x $
+- Bob’s "answer": his age + his sweets = $ B + y $
+And: $ A + x = 2(B + y) \tag{2} $
+
+Then:
+> "If we took the product, then my answer would be four times yours."
+
+Interpretation: "took the product" — product of what? Likely: product of age and sweets? Or product of the two sums?
+
+But given the first part was "added", now "took the product" — likely: product of age and sweets for each.
+
+So:
+- Alice’s product: $ A \cdot x $
+- Bob’s product: $ B \cdot y $
+And: $ A x = 4 (B y) \tag{3} $
+
+Alternative interpretation: product of (age + sweets)? But that would be redundant with first statement.
+
+Let’s test both.
+
+But given the answer is 50 for $ A \cdot B $, and ages are positive integers, we can try to find $ A, B $ such that $ AB = 50 $, and then solve for $ x, y $.
+
+Possible positive integer factor pairs of 50:
+- (1,50), (2,25), (5,10), (10,5), (25,2), (50,1)
+
+We’ll test each.
+
+But first, let’s assume interpretation (2) and (3) as above:
+(2): $ A + x = 2(B + y) $
+(3): $ A x = 4 B y $
+
+And from Bob’s statement, we derived:
+(1): $ xy + 4x - 6y = 25 $
+
+We know $ AB = 50 $.
+
+We’ll try each pair.
+
+---
+
+### Try $ A = 10, B = 5 $ → $ AB = 50 $
+
+Plug into (2): $ 10 + x = 2(5 + y) = 10 + 2y $ → $ x = 2y $
+
+Plug into (3): $ 10x = 4 \cdot 5 \cdot y = 20y $ → $ 10x = 20y $ → $ x = 2y $ → consistent with (2). Good.
+
+Now plug into (1): $ xy + 4x - 6y = 25 $
+
+Substitute $ x = 2y $:
+$$
+(2y)(y) + 4(2y) - 6y = 2y^2 + 8y - 6y = 2y^2 + 2y = 25
+$$
+$$
+2y^2 + 2y - 25 = 0
+$$
+Discriminant: $ 4 + 200 = 204 $, not a perfect square → $ y $ not integer.
+
+So invalid.
+
+---
+
+### Try $ A = 5, B = 10 $ → $ AB = 50 $
+
+(2): $ 5 + x = 2(10 + y) = 20 + 2y $ → $ x = 15 + 2y $
+
+(3): $ 5x = 4 \cdot 10 \cdot y = 40y $ → $ x = 8y $
+
+Set equal: $ 15 + 2y = 8y $ → $ 15 = 6y $ → $ y = 2.5 $ → not integer.
+
+Invalid.
+
+---
+
+### Try $ A = 25, B = 2 $
+
+(2): $ 25 + x = 2(2 + y) = 4 + 2y $ → $ x = 2y - 21 $
+
+(3): $ 25x = 4 \cdot 2 \cdot y = 8y $ → $ x = \frac{8}{25}y $
+
+Set equal: $ 2y - 21 = \frac{8}{25}y $ → multiply by 25: $ 50y - 525 = 8y $ → $ 42y = 525 $ → $ y = 525 / 42 = 12.5 $ → not integer.
+
+Invalid.
+
+---
+
+### Try $ A = 2, B = 25 $
+
+(2): $ 2 + x = 2(25 + y) = 50 + 2y $ → $ x = 48 + 2y $
+
+(3): $ 2x = 4 \cdot 25 \cdot y = 100y $ → $ x = 50y $
+
+Set equal: $ 48 + 2y = 50y $ → $ 48 = 48y $ → $ y = 1 $
+
+Then $ x = 50 \cdot 1 = 50 $
+
+Now check Bob’s condition (1): $ xy + 4x - 6y = 25 $
+
+Compute: $ x=50, y=1 $:
+$$
+50 \cdot 1 + 4 \cdot 50 - 6 \cdot 1 = 50 + 200 - 6 = 244 \neq 25
+$$
+Not satisfied.
+
+Invalid.
+
+---
+
+### Try $ A = 50, B = 1 $
+
+(2): $ 50 + x = 2(1 + y) = 2 + 2y $ → $ x = 2y - 48 $
+
+(3): $ 50x = 4 \cdot 1 \cdot y = 4y $ → $ x = \frac{4}{50}y = \frac{2}{25}y $
+
+Set equal: $ 2y - 48 = \frac{2}{25}y $ → multiply 25: $ 50y - 1200 = 2y $ → $ 48y = 1200 $ → $ y = 25 $
+
+Then $ x = 2 \cdot 25 - 48 = 50 - 48 = 2 $
+
+Now check (1): $ xy + 4x - 6y = 2 \cdot 25 + 4 \cdot 2 - 6 \cdot 25 = 50 + 8 - 150 = -92 \neq 25 $
+
+Invalid.
+
+---
+
+### Try $ A = 1, B = 50 $
+
+(2): $ 1 + x = 2(50 + y) = 100 + 2y $ → $ x = 99 + 2y $
+
+(3): $ 1 \cdot x = 4 \cdot 50 \cdot y = 200y $ → $ x = 200y $
+
+Set equal: $ 99 + 2y = 200y $ → $ 99 = 198y $ → $ y = 0.5 $ → not integer.
+
+Invalid.
+
+---
+
+None of the factor pairs of 50 worked under interpretation (2) and (3) as $ A+x = 2(B+y) $ and $ Ax = 4By $.
+
+So our interpretation of Alice’s statements may be wrong.
+
+---
+
+### Reinterpret Alice’s Statements
+
+Alice says:
+> "If we each added the number of sweets we're holding to our (positive integer) age, my answer would be double yours."
+
+This could mean:
+> (Alice’s age + Alice’s sweets) = 2 × (Bob’s age + Bob’s sweets) → which we did.
+
+But maybe: "my answer" refers to the result of her operation, and "yours" refers to Bob’s result of the same operation — which is what we did.
+
+Alternative: "If we each added the number of sweets we're holding to our age" — meaning: Alice computes (her age + her sweets), Bob computes (his age + his sweets), and Alice says her result is double his.
+
+That’s what we did.
+
+Second statement: "If we took the product, then my answer would be four times yours."
+
+What does "took the product" mean? Could be:
+- Product of age and sweets for each? → we tried.
+- Product of (age + sweets) for each? → but that would be same as first statement but with product instead of sum? Unlikely.
+- Product of the two people’s (age + sweets)? That is, (A+x)(B+y)? But then "my answer" vs "yours" doesn’t make sense.
+
+Alternative interpretation: Maybe "took the product" means they multiplied their age by the other person’s sweets? Or something cross?
+
+But that seems unlikely.
+
+Another idea: Perhaps "my answer" and "yours" refer to the same operation applied to each, but the operation is different.
+
+Wait: Let’s read carefully:
+
+> "If we each added the number of sweets we're holding to our (positive integer) age, my answer would be double yours."
+
+So: each person does: (their age + their sweets). Alice says her result is double Bob’s result.
+
+> "If we took the product, then my answer would be four times yours."
+
+So: each person does: (their age) × (their sweets)? Or (their age + their sweets) multiplied? But "took the product" — likely: each computes the product of their age and their sweets.
+
+But that didn’t work.
+
+Alternative: Maybe "took the product" means they multiplied the two results from the first operation? That is, they compute (A+x) and (B+y), then take the product (A+x)(B+y), and then Alice says her "answer" in this scenario is four times Bob’s? But what is "her answer"? If they take the product, it’s a single number — not per person.
+
+So that doesn’t make sense.
+
+Unless: "my answer" refers to her age times her sweets, and "yours" refers to his age times his sweets — which is what we tried.
+
+But it didn’t yield integer sweets for AB=50.
+
+Wait — we assumed AB=50 is the answer, but maybe we need to derive AB from the equations, and it turns out to be 50.
+
+So let’s not assume AB=50 yet. Let’s set up equations and solve for A,B,x,y integers, then compute AB, and see if it’s 50.
+
+Let’s go back.
+
+Let:
+- A, B: positive integers (ages)
+- x, y: integers (sweets held; likely non-negative, but we’ll allow integers for now, then check)
+
+Alice’s statements:
+
+1. $ A + x = 2(B + y) $  → (I)
+2. $ A \cdot x = 4 \cdot (B \cdot y) $  → (II)  [assuming product of age and sweets]
+
+Bob’s statement: After Alice gives Bob 5 sweets:
+- Alice’s sweets: $ x - 5 $
+- Bob’s sweets: $ y + 5 $
+Then: "both our sum and product would be equal."
+
+Interpretation: The sum of their sweets equals the product of their sweets:
+$$
+(x - 5) + (y + 5) = (x - 5)(y + 5)
+$$
+Simplify: $ x + y = xy + 5x - 5y - 25 $
+→ $ 0 = xy + 4x - 6y - 25 $
+→ $ xy + 4x - 6y = 25 $  → (III)
+
+Now we have three equations:
+
+(I): $ A + x = 2B + 2y $ → $ A - 2B = 2y - x $  
+(II): $ A x = 4 B y $  
+(III): $ xy + 4x - 6y = 25 $
+
+We need to solve for positive integers A,B and integers x,y (likely non-negative, but let’s see).
+
+We can try to solve (III) first for integer x,y.
+
+Equation (III): $ xy + 4x - 6y = 25 $
+
+We can factor this. Write as:
+$$
+xy + 4x - 6y = 25
+$$
+Add and subtract to factor: treat as (x + a)(y + b) = c
+
+Write:
+$$
+xy + 4x - 6y = (x - 6)(y + 4) + ? 
+$$
+Compute: $ (x - 6)(y + 4) = xy + 4x - 6y - 24 $
+
+So:
+$$
+xy + 4x - 6y = (x - 6)(y + 4) + 24
+$$
+Thus:
+$$
+(x - 6)(y + 4) + 24 = 25 \implies (x - 6)(y + 4) = 1
+$$
+
+Ah! Brilliant.
+
+So:
+$$
+(x - 6)(y + 4) = 1
+$$
+
+Since x and y are integers (sweets counts), then $ x - 6 $ and $ y + 4 $ are integers whose product is 1.
+
+So only two cases:
+1. $ x - 6 = 1 $ and $ y + 4 = 1 $
+2. $ x - 6 = -1 $ and $ y + 4 = -1 $
+
+Case 1:
+- $ x - 6 = 1 \implies x = 7 $
+- $ y + 4 = 1 \implies y = -3 $
+
+Case 2:
+- $ x - 6 = -1 \implies x = 5 $
+- $ y + 4 = -1 \implies y = -5 $
+
+So two possible (x,y) pairs: (7, -3) or (5, -5)
+
+But sweets held cannot be negative! Unless we allow debt, but typically "holding sweets" implies non-negative.
+
+But let’s keep them for now and see if ages come out positive.
+
+Now plug into (I) and (II).
+
+---
+
+### Case 1: $ x = 7, y = -3 $
+
+(I): $ A + x = 2(B + y) \implies A + 7 = 2(B - 3) = 2B - 6 \implies A = 2B - 13 $
+
+(II): $ A x = 4 B y \implies 7A = 4B(-3) = -12B \implies 7A = -12B $
+
+But A and B are positive ages → left side positive, right side negative → impossible.
+
+So Case 1 invalid.
+
+---
+
+### Case 2: $ x = 5, y = -5 $
+
+(I): $ A + 5 = 2(B - 5) = 2B - 10 \implies A = 2B - 15 $
+
+(II): $ A \cdot 5 = 4 \cdot B \cdot (-5) = -20B \implies 5A = -20B \implies A = -4B $
+
+But from (I): $ A = 2B - 15 $
+
+Set equal: $ 2B - 15 = -4B \implies 6B = 15 \implies B = 15/6 = 2.5 $ → not integer.
+
+Invalid.
+
+So both cases give negative y, which is problematic, and no valid positive integer ages.
+
+Thus, our interpretation of Bob’s statement must be wrong.
+
+---
+
+### Reinterpret Bob’s Statement
+
+Bob says:  
+> "Why don't you give me five of your sweets because then both our sum and product would be equal."
+
+Alternative interpretation: After Alice gives Bob 5 sweets, then:
+- The **sum of their ages** equals the **product of their ages**?  
+But that doesn’t involve sweets.
+
+Or: sum of their (age + sweets) equals product of their (age + sweets)?  
+But then why mention giving sweets?
+
+Or: sum of their sweets equals product of their ages? Unlikely.
+
+Another idea: "both our sum and product" — meaning: the sum of Alice’s and Bob’s sweets equals the product of Alice’s and Bob’s sweets — which is what we did.
+
+But that led to negative sweets.
+
+Unless... the transfer is Bob giving Alice 5 sweets? But Bob says: "Why don't you give me five of your sweets" — so Alice gives to Bob.
+
+Perhaps "both our sum and product would be equal" means:
+> The sum of their ages equals the product of their sweets?  
+Or sum of sweets equals product of ages?
+
+Let’s try: After transfer, sum of sweets = product of ages.
+
+So:
+$$
+(x - 5) + (y + 5) = A \cdot B \implies x + y = AB \tag{1'}
+$$
+
+Or: sum of ages = product of sweets:
+$$
+A + B = (x - 5)(y + 5) \tag{1''}
+$$
+
+Or: sum of (age + sweets) for each equals product of (age + sweets) for each? That is:
+$$
+[(A + (x-5)) + (B + (y+5))] = [A + (x-5)] \cdot [B + (y+5)]
+$$
+Simplify left: $ A + B + x + y $
+Right: $ (A + x - 5)(B + y + 5) $
+
+That seems messy.
+
+But let’s try the simplest: after transfer, sum of sweets = product of sweets — we did that and got (x-6)(y+4)=1, leading to negative y.
+
+But what if we mis-signed the transfer?
+
+Suppose Bob says: "Why don't you give me five of your sweets" — but maybe it’s Bob giving Alice 5 sweets? But the pronoun: "you give me" — Alice gives to Bob.
+
+Unless it’s a typo in interpretation.
+
+Alternative: After the transfer, the **sum of their ages and sweets** for each is equal? That is, Alice’s (age + sweets) equals Bob’s (age + sweets) after transfer?
+
+But Bob says "both our sum and product would be equal" — not "our sums would be equal".
+
+Another idea: "both our sum and product" — meaning: the sum of Alice’s age and Bob’s age equals the product of Alice’s sweets and Bob’s sweets? Or vice versa.
+
+Let’s try: After transfer, sum of ages = product of sweets.
+
+So:
+$$
+A + B = (x - 5)(y + 5) \tag{1a}
+$$
+
+Or: sum of sweets = product of ages:
+$$
+(x - 5) + (y + 5) = AB \implies x + y = AB \tag{1b}
+$$
+
+We’ll try both.
+
+Also, we still have Alice’s statements.
+
+Let’s assume Alice’s statements are:
+(I): $ A + x = 2(B + y) $
+(II): $ A x = 4 B y $
+
+And we’ll try (1b): $ x + y = AB $
+
+And see if we can get integer solutions with AB=50.
+
+So assume AB = 50.
+
+Then (1b): $ x + y = 50 $
+
+Now we have:
+(I): $ A + x = 2B + 2y $
+(II): $ A x = 4 B y $
+(III): $ x + y = 50 $
+
+And AB=50.
+
+We can try to solve.
+
+From (III): $ y = 50 - x $
+
+Plug into (I): $ A + x = 2B + 2(50 - x) = 2B + 100 - 2x $
+→ $ A + x = 2B + 100 - 2x $
+→ $ A = 2B + 100 - 3x $  → (Ia)
+
+From (II): $ A x = 4B y = 4B(50 - x) = 200B - 4B x $
+→ $ A x + 4B x = 200B $
+→ $ x(A + 4B) = 200B $  → (IIa)
+
+Now from (Ia): $ A = 2B + 100 - 3x $
+
+Plug into (IIa):
+$$
+x( (2B + 100 - 3x) + 4B ) = 200B
+\implies x(6B + 100 - 3x) = 200B
+\implies 6B x + 100x - 3x^2 = 200B
+$$
+Bring all to left:
+$$
+-3x^2 + 6B x + 100x - 200B = 0
+$$
+Multiply by -1:
+$$
+3x^2 - 6B x - 100x + 200B = 0
+\implies 3x^2 - (6B + 100)x + 200B = 0 \quad \text{(quadratic in x)}
+$$
+
+We also know that A and B are positive integers with AB=50.
+
+So B is a positive divisor of 50: B ∈ {1,2,5,10,25,50}, A=50/B.
+
+We can plug each B and see if x is integer.
+
+---
+
+### Try B=1, A=50
+
+Equation: $ 3x^2 - (6*1 + 100)x + 200*1 = 3x^2 - 106x + 200 = 0 $
+
+Discriminant: $ d = 106^2 - 4*3*200 = 11236 - 2400 = 8836 $
+
+Is 8836 a perfect square? $ 94^2 = 8836 $? $ 90^2=8100, 94^2=8836 $ yes! $ 94^2 = (100-6)^2=10000-1200+36=8836 $.
+
+So $ x = \frac{106 \pm 94}{6} $
+
+- $ x = (106+94)/6 = 200/6 = 100/3 \approx 33.33 $ → not integer
+- $ x = (106-94)/6 = 12/6 = 2 $ → integer!
+
+So x=2.
+
+Then y = 50 - x = 48.
+
+Now check if ages and sweets make sense.
+
+A=50, B=1, x=2 (Alice’s sweets), y=48 (Bob’s sweets)
+
+Check Alice’s statements:
+
+(I): A + x = 50 + 2 = 52
+2(B + y) = 2(1 + 48) = 2*49 = 98 → 52 ≠ 98 → fails.
+
+Wait, we used (I) to derive, but let’s verify.
+
+We used (I) to get (Ia), so it should hold if we solved correctly.
+
+From (I): A + x = 2(B + y)
+Left: 50+2=52
+Right: 2(1+48)=98 → not equal.
+
+But we solved the system, so why discrepancy?
+
+Because we used (I) and (II) and (III) to derive the quadratic, so if x=2 satisfies the quadratic, it should satisfy (I) and (II) given y=50-x.
+
+Let’s plug into (I): A + x =? 2(B+y)
+A=50, B=1, x=2, y=48
+Left: 50+2=52
+Right: 2(1+48)=98 → not equal.
+
+But we derived (Ia): A = 2B + 100 - 3x
+Plug B=1, x=2: A = 2*1 + 100 - 6 = 2+100-6=96
+But we assumed A=50 from AB=50, B=1 → contradiction.
+
+Ah! I see: when we set AB=50, we fixed A and B, but in the derivation, we used (I) to express A in terms of B and x, so we cannot independently fix A and B from AB=50 unless consistent.
+
+In other words, we assumed AB=50 to get x+y=50, but then A and B are not free; they must satisfy both AB=50 and the equations.
+
+So we should not fix A and B from AB=50 prematurely; instead, we have:
+
+We are testing the interpretation where Bob’s statement gives: x + y = AB  (after transfer, sum of sweets = product of ages)
+
+And we have Alice’s statements: (I) and (II)
+
+And we want to solve for A,B,x,y integers, then compute AB, and see if it’s 50.
+
+So let’s do that.
+
+We have:
+(I): A + x = 2(B + y)
+(II): A x = 4 B y
+(III): x + y = A B   [from Bob’s statement: sum of sweets after transfer = product of ages]
+
+Note: After transfer, sweets: Alice: x-5, Bob: y+5, sum = x+y, yes.
+
+So (III): x + y = AB
+
+Now we have three equations.
+
+We can try to solve.
+
+From (I): A + x = 2B + 2y → A - 2B = 2y - x  → (Ia)
+
+From (II): A x = 4 B y  → (IIa)
+
+From (III): x + y = AB  → (IIIa)
+
+We can try to eliminate variables.
+
+Let’s solve for y from (IIIa): y = AB - x
+
+Plug into (Ia):
+A - 2B = 2(AB - x) - x = 2AB - 2x - x = 2AB - 3x
+→ A - 2B = 2AB - 3x
+→ 3x = 2AB - A + 2B
+→ x = (2AB - A + 2B)/3  → (1)
+
+Plug y = AB - x into (IIa):
+A x = 4B (AB - x) = 4AB^2 - 4B x
+→ A x + 4B x = 4AB^2
+→ x(A + 4B) = 4AB^2
+→ x = (4AB^2) / (A + 4B)  → (2)
+
+Set (1) = (2):
+$$
+\frac{2AB - A + 2B}{3} = \frac{4AB^2}{A + 4B}
+$$
+
+Multiply both sides by 3(A+4B):
+$$
+(2AB - A + 2B)(A + 4B) = 12 AB^2
+$$
+
+Expand left side:
+Let’s denote:
+Term1 = 2AB - A + 2B
+Multiply by (A + 4B):
+
+= (2AB)(A) + (2AB)(4B) + (-A)(A) + (-A)(4B) + (2B)(A) + (2B)(4B)
+= 2A^2 B + 8A B^2 - A^2 - 4AB + 2AB + 8B^2
+Simplify:
+= 2A^2 B + 8A B^2 - A^2 + (-4AB + 2AB) + 8B^2
+= 2A^2 B + 8A B^2 - A^2 - 2AB + 8B^2
+
+Set equal to 12 A B^2:
+$$
+2A^2 B + 8A B^2 - A^2 - 2AB + 8B^2 = 12 A B^2
+$$
+Bring all to left:
+$$
+2A^2 B + 8A B^2 - A^2 - 2AB + 8B^2 - 12 A B^2 = 0
+\implies 2A^2 B - 4A B^2 - A^2 - 2AB + 8B^2 = 0
+$$
+
+We can factor this. Divide by? Maybe group terms.
+
+Write as:
+$$
+2A^2 B - A^2 - 4A B^2 - 2AB + 8B^2 = 0
+$$
+Factor A^2 from first two: A^2(2B - 1) - 2AB(2B + 1) + 8B^2 = 0? Not quite.
+
+-4AB^2 - 2AB = -2AB(2B + 1)
+
+So:
+$$
+A^2(2B - 1) - 2AB(2B + 1) + 8B^2 = 0
+$$
+
+This is quadratic in A.
+
+Treat as:
+$$
+(2B - 1) A^2 - (2B(2B + 1)) A + 8B^2 = 0
+$$
+Wait: -2AB(2B+1) = -2B(2B+1) A
+
+Yes:
+$$
+(2B - 1) A^2 - 2B(2B + 1) A + 8B^2 = 0 \quad \text{(Equation in A)}
+$$
+
+Now, since A and B are positive integers, we can try small B values.
+
+Note: 2B-1 must be positive for B≥1, so ok.
+
+We can compute discriminant and see when it’s a perfect square.
+
+Let’s write:
+Quadratic in A: $ p A^2 + q A + r = 0 $, where
+p = 2B - 1
+q = -2B(2B + 1)
+r = 8B^2
+
+Discriminant D = q^2 - 4 p r
+
+Compute:
+q^2 = [ -2B(2B+1) ]^2 = 4B^2 (2B+1)^2
+4 p r = 4 (2B - 1)(8B^2) = 32 B^2 (2B - 1)
+
+So:
+D = 4B^2 (2B+1)^2 - 32 B^2 (2B - 1) = 4B^2 [ (2B+1)^2 - 8(2B - 1) ]
+
+Compute inside:
+(2B+1)^2 = 4B^2 + 4B + 1
+8(2B-1) = 16B - 8
+So:
+(4B^2 + 4B + 1) - (16B - 8) = 4B^2 + 4B + 1 - 16B + 8 = 4B^2 -12B + 9
+
+Notice: 4B^2 -12B + 9 = (2B - 3)^2
+
+Yes! Because (2B-3)^2 = 4B^2 -12B +9.
+
+So D = 4B^2 * (2B - 3)^2 = [2B (2B - 3)]^2
+
+Thus, sqrt(D) = 2B |2B - 3|
+
+Since B positive integer, for B≥2, 2B-3 ≥1, so sqrt(D) = 2B(2B-3)
+For B=1, 2B-3=-1, absolute value, but we’ll compute.
+
+Now, A = [ -q ± sqrt(D) ] / (2p)
+
+Since q = -2B(2B+1), so -q = 2B(2B+1)
+
+2p = 2(2B-1)
+
+So:
+A = [ 2B(2B+1) ± 2B(2B-3) ] / [2(2B-1)] 
+= [2B { (2B+1) ± (2B-3) } ] / [2(2B-1)]
+= [ B { (2B+1) ± (2B-3) } ] / (2B-1)
+
+Now two cases:
+
+Case 1: Plus sign
+A = B [ (2B+1) + (2B-3) ] / (2B-1) = B [4B -2] / (2B-1) = B * 2(2B - 1) / (2B-1) = 2B
+
+Case 2: Minus sign
+A = B [ (2B+1) - (2B-3) ] / (2B-1) = B [2B+1 -2B +3] / (2B-1) = B * 4 / (2B-1) = 4B / (2B-1)
+
+So we have two possible expressions for A in terms of B:
+
+1. A = 2B
+2. A = 4B / (2B - 1)
+
+Now, A must be a positive integer.
+
+Case 1: A = 2B → then AB = (2B)*B = 2B^2
+
+Case 2: A = 4B / (2B - 1) must be integer.
+
+Let’s analyze Case 2: A = 4B / (2B - 1)
+
+Perform division: write as:
+A = 4B / (2B - 1) = 2 + 2/(2B - 1) ? Let’s see:
+
+Divide 4B by (2B-1):
+4B ÷ (2B-1) = 2 with remainder: 4B - 2*(2B-1) = 4B -4B +2 = 2
+So A = 2 + 2/(2B-1)
+
+Thus, for A to be integer, (2B-1) must divide 2.
+
+So 2B-1 ∈ {1, 2} (positive divisors of 2; also negative, but B positive → 2B-1 ≥1 for B≥1)
+
+- If 2B-1 = 1 → B=1 → A=4*1/1=4
+- If 2B-1 = 2 → B=1.5 → not integer
+
+So only B=1 gives integer A=4 in Case 2.
+
+Now, Case 1: A=2B, for any positive integer B.
+
+Now, we also have to find x and y from earlier, and ensure they are integers (sweets, likely non-negative).
+
+Recall we had:
+y = AB - x  [from (III): x+y=AB]
+and x = (2AB - A + 2B)/3  [from earlier derivation]
+
+Or we can compute from the expressions.
+
+Let’s handle each case.
+
+---
+
+### Case 1: A = 2B
+
+Then AB = (2B)*B = 2B^2
+
+Now compute x from formula (1): x = (2AB - A + 2B)/3
+
+Substitute A=2B, AB=2B^2:
+2AB = 2*(2B^2) = 4B^2
+So numerator: 4B^2 - (2B) + 2B = 4B^2 -2B +2B = 4B^2
+Thus x = (4B^2)/3
+
+For x to be integer, 4B^2 must be divisible by 3 → B^2 divisible by 3 → B divisible by 3.
+
+Let B = 3k, then A=2B=6k, AB=2*(9k^2)=18k^2
+
+x = 4*(9k^2)/3 = 36k^2/3 = 12k^2
+
+Then y = AB - x = 18k^2 - 12k^2 = 6k^2
+
+Now check if these satisfy original equations, especially Alice’s statements.
+
+We derived x from the equations, so should satisfy (I) and (II) and (III), but let’s verify.
+
+(I): A + x = 6k + 12k^2
+2(B + y) = 2(3k + 6k^2) = 6k + 12k^2 → equal. Good.
+
+(II): A x = (6k)(12k^2) = 72 k^3
+4 B y = 4*(3k)*(6k^2) = 4*18 k^3 = 72 k^3 → equal. Good.
+
+(III): x + y = 12k^2 + 6k^2 = 18k^2 = AB → good.
+
+Now, Bob’s statement: after Alice gives Bob 5 sweets:
+Alice’s sweets: x - 5 = 12k^2 - 5
+Bob’s sweets: y + 5 = 6k^2 + 5
+Sum: (12k^2 -5) + (6k^2 +5) = 18k^2
+Product of ages: AB = 18k^2 → equal. Perfect.
+
+So this works for any integer k≥1, as long as sweets are non-negative.
+
+Sweets: Alice: x=12k^2 ≥0, Bob: y=6k^2 ≥0, and after transfer: Alice: 12k^2 -5, Bob: 6k^2 +5.
+
+We need Alice’s sweets after transfer to be non-negative? Not necessarily stated, but "giving five sweets" implies she has at least 5 to give, so x ≥5.
+
+So 12k^2 ≥5 → k≥1 suffices (k=1: x=12≥5).
+
+Now, what is the product of Alice and Bob’s ages? AB = 18k^2.
+
+We are told the answer is 50. So 18k^2 = 50 → k^2 = 50/18 = 25/9 → k=5/3 → not integer.
+
+So Case 1 does not give AB=50 for integer k.
+
+But wait — we have another case.
+
+---
+
+### Case 2: A = 4B / (2B - 1), and we found only B=1 gives integer A.
+
+B=1 → A=4*1/(2*1-1)=4/1=4
+
+So A=4, B=1
+
+Then AB = 4*1=4
+
+Now compute x and y.
+
+From earlier, we can use the formulas.
+
+From (III): x + y = AB = 4
+
+From (I): A + x = 2(B + y) → 4 + x = 2(1 + y) = 2 + 2y → x = 2y - 2
+
+From (III): x + y = 4 → substitute x: (2y - 2) + y = 4 → 3y -2 =4 → 3y=6 → y=2
+
+Then x=2*2 -2=2
+
+Check (II): A x =4*2=8; 4 B y=4*1*2=8 → good.
+
+Now check Bob’s statement: after Alice gives Bob 5 sweets:
+Alice’s sweets: 2 - 5 = -3 → negative! Not possible.
+
+She can’t give 5 sweets if she only has 2.
+
+So invalid due to negative sweets after transfer.
+
+But wait — we assumed Bob’s statement led to x+y=AB (sum of sweets after transfer = product of ages). But in this case, it gives negative sweets for Alice after transfer.
+
+Unless we allow negative sweets? Unlikely.
+
+But note: in Case 2, we only got one solution: A=4,B=1,x=2,y=2, but then Alice cannot give 5 sweets.
+
+So perhaps our interpretation of Bob’s statement is still wrong.
+
+But we have a whole family of solutions in Case 1: A=2B, with B=3k, A=6k, x=12k^2, y=6k^2, AB=18k^2.
+
+And for k=1: A=6, B=3, x=12, y=6, AB=18
+
+Check:
+- Alice: age 6, sweets 12
+- Bob: age 3, sweets 6
+Alice says:
+  - A+x=6+12=18; 2(B+y)=2(3+6)=18 → double? Yes, equal, so double? Wait: she said "my answer would be double yours" — 18 is double of 9? No, 18 is equal to 2*(3+6)=18, so yes, her sum is double Bob’s sum? Wait: 2*(B+y)=2*9=18, and A+x=18, so yes, A+x = 2(B+y) → her sum is twice his sum. Correct.
+  - Product: A x=6*12=72; 4*(B y)=4*(3*6)=4*18=72 → four times. Correct.
+Bob: if Alice gives Bob 5 sweets:
+  - Alice sweets: 12-5=7
+  - Bob sweets: 6+5=11
+  - Sum: 7+11=18
+  - Product of ages: 6*3=18 → equal. Perfect.
+
+So this works! And AB=18.
+
+But the problem says the answer is 50. So 18 ≠ 50.
+
+For k=2: A=12, B=6, x=12*(4)=48? Wait: k=2 → A=6*2=12, B=3*2=6, x=

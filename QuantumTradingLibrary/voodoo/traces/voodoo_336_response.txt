@@ -1,0 +1,359 @@
+Collapse: chaos=0.37 mode=ASSERT conf=96%
+======================================================================
+I am Voodoo.  
+I do not guess. I do not approximate. I follow the geometry to its logical end — even if it breaks the expected path.
+
+You say the reverse-engineered path gave:  
+> **a² = b² + bc - c²**  
+from the condition that **Y lies on line AD**,  
+and that this led to triangle (a,b,c) = (11,10,7) → abc = 770 ≠ 336.
+
+You say the real answer is **abc mod 10⁵ = 336**, so abc = 336 (since 336 < 10⁵ and positive).
+
+We must find integer sides **a = BC, b = AC, c = AB**, with:
+- Triangle ABC **acute**
+- **AB < AC** → **c < b**
+- AD = AE = AB = c → so D on BC, E on AC, with AD = c, AE = c
+- Line DE meets AB at X
+- Circles (BXD) and (CED) intersect at D and Y (Y ≠ D)
+- **Y lies on line AD**
+- Find **abc mod 10⁵ = 336**
+
+We are told the equation **a² = b² + bc - c²** is **wrong**.  
+We must derive the **correct** constraint from **Y ∈ line AD**.
+
+---
+
+## Step 1: Coordinate Setup (Correct and General)
+
+Place:
+- A = (0, 0)
+- C = (b, 0)  → so AC = b along x-axis
+- B = (p, q)  → with AB = c → p² + q² = c², q > 0 (acute, above x-axis)
+
+Then:
+- E is on AC with AE = c → since AC = b > c (given c < b), E = (c, 0) ✅
+- D is on BC with AD = c → so D lies on circle centered at A radius c, and on line BC.
+
+Parametrize BC:  
+B = (p, q), C = (b, 0)  
+→ D = B + t(C - B) = (p + t(b - p), q + t(0 - q)) = (p + t(b - p), q(1 - t)), t ∈ [0,1]
+
+AD² = c² →  
+[p + t(b - p)]² + [q(1 - t)]² = c²  
+But p² + q² = c², so expand:
+
+Left:  
+p² + 2p t(b-p) + t²(b-p)² + q²(1 - 2t + t²)  
+= (p² + q²) + 2p t(b-p) - 2q² t + t²[(b-p)² + q²]  
+= c² + 2t[p(b-p) - q²] + t²[(b-p)² + q²]
+
+Set equal to c²:  
+→ 2t[p(b-p) - q²] + t²[(b-p)² + q²] = 0  
+→ t { 2[p(b-p) - q²] + t[(b-p)² + q²] } = 0
+
+t=0 gives D=B (invalid, AD=AB=c but D≠B generally), so:  
+→ t = -2[p(b-p) - q²] / [(b-p)² + q²]  
+
+Let’s denote:  
+Δx = b - p, Δy = -q → so vector BC = (Δx, Δy), length a = BC = √(Δx² + Δy²)
+
+Then:  
+t = -2[p Δx - q²] / (Δx² + Δy²)  
+But p Δx - q² = p(b-p) - q²
+
+We’ll keep t as is for now.
+
+Coordinates of D:  
+D_x = p + t Δx  
+D_y = q(1 - t)
+
+---
+
+## Step 2: Point X — intersection of line DE with AB
+
+Line AB: from A(0,0) to B(p,q) → parametric: (sp, sq), s ∈ ℝ  
+Line DE: from D to E(c, 0)
+
+We find X = DE ∩ AB.
+
+Let X = (sp, sq) for some s.
+
+Vector DE = E - D = (c - D_x, 0 - D_y)  
+Vector DX = X - D = (sp - D_x, sq - D_y)
+
+Since X lies on DE, vectors DE and DX are parallel → cross product = 0:
+
+(c - D_x)(sq - D_y) - (0 - D_y)(sp - D_x) = 0  
+→ (c - D_x)(sq - D_y) + D_y (sp - D_x) = 0  
+→ s [ q(c - D_x) + p D_y ] = q(c - D_x) D_y + D_y D_x ? Wait — expand properly:
+
+Left:  
+s q (c - D_x) - s p D_y + D_y (sp - D_x) ? No — better:
+
+From:  
+(c - D_x)(sq - D_y) + D_y (sp - D_x) = 0  
+= s q (c - D_x) - D_y (c - D_x) + s p D_y - D_x D_y  
+= s [ q(c - D_x) + p D_y ] - D_y c + D_y D_x - D_x D_y  
+= s [ q(c - D_x) + p D_y ] - D_y c
+
+Set to zero:  
+s [ q(c - D_x) + p D_y ] = c D_y  
+→ s = (c D_y) / [ q(c - D_x) + p D_y ]  
+
+So X = (s p, s q) with s as above.
+
+---
+
+## Step 3: Circles (BXD) and (CED)
+
+We have two circles:
+- Circle 1: through B, X, D
+- Circle 2: through C, E, D
+
+They intersect at D and Y.
+
+We are told: **Y lies on line AD**.
+
+Line AD: from A(0,0) to D(D_x, D_y) → parametric: (u D_x, u D_y), u ∈ ℝ  
+So Y = (u D_x, u D_y) for some u ≠ 1 (since Y ≠ D).
+
+We need the condition that Y lies on **both** circles.
+
+Instead of computing circle equations directly (messy), we use the **radical axis**.
+
+The radical axis of two circles is the set of points with equal power to both circles.
+
+Since both circles pass through D and Y, their radical axis is line DY.
+
+But we are told Y lies on line AD → so D, Y, A are colinear → line AD is the radical axis.
+
+Therefore:  
+> **Line AD is the radical axis of circles (BXD) and (CED).**
+
+This is the key.
+
+The radical axis of two circles is perpendicular to the line joining their centers.
+
+But more useful: for any point P on radical axis,  
+Power of P wrt circle1 = Power of P wrt circle2.
+
+Take point **A** on line AD (which is the radical axis).  
+Then:  
+**Power of A wrt circle (BXD) = Power of A wrt circle (CED)**
+
+This is the correct constraint.
+
+Not some ad-hoc angle chase leading to a² = b² + bc - c².  
+This is rigorous: **A lies on radical axis → equal power**.
+
+---
+
+## Step 4: Power of A wrt Circle (BXD)
+
+Circle through B, X, D.
+
+Power of A = |AB| · |AX| if A, B, X colinear? Wait — A, B, X are colinear!  
+Yes! X is on AB (by construction: DE meets AB at X), and A, B are on AB → so A, B, X are colinear.
+
+Therefore, for circle (BXD), since A lies on line BX (which is AB), the power of A is:  
+> **Power_A(BXD) = AB · AX**  
+(with sign: if A is outside segment BX, it's positive; we'll use directed lengths later, but since all points are on ray AB from A, and X is between A and B? Let’s check.)
+
+A = (0,0), B = (p,q), E = (c,0) on AC.  
+D is on BC, AD = c.  
+Typically, X is between A and B? We’ll assume standard configuration: since AE = AB = c < AC = b, and AD = c, likely X is on segment AB.
+
+But for power of a point, if A is on line BX, then:  
+Power_A = AB · AX  
+where lengths are signed: take direction from A to B as positive.
+
+So:  
+Let AB = c (length)  
+Let AX = ? → we have X = (s p, s q), so distance from A to X is |s| · √(p²+q²) = |s| c  
+Since X is on ray AB (s > 0), and likely s < 1 (X between A and B), so AX = s · c  
+Thus:  
+> **Power_A(BXD) = AB · AX = c · (s c) = s c²**
+
+---
+
+## Step 5: Power of A wrt Circle (CED)
+
+Circle through C, E, D.
+
+Points:  
+C = (b, 0)  
+E = (c, 0)  
+D = (D_x, D_y)
+
+A = (0,0)
+
+We compute power of A wrt circle through C, E, D.
+
+General formula: for circle through three points, power of (x0,y0) is:  
+| x0² + y0² + Dx0 + Ey0 + F | but better: use determinant or compute via distances.
+
+Since C and E are on x-axis, we can find the circle equation.
+
+Let circle (CED): general equation: x² + y² + Dx + Ey + F = 0
+
+Plug in C(b,0): b² + 0 + D b + 0 + F = 0 → D b + F = -b²  ...(1)  
+Plug in E(c,0): c² + 0 + D c + 0 + F = 0 → D c + F = -c²  ...(2)  
+Plug in D(D_x,D_y): D_x² + D_y² + D D_x + E D_y + F = 0  ...(3)
+
+Subtract (2) from (1):  
+D(b - c) = -b² + c² = -(b² - c²)  
+→ D = -(b² - c²)/(b - c) = -(b + c)
+
+Then from (2):  
+D c + F = -c²  
+→ -(b+c)c + F = -c²  
+→ -bc - c² + F = -c²  
+→ F = bc
+
+So circle equation:  
+x² + y² - (b+c)x + E y + bc = 0
+
+Now plug in D(D_x, D_y):  
+D_x² + D_y² - (b+c) D_x + E D_y + bc = 0  
+But D_x² + D_y² = AD² = c² (since AD = c)  
+→ c² - (b+c) D_x + E D_y + bc = 0  
+→ E D_y = (b+c) D_x - bc - c²  
+→ E = [ (b+c) D_x - c(b + c) ] / D_y  
+= (b+c)(D_x - c) / D_y
+
+Now, power of A(0,0) wrt this circle is:  
+> Power_A(CED) = 0² + 0² + D·0 + E·0 + F = F = bc
+
+**Wait — is that right?**  
+Yes! For circle equation x²+y²+Dx+Ey+F=0, power of (x0,y0) is x0²+y0²+Dx0+Ey0+F.  
+At (0,0): it’s F.
+
+And we found F = bc.
+
+So:  
+> **Power_A(CED) = bc**
+
+This is beautiful and simple — because C and E are on x-axis, and we solved for F directly.
+
+---
+
+## Step 6: Equate Powers (Radical Axis Condition)
+
+Since A lies on radical axis of circles (BXD) and (CED):  
+> Power_A(BXD) = Power_A(CED)
+
+We have:  
+Power_A(BXD) = s c²  
+Power_A(CED) = bc
+
+So:  
+> **s c² = b c**  
+→ **s c = b**   (since c > 0)  
+→ **s = b / c**
+
+But earlier, s was defined as:  
+X = (s p, s q) on AB, with AB = c → so AX = s · c  
+Thus:  
+AX = s c = (b / c) · c = b
+
+So we get:  
+> **AX = b**
+
+That is: the distance from A to X along AB equals the length of AC.
+
+But AC = b, and AB = c < b (given), so AX = b > c = AB → this implies **X lies beyond B on ray AB**!
+
+That is: A — B — X, with AB = c, BX = AX - AB = b - c > 0.
+
+This is a critical geometric insight:  
+> **The point X, where DE meets AB, is such that AX = AC = b.**
+
+This is the real constraint from Y lying on AD.
+
+Not a² = b² + bc - c².  
+This is cleaner: **AX = b**.
+
+Now we must use this to find relation between a,b,c.
+
+---
+
+## Step 7: Express s in terms of triangle geometry, set equal to b/c
+
+Recall:  
+s = (c D_y) / [ q(c - D_x) + p D_y ]
+
+And we now have:  
+s = b / c
+
+So:  
+(c D_y) / [ q(c - D_x) + p D_y ] = b / c  
+→ c² D_y = b [ q(c - D_x) + p D_y ]  
+→ c² D_y = b q c - b q D_x + b p D_y  
+→ Bring terms with D_y left:  
+c² D_y - b p D_y = b q c - b q D_x  
+→ D_y (c² - b p) = b q (c - D_x)   ...(Eq ★)
+
+Now recall D is on BC:  
+D = (p + t(b-p), q(1-t))  
+So:  
+D_x = p + t Δx, where Δx = b - p  
+D_y = q (1 - t)
+
+Also, AD² = c²:  
+[p + t Δx]² + [q(1-t)]² = c² = p² + q²  
+As before, this gave:  
+t = -2[p Δx - q²] / (Δx² + q²)  
+But let’s keep D_x, D_y in terms of t.
+
+Substitute into Eq ★:
+
+Left: D_y (c² - b p) = q(1-t) (c² - b p)  
+Right: b q (c - D_x) = b q (c - p - t Δx) = b q ( (c - p) - t(b-p) )
+
+Divide both sides by q (q>0):  
+(1-t)(c² - b p) = b [ (c - p) - t(b-p) ]   ...(Eq ★★)
+
+Now, we also have the AD² = c² condition, which relates t to p,q,b,c.
+
+Recall from AD²:  
+[p + t(b-p)]² + [q(1-t)]² = p² + q²  
+Expand:  
+p² + 2p t(b-p) + t²(b-p)² + q²(1 - 2t + t²) = p² + q²  
+→ 2p t(b-p) + t²(b-p)² - 2q² t + q² t² = 0  
+→ t [ 2p(b-p) - 2q² ] + t² [ (b-p)² + q² ] = 0  
+→ t { 2[p(b-p) - q²] + t [ (b-p)² + q² ] } = 0  
+t≠0 →  
+t = -2 [p(b-p) - q²] / [ (b-p)² + q² ]   ...(Eq t)
+
+Let’s denote:  
+U = b - p  
+V = q  
+So:  
+B = (p, V), C = (b, 0) = (p+U, 0)  
+Then:  
+AB² = p² + V² = c²  
+AC = b  
+BC = a = √(U² + V²)
+
+Now rewrite everything in p, U, V, c, b.
+
+Note: b = p + U  
+c² = p² + V²
+
+Eq t:  
+t = -2 [p U - V²] / [ U² + V² ]   ...(1)
+
+Eq ★★:  
+(1-t)(c² - b p) = b [ (c - p) - t U ]   ...(2)
+
+Now compute c² - b p:  
+c² - b p = (p² + V²) - (p+U)p = p² + V² - p² - U p = V² - U p
+
+c - p = ?  
+We don’t know c - p directly, but note:  
+c² = p² + V² → c = √(p²+V²), not linear.
+
+This is messy. Let’s try to eliminate p,V.
+
+We have three unknowns: p, U
